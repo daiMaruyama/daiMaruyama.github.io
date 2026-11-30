@@ -104,20 +104,12 @@ html.title-running .home-header,
 html.title-running .featured-section,
 html.title-running .opening::before { opacity: 0; }
 
-/* a：上と右から順に滑り込む */
-html.title-enter[data-reveal="a"] .home-header { animation: reveal-down .45s cubic-bezier(.2, .8, .3, 1) .1s both; }
-html.title-enter[data-reveal="a"] .featured-section { animation: reveal-slide .5s cubic-bezier(.2, .8, .3, 1) .2s both; }
-/* b：ポンと跳ねて出る */
-html.title-enter[data-reveal="b"] .home-header { animation: reveal-down .45s cubic-bezier(.2, .8, .3, 1) .1s both; }
-html.title-enter[data-reveal="b"] .featured-section { animation: reveal-pop .5s cubic-bezier(.3, 1.6, .5, 1) .2s both; }
-/* c：上から落ちてきて着地する */
-html.title-enter[data-reveal="c"] .home-header { animation: reveal-down .45s cubic-bezier(.2, .8, .3, 1) .1s both; }
-html.title-enter[data-reveal="c"] .featured-section { animation: reveal-drop .55s linear .2s both; }
+/* ヘッダーは上から降り、代表作は名前と同じく上から落ちてきて着地する。 */
+html.title-enter .home-header { animation: reveal-down .45s cubic-bezier(.2, .8, .3, 1) .1s both; }
+html.title-enter .featured-section { animation: reveal-drop .55s linear .2s both; }
 html.title-enter .opening::before { animation: reveal-fade .4s ease-out both; }
 
 @keyframes reveal-down { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes reveal-slide { from { transform: translateX(12vw); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes reveal-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes reveal-drop {
     0% { transform: translateY(-70px); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
     45% { transform: translateY(0) scale(1, 1); opacity: 1; animation-timing-function: ease-out; }

@@ -25,64 +25,28 @@
 #intro::before { left: 0; }
 #intro::after { right: 0; }
 
-.intro-name {
-    position: relative;
-    z-index: 2;
-    margin: 0;
-    font-family: "Archivo Black", sans-serif;
-    font-size: clamp(2.4rem, 10.5vw, 7.6rem);
-    line-height: .94;
-    text-align: center;
-    text-transform: uppercase;
-    transform: rotate(-7deg);
-}
-
-.intro-name .intro-row {
-    display: block;
-}
-
-/* 1文字ずつ跳ねる。奇数と偶数で書体を変えて、揃いすぎないようにする。 */
-.intro-name .ch {
-    display: inline-block;
-    text-shadow: 5px 5px 0 #e60029;
-    animation: intro-jump 2.4s cubic-bezier(.16, 1.3, .3, 1) infinite;
-}
-
-.intro-name .ch:nth-child(even) {
-    font-family: "Anton", sans-serif;
-}
-
-.intro-name .intro-row:nth-child(2) .ch {
-    color: #e8f35a;
-    text-shadow: 5px 5px 0 #e60029;
-}
-
-.intro-name .ch:nth-child(2n) { animation-delay: .12s; }
-.intro-name .ch:nth-child(3n) { animation-delay: .24s; }
-
-.intro-sub {
-    position: relative;
-    z-index: 2;
-    margin-top: 30px;
-    padding: 8px 22px;
-    color: #0a0a0f;
-    background: #fff;
-    font-family: "JetBrains Mono", monospace;
-    font-size: clamp(.72rem, 1.8vw, .95rem);
-    letter-spacing: .3em;
-    transform: rotate(-2deg) skewX(-8deg);
-}
-
+.intro-name,
+.intro-sub,
 .intro-press {
     position: relative;
     z-index: 2;
-    margin-top: 54px;
-    color: #fff;
-    font-family: "JetBrains Mono", monospace;
-    font-weight: 700;
-    font-size: clamp(.8rem, 2vw, 1rem);
-    letter-spacing: .22em;
-    animation: intro-blink 1.1s steps(2, start) infinite;
+    margin: 0;
+}
+.intro-name {
+    color: var(--home-text);
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    line-height: 1.2;
+}
+.intro-sub {
+    margin-top: 12px;
+    color: var(--home-yellow);
+    font-size: 1rem;
+    font-weight: 600;
+}
+.intro-press {
+    margin-top: 36px;
+    color: var(--home-text);
+    font-size: .85rem;
 }
 
 #intro.go { pointer-events: none; }
@@ -92,16 +56,6 @@
 
 #intro.gone {
     display: none;
-}
-
-@keyframes intro-jump {
-    0%, 86%, 100% { transform: translateY(0) rotate(0); }
-    90% { transform: translateY(-9px) rotate(-4deg); }
-    94% { transform: translateY(2px) rotate(2deg); }
-}
-
-@keyframes intro-blink {
-    50% { opacity: 0; }
 }
 
 .portfolio-home {
@@ -313,13 +267,17 @@
 
 /* 和文見出し。欧文用の詰め(-.07em)と行間(.92)だと和文は潰れるため、
    字間を緩め行間を開いている。 */
+.intro-name,
+.home-hero h1 {
+    font-family: "Noto Sans JP", sans-serif;
+    font-weight: 800;
+    letter-spacing: -.045em;
+}
+
 .home-hero h1 {
     margin: 0;
-    font-family: "Noto Sans JP", sans-serif;
     font-size: clamp(2.3rem, 4.6vw, 4rem);
-    font-weight: 800;
     line-height: 1.2;
-    letter-spacing: -.045em;
 }
 
 /* H1の上に置くキッカー。職種を最初の一行で明示する。 */

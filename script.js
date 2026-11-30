@@ -31,7 +31,6 @@ if (intro) {
             }, 700);
         };
 
-        window.setTimeout(dismissIntro, 1250);
         intro.addEventListener("click", dismissIntro);
         intro.addEventListener("keydown", dismissIntro);
         window.addEventListener("keydown", dismissIntro, { once: true });

@@ -5,10 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Front Slimers｜丸山大輔</title>
     <meta name="description" content="初参加のゲームジャムで制作したタワーディフェンス「Front Slimers」の制作記録。">
+    <script>
+        // 幕を閉じて移ってきたときは、描く前から幕で覆っておく（一瞬中身が見えないように）。
+        // 戻る・進むボタンで来たときも同じく覆う。
+        {
+            const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+            try { if (back || sessionStorage.getItem('tb-curtain') === '1') document.documentElement.classList.add('curtain-arrive'); } catch (e) {}
+        }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../curtain.css">
+    <script defer src="../curtain.js"></script>
 </head>
 <body class="project-page">
     <header class="project-header"><a href="../index.html#other-projects">その他の制作へ</a><span class="project-name">DAISUKE MARUYAMA / ARCHIVE 06</span></header>
@@ -49,5 +59,6 @@
         <section class="project-links-panel"><h2>最初のゲームジャムを見る</h2><p>WebGL版と共同リポジトリを公開しています。</p><div class="project-actions"><a class="button button--dark" href="https://unityroom.com/games/frontslimers" target="_blank" rel="noopener noreferrer">Play ↗</a><a class="button button--plain" href="https://github.com/GotouTamaki/GameJam20250522" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></section>
     </main>
     <nav class="project-next"><a href="virus.html">← PREV: VIRUS</a><a href="../index.html#other-projects">その他の制作へ</a></nav>
+    <div class="stage-curtain" aria-hidden="true"></div>
 </body>
 </html>

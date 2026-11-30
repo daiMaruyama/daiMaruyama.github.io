@@ -36,11 +36,10 @@
         if (a.target === '_blank' || url.origin !== location.origin || url.protocol !== location.protocol || url.host !== location.host) return;
         if (/^https?:/.test(url.protocol) === false && url.protocol !== 'file:') return;
         if (url.pathname === location.pathname || a.hasAttribute('download')) return;
-        if (document.body.classList.contains('portfolio-home') && !url.pathname.endsWith('/projects/toy-or-not.html')) return;
         e.preventDefault();
         close(() => {
             try {
-                if (url.pathname.endsWith('/index.html') || url.pathname.endsWith('/projects/toy-or-not.html')) sessionStorage.setItem('tb-curtain', '1');
+                sessionStorage.setItem('tb-curtain', '1');
             } catch (err) {}
             location.href = a.href;
         });

@@ -17,13 +17,16 @@
     inset-block: 0;
     width: calc(50% + 1px);
     background:
-        linear-gradient(to bottom, transparent 93%, #e0ac60 93% 93.4%, transparent 93.4%),
-        linear-gradient(to bottom, #26080966, transparent 28%, transparent 72%, #26080966),
-        repeating-linear-gradient(90deg, #571621 0%, #b52c39 4%, #ce4045 7%, #751f28 12%, #571621 14.2857%);
+        linear-gradient(to bottom, transparent 93.5%, #daa857 93.5% 94.9%, transparent 94.9%),
+        linear-gradient(90deg, #671926 0 15%, #a32836 15% 34%, #c94146 34% 52%, #da5453 52% 60%, #b82f3b 60% 87%, #862331 87% 100%) 0 0 / calc(100% / 7) 100% repeat-x;
     transition: transform .55s cubic-bezier(.5, 0, .25, 1);
 }
 #intro::before { left: 0; }
-#intro::after { right: 0; }
+#intro::after { right: 0; scale: -1 1; }
+/* cloth.js の布が描けたら、代わりの絵は隠す */
+#intro.has-cloth::before,
+#intro.has-cloth::after { display: none; }
+#intro .cloth { z-index: 1; }
 
 .intro-name,
 .intro-press {

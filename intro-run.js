@@ -171,6 +171,15 @@
         ], { duration: 420, easing: "ease-out" });
     }
 
+    // 最初の幕も、ページを移るときと同じ布（cloth.js）で描く。
+    const introEl = document.getElementById("intro");
+    if (introEl && window.ClothCurtain && !document.documentElement.classList.contains("intro-skip")) {
+        introEl.cloth = window.ClothCurtain(introEl);
+        introEl.cloth.snapClosed();
+        introEl.classList.add("has-cloth");
+    }
+    window.openIntroCurtain = intro => intro.cloth ? intro.cloth.open() : intro.classList.add("open");
+
     window.playTitleRun = async intro => {
         const root = document.documentElement;
         const nameEl = intro.querySelector(".intro-name");
@@ -204,7 +213,7 @@
         intro.animate([{ transform: "translateY(0)" }, { transform: `translateY(${dai.ah * .08}px)` }, { transform: "translateY(0)" }], { duration: 140 });
 
         // 2. 着地の衝撃で幕が開く
-        intro.classList.add("open");
+        window.openIntroCurtain(intro);
         await dai.squashLand();
 
         // 3. 完成した名前を1つの役者に入れ替え、「大」にもう一度足を出して本文の名前の位置まで運ぶ

@@ -2,46 +2,29 @@
 (() => {
     const curtain = document.querySelector('.stage-curtain');
     const root = document.documentElement;
-    const MOVE = 450;
+    const cloth = window.ClothCurtain(curtain);
     const on = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const reset = () => { curtain.className = 'stage-curtain'; root.classList.remove('curtain-arrive'); };
-    // 連打されても動きが崩れないよう、予約中の片付けは1つだけにし、移る途中は次の押下を受け付けない。
-    let timer = 0;
+    // 連打されても動きが崩れないよう、移る途中は次の押下を受け付けない。
     let leaving = false;
     function open() {
-        clearTimeout(timer);
-        curtain.classList.add('is-closed');
+        cloth.snapClosed();
         root.classList.remove('curtain-arrive');
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-            if (leaving) return;
-            curtain.classList.add('is-moving', 'is-open');
-            timer = setTimeout(reset, MOVE + 30);
-        }));
+        cloth.open();
     }
+    // 開いている途中に押されたら、今の位置からそのまま閉じ直す（cloth.js が向きを変える）。
     function close(then) {
-        clearTimeout(timer);
         leaving = true;
-        // 開いている途中・閉じたままのときは、今の位置からそのまま閉じ直す。
-        if (root.classList.contains('curtain-arrive') || curtain.classList.contains('is-closed')) {
-            curtain.className = 'stage-curtain is-moving is-closed';
-            root.classList.remove('curtain-arrive');
-            timer = setTimeout(then, MOVE + 30);
-            return;
-        }
-        reset();
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-            curtain.classList.add('is-moving', 'is-closed');
-            timer = setTimeout(then, MOVE + 30);
-        }));
+        root.classList.remove('curtain-arrive');
+        cloth.close().then(then);
     }
     // 着いたとき：閉じて移ってきたなら開ける。
     // 戻る・進むボタンで来たときも、幕を開けて迎える（離れる側は止められないので、開ける側だけ）。
     let arrived = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
     try { arrived = sessionStorage.getItem('tb-curtain') === '1' || arrived; sessionStorage.removeItem('tb-curtain'); } catch (e) {}
-    if (arrived && on()) open(); else reset();
+    if (arrived && on()) open(); else root.classList.remove('curtain-arrive');
     // 離れるときは閉じた幕で保存しておき、戻るボタンで復元されたら開ける。
-    addEventListener('pagehide', () => { if (on()) curtain.className = 'stage-curtain is-closed'; });
-    addEventListener('pageshow', e => { if (e.persisted) { leaving = false; if (on()) open(); else reset(); } });
+    addEventListener('pagehide', () => { if (on()) cloth.snapClosed(); });
+    addEventListener('pageshow', e => { if (e.persisted) { leaving = false; if (on()) open(); else cloth.hide(); } });
 
     document.addEventListener('click', e => {
         const a = e.target.closest('a[href]');

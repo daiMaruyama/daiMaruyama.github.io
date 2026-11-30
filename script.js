@@ -32,11 +32,11 @@ if (intro) {
             // 足の生えた「大」が走ってきて名前が完成し、その着地で幕が開く（intro-run.js）。
             if (window.playTitleRun) {
                 window.playTitleRun(intro).then(finish, () => {
-                    intro.classList.add("open");
+                    window.openIntroCurtain ? window.openIntroCurtain(intro) : intro.classList.add("open");
                     window.setTimeout(finish, 600);
                 });
             } else {
-                intro.classList.add("open");
+                window.openIntroCurtain ? window.openIntroCurtain(intro) : intro.classList.add("open");
                 window.setTimeout(finish, 700);
             }
         };

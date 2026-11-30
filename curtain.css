@@ -1,24 +1,29 @@
 /* ============================================================
-   演出C：幕の場面転換。ロード画面の天鵞絨の幕（STBLoadingScreen.cpp）と同じ色とひだ。
+   演出C：幕の場面転換。布そのものは cloth.js が SVG で描く。
+   ここでは、JS が動き出す前の一瞬だけ見える「閉じた幕」を、同じ色の帯で描いておく。
    ============================================================ */
 .stage-curtain {
     position: fixed; inset: 0; z-index: 100;
     pointer-events: none;
-    transform: translateX(-101%);
-    background:
-        linear-gradient(90deg, #4a1720 0%, #962c30 12%, #bb423a 34%, #4a1720 85%, #4a1720 100%) 0 0 / calc(100% / 14) 100% repeat-x;
 }
-.stage-curtain::before {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(rgba(6, 1, 3, .4), rgba(6, 1, 3, 0) 25%, rgba(6, 1, 3, .04) 82%, rgba(6, 1, 3, .32));
+.cloth {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    visibility: hidden;
 }
-/* 裾の金の縁取り */
+
+/* 閉じた幕の代わりの絵：ひだ7本ずつを左右対称に並べ、裾に金の帯 */
+.stage-curtain::before,
 .stage-curtain::after {
-    content: ""; position: absolute; left: 0; right: 0; top: 95.6%;
-    height: 3px;
-    background: repeating-linear-gradient(90deg, #e0ac60 0 10px, #b9843f 10px 13px);
+    content: "";
+    position: absolute; top: 0; bottom: 0;
+    width: 50.5%;
+    display: none;
+    background:
+        linear-gradient(to bottom, transparent 93.5%, #daa857 93.5% 94.9%, transparent 94.9%),
+        linear-gradient(90deg, #671926 0 15%, #a32836 15% 34%, #c94146 34% 52%, #da5453 52% 60%, #b82f3b 60% 87%, #862331 87% 100%) 0 0 / calc(100% / 7) 100% repeat-x;
 }
-html.curtain-arrive .stage-curtain,
-.stage-curtain.is-closed { transform: none; }
-.stage-curtain.is-moving { transition: transform .45s cubic-bezier(.45, 0, .55, 1); }
-.stage-curtain.is-open { transform: translateX(101%); }
+.stage-curtain::before { left: 0; }
+.stage-curtain::after { right: 0; transform: scaleX(-1); }
+html.curtain-arrive .stage-curtain::before,
+html.curtain-arrive .stage-curtain::after { display: block; }

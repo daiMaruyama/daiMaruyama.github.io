@@ -543,14 +543,6 @@ html.title-enter .opening::before { animation: reveal-fade .4s ease-out both; }
     transition: opacity .2s ease, filter .2s ease;
 }
 
-.home-profile-mark--atcoder::before {
-    content: "";
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #69bf86;
-}
-
 .home-profile-links a:hover .home-profile-mark img {
     opacity: 1;
     filter: saturate(1.15);

@@ -354,7 +354,6 @@ html.title-enter .opening::before { animation: reveal-fade .4s ease-out both; }
 
 /* 和文見出し。欧文用の詰め(-.07em)と行間(.92)だと和文は潰れるため、
    字間を緩め行間を開いている。 */
-.intro-name,
 .home-hero h1 {
     font-family: "Noto Sans JP", sans-serif;
     font-weight: 800;

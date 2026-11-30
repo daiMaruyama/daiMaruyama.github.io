@@ -163,7 +163,7 @@
 
     const rectOf = el => el.getBoundingClientRect();
     function bump(el, dir, power, ah) {                                   // 周りの字が着地の衝撃で弾む
-        el.animate([
+        return el.animate([
             { transform: "none" },
             { transform: `translateY(${-ah * .18 * power}px) rotate(${dir * 14 * power}deg) scale(.92, 1.1)`, offset: .35 },
             { transform: `translateY(0) rotate(${-dir * 4 * power}deg) scale(1.08, .92)`, offset: .7 },
@@ -200,7 +200,7 @@
         }, ease.linear);
         c.legs = 0; c.y = 0; c.lean = 0;
         dai.puff(-1, 1.1); dai.puff(1, 1.1); dai.puff(-1, .8); dai.puff(1, .8);
-        bump(head, -1, .6, dai.ah); bump(tail, 1, .6, dai.ah);
+        const bumps = [bump(head, -1, .6, dai.ah), bump(tail, 1, .6, dai.ah)];
         intro.animate([{ transform: "translateY(0)" }, { transform: `translateY(${dai.ah * .08}px)` }, { transform: "translateY(0)" }], { duration: 140 });
 
         // 2. 着地の衝撃で幕が開く
@@ -208,11 +208,14 @@
         await dai.squashLand();
 
         // 3. 完成した名前を1つの役者に入れ替え、「大」にもう一度足を出して本文の名前の位置まで運ぶ
+        //    周りの字が弾み終わってから入れ替える（途中だと字の位置がずれて見える）。
+        await Promise.all(bumps.map(a => a.finished));
         const nr = rectOf(nameEl);
         nameEl.style.visibility = "hidden";
         dai.name.innerHTML = "<span>丸</span><span>山</span><span>大</span><span>輔</span>";
         dai.measure();
         c.x = nr.left + nr.width / 2; c.dir = 1;
+        dai.render();                                                                // 書き換えたフレームで位置も合わせる
         await wait(140);
 
         const range = document.createRange();

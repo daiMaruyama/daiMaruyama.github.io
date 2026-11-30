@@ -385,3 +385,24 @@
 @media (max-width: 760px) and (max-height: 640px) {
     .opening-layout { padding-block: 14px; gap: 16px; }
 }
+
+/* ---------- 経歴の種類ラベル ---------- */
+.home-kind {
+    display: inline-block;
+    margin-inline-end: .6em;
+    padding: .1em .5em;
+    border: 1px solid var(--home-line);
+    border-radius: 4px;
+    color: var(--home-muted);
+    font-size: .7rem;
+    font-weight: 700;
+    vertical-align: .15em;
+}
+.home-kind--award {
+    border-color: var(--home-yellow);
+    background: var(--home-yellow);
+    color: #101114;
+}
+@media (max-width: 760px) {
+    .home-kind { display: table; margin-bottom: 6px; }
+}

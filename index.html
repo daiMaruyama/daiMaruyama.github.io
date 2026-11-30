@@ -46,38 +46,35 @@
     </header>
 
     <main id="main">
-        <section class="opening" id="top" aria-labelledby="opening-name">
+        <div class="opening" id="top">
             <div class="opening-layout home-container">
-                <div class="opening-byline">
+                <section class="opening-byline" aria-labelledby="opening-name">
                     <p>28卒 ／ ゲームプログラマー</p>
                     <h1 id="opening-name">丸山 大輔</h1>
-                </div>
-                <div class="opening-intent">
                     <p class="opening-goal"><span>誰かの人生の一部になる</span><span>ゲームを作りたい。</span></p>
                     <p class="opening-focus">画面が切り替わる瞬間や、<wbr>ボタンを押したときの手応えに<wbr>こだわっています。</p>
-                </div>
+                </section>
+                <section class="featured-section" id="projects" aria-labelledby="featured-heading">
+                    <header class="home-section-heading"><h2 id="featured-heading">代表作</h2></header>
+                    <article class="opening-work" aria-labelledby="featured-title">
+                        <a class="opening-preview" href="projects/toy-or-not.html" aria-label="Toy or Not ? の作品紹介を見る">
+                            <img src="images/toy-or-not.jpg" width="460" height="215" alt="">
+                            <video class="home-project-preview" muted loop playsinline preload="none" data-project-video data-video-src="videos/toy-or-not-gaze.mp4" aria-hidden="true"></video>
+                        </a>
+                        <div class="opening-work-copy">
+                            <h3 id="featured-title" lang="en"><a href="projects/toy-or-not.html">Toy or Not ?</a></h3>
+                            <p class="opening-credit">3人チーム ／ UE5.8・C++</p>
+                            <p>凝視されたら動けない、人間とおもちゃの非対称オンライン対戦。捕まった後も仲間と試合を楽しめる観戦テレビを作りました。</p>
+                            <div class="opening-links">
+                                <a href="projects/toy-or-not.html#title-story">寸劇からタイトルへ →</a>
+                                <a href="projects/toy-or-not.html#spectator-tv">観戦テレビを操作する →</a>
+                            </div>
+                            <p class="opening-store"><a href="https://store.steampowered.com/app/5582500/Toy_or_Not/">Steamストア ↗</a> ／ 2027年2月発売予定</p>
+                        </div>
+                    </article>
+                </section>
             </div>
-            <div class="opening-strip" aria-hidden="true"><div><span>MAKE IT FUN　★　MAKE IT JUICY　★　MAKE IT FEEL GOOD　★　</span><span>MAKE IT FUN　★　MAKE IT JUICY　★　MAKE IT FEEL GOOD　★　</span><span>MAKE IT FUN　★　MAKE IT JUICY　★　MAKE IT FEEL GOOD　★　</span><span>MAKE IT FUN　★　MAKE IT JUICY　★　MAKE IT FEEL GOOD　★　</span></div></div>
-        </section>
-        <section class="home-section home-container featured-section" id="projects" aria-labelledby="featured-heading">
-            <header class="home-section-heading"><h2 id="featured-heading">代表作</h2></header>
-            <article class="opening-work" aria-labelledby="featured-title">
-                <a class="opening-preview" href="projects/toy-or-not.html" aria-label="Toy or Not ? の作品紹介を見る">
-                    <img src="images/toy-or-not.jpg" width="460" height="215" alt="">
-                    <video class="home-project-preview" muted loop playsinline preload="none" data-project-video data-video-src="videos/toy-or-not-gaze.mp4" aria-hidden="true"></video>
-                </a>
-                <div class="opening-work-copy">
-                    <h3 id="featured-title" lang="en"><a href="projects/toy-or-not.html">Toy or Not ?</a></h3>
-                    <p class="opening-credit">3人チーム ／ UE5.8・C++</p>
-                    <p>凝視されたら動けない、人間とおもちゃの非対称オンライン対戦。捕まった後も仲間と試合を楽しめる観戦テレビを作りました。</p>
-                    <div class="opening-links">
-                        <a href="projects/toy-or-not.html#title-story">寸劇からタイトルへ →</a>
-                        <a href="projects/toy-or-not.html#spectator-tv">観戦テレビを操作する →</a>
-                    </div>
-                    <p class="opening-store"><a href="https://store.steampowered.com/app/5582500/Toy_or_Not/">Steamストア ↗</a> ／ 2027年2月発売予定</p>
-                </div>
-            </article>
-        </section>
+        </div>
         <section class="home-section home-container" id="solo-projects">
             <header class="home-section-heading" data-reveal><h2>個人制作</h2></header>
             <div class="home-project-grid">
@@ -91,17 +88,17 @@
                             <h3>座れ！<wbr>サラリーマン！</h3>
                             <div><span>Unity 6</span><span>C#</span><span>個人制作</span></div>
                         </div>
-                        <p>満員電車の憂鬱を、笑えるゲームにしました。降りる乗客を読み、空いた席を奪う一人称ゲーム。</p>
-                        <ul>
-                            <li>企画・設計・実装・UI・レベルを担当</li>
-                            <li>乗降シミュレーションと決定性乱数を実装</li>
-                            <li>学内審査会 敢闘賞</li>
-                        </ul>
+                        <p>降りそうな乗客を読んで、空いた瞬間に座る。満員電車の憂鬱を、笑えるゲームにしました。</p>
                         <div class="home-project-links">
                             <a href="https://unityroom.com/games/trainseatsurvival" target="_blank" rel="noopener noreferrer">UnityRoomで遊ぶ ↗</a>
                             <a href="projects/train-seat-survival.html">実装を見る →</a>
                             <a href="https://github.com/daiMaruyama/train-seat-survival" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                         </div>
+                        <ul>
+                            <li>企画・設計・実装・UI・レベルを担当</li>
+                            <li>乗降シミュレーションと決定性乱数を実装</li>
+                            <li>学内審査会 敢闘賞</li>
+                        </ul>
                     </div>
                 </article>
 
@@ -115,17 +112,17 @@
                             <h3>ZeroOneSlash</h3>
                             <div><span>Unity</span><span>C#</span><span>個人制作</span></div>
                         </div>
-                        <p>残りスコアから次の一投を決める、ダーツとエイムのゲーム。</p>
-                        <ul>
-                            <li>動的UI生成と照準・計算・リザルトを実装</li>
-                            <li>UGSによるオンラインランキング</li>
-                            <li>学内審査会 優秀賞</li>
-                        </ul>
+                        <p>残りスコアを見て、次の一投をどこに刺すか決めるダーツゲーム。</p>
                         <div class="home-project-links">
                             <a href="https://unityroom.com/games/zerooneslash" target="_blank" rel="noopener noreferrer">UnityRoomで遊ぶ ↗</a>
                             <a href="projects/zerooneslash.html">実装を見る →</a>
                             <a href="https://github.com/daiMaruyama/zero-one-slash" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
                         </div>
+                        <ul>
+                            <li>動的UI生成と照準・計算・リザルトを実装</li>
+                            <li>UGSによるオンラインランキング</li>
+                            <li>学内審査会 優秀賞</li>
+                        </ul>
                     </div>
                 </article>
 

@@ -26,27 +26,44 @@
 #intro::after { right: 0; }
 
 .intro-name,
-.intro-sub,
 .intro-press {
     position: relative;
     z-index: 2;
     margin: 0;
 }
 .intro-name {
-    color: var(--home-text);
     font-size: clamp(3rem, 9vw, 6.5rem);
-    line-height: 1.2;
 }
-.intro-sub {
-    margin-top: 12px;
-    color: var(--home-yellow);
-    font-size: 1rem;
-    font-weight: 600;
-}
+.intro-name span { display: inline-block; transform-origin: 50% 100%; }
+/* 「大」の場所は空けておき、押すと足の生えた「大」が走ってきて収まる。 */
+.intro-slot { visibility: hidden; }
 .intro-press {
     margin-top: 36px;
     color: var(--home-text);
     font-size: .85rem;
+    transition: opacity .15s;
+}
+
+/* 名前のステッカー文字：白い字・黒フチ・白い外縁・ずらした影。幕の上でも本文でも同じ字にする。 */
+.name-sticker {
+    font-family: "RocknRoll One", sans-serif;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    color: #fff;
+    -webkit-text-stroke: .15em #111;
+    paint-order: stroke fill;
+    filter:
+        drop-shadow(.045em 0 0 #fff) drop-shadow(-.045em 0 0 #fff)
+        drop-shadow(0 .045em 0 #fff) drop-shadow(0 -.045em 0 #fff)
+        drop-shadow(.06em .08em 0 #111);
+}
+.name-sticker--red {
+    filter:
+        drop-shadow(.045em 0 0 #fff) drop-shadow(-.045em 0 0 #fff)
+        drop-shadow(0 .045em 0 #fff) drop-shadow(0 -.045em 0 #fff)
+        drop-shadow(.06em .08em 0 var(--home-red, #e60029));
 }
 
 /* 押し方の案内は、タッチ端末ではタップと出す。 */
@@ -57,19 +74,42 @@
 }
 
 #intro.go { pointer-events: none; }
-#intro.go::before { transform: translateX(-101%); }
-#intro.go::after { transform: translateX(101%); }
-#intro.go > * { opacity: 0; transition: opacity .13s ease-out; }
+#intro.go .intro-press { opacity: 0; }
+#intro.open::before { transform: translateX(-101%); }
+#intro.open::after { transform: translateX(101%); }
 
 #intro.gone,
 html.intro-skip #intro {
     display: none;
 }
 
-/* 幕が開くまで、裏の本文だけがスクロールしないようにする。 */
-html:has(#intro:not(.gone, .go)):not(.intro-skip) {
+/* 幕が開いて名前が本文に着地するまで、裏の本文だけがスクロールしないようにする。 */
+html:has(#intro:not(.gone)):not(.intro-skip) {
     overflow: hidden;
 }
+
+/* 走ってきた名前が本文に着地するまで、本文の名前と周りの文は隠しておく。 */
+html.title-running #opening-name { visibility: hidden; }
+.opening-byline > p { transition: opacity .3s; }
+html.title-running .opening-byline > p { opacity: 0; }
+
+/* 走る名前と、足元の砂ぼこり */
+.title-actor,
+.title-shadow,
+.title-fx {
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+}
+.title-fx { inset: 0; }
+.title-actor { transform-origin: 50% 100%; will-change: transform; }
+.title-actor svg { position: absolute; top: 88%; overflow: visible; transform-origin: 50% 0; }
+.title-shadow { border-radius: 50%; background: rgba(0, 0, 0, .35); }
+.title-puff { position: absolute; border-radius: 50%; background: #fff; border: 2px solid #111; }
+.title-line { position: absolute; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .85); }
+.title-tick { position: absolute; width: 4px; border-radius: 2px; background: var(--home-yellow, #e8f35a); transform-origin: 50% 100%; }
 
 .portfolio-home {
     --home-bg: #101114;
@@ -1480,6 +1520,5 @@ html:has(#intro:not(.gone, .go)):not(.intro-skip) {
 
 @media (max-height: 480px) and (orientation: landscape) {
     .intro-name { font-size: min(9vw, 18vh); }
-    .intro-sub { margin: 12px 0 0; }
     .intro-press { margin: 16px 0 0; }
 }

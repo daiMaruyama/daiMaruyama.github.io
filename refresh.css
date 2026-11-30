@@ -339,11 +339,11 @@
 .opening-byline > p:first-child { margin: 0; font-weight: 700; color: var(--home-yellow); }
 .opening-byline h1 {
     margin: .17em 0 .32em;
-    font: 800 clamp(3.5rem,7.3vw,7.5rem)/1.12 "Noto Sans JP",sans-serif;
-    letter-spacing: -.07em;
-    transform: rotate(-3deg);
-    transform-origin: left bottom;
-    text-shadow: .035em .04em #702238;
+    font-size: clamp(3.2rem, 6.4vw, 6.4rem);
+    filter:
+        drop-shadow(.045em 0 0 #fff) drop-shadow(-.045em 0 0 #fff)
+        drop-shadow(0 .045em 0 #fff) drop-shadow(0 -.045em 0 #fff)
+        drop-shadow(.06em .08em 0 var(--home-red));
 }
 .opening-goal { margin: 0; font-size: clamp(1.24rem,2.4vw,2.3rem); font-weight: 800; line-height: 1.5; }
 .opening-goal span { display: block; }

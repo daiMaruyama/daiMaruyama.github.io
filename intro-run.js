@@ -241,8 +241,12 @@
         dai.puff(-1, .6 * ts); dai.puff(1, .6 * ts);
         await dai.squashLand(k);
 
-        // 4. 本文の名前と入れ替えて、周りの文を出す
+        // 4. 本文の名前と入れ替えて、周りの文・ヘッダー・代表作を順に出す
+        // 出し方は比較用に ?reveal=a|b|c で切り替えられる（決まったら1つに絞る）。
+        root.dataset.reveal = new URLSearchParams(location.search).get("reveal") || "a";
+        root.classList.add("title-enter");
         root.classList.remove("title-running");
+        setTimeout(() => root.classList.remove("title-enter"), 1200);
         dai.el.style.visibility = "hidden";
         dai.shadow.style.opacity = 0;
         await wait(600);

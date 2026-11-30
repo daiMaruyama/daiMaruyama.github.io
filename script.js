@@ -1,7 +1,6 @@
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-/* タイトル画面。旧サイトの挙動をそのまま移植。
-   セッション中は初回だけ表示し、クリックまたはキー入力で消える。 */
+/* 初回訪問で幕を開く。本文への直リンクでは演出を省く。 */
 const intro = document.getElementById("intro");
 
 if (intro) {
@@ -12,7 +11,7 @@ if (intro) {
         // ストレージが使えない場合は毎回表示する。
     }
 
-    if (introSeen || motionQuery.matches) {
+    if (introSeen || motionQuery.matches || location.hash) {
         intro.classList.add("gone");
     } else {
         const dismissIntro = () => {
@@ -29,7 +28,7 @@ if (intro) {
             window.setTimeout(() => intro.classList.add("gone"), 700);
         };
 
-        window.setTimeout(dismissIntro, 2200);
+        window.setTimeout(dismissIntro, 1250);
         intro.addEventListener("click", dismissIntro);
         intro.addEventListener("keydown", dismissIntro);
         window.addEventListener("keydown", dismissIntro, { once: true });

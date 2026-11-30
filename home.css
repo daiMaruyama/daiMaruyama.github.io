@@ -1,7 +1,4 @@
-/* ============================================================
-   タイトル画面。旧サイトの実装をそのまま移植している。
-   色・書体・角度・アニメーションの数値は変更していない。
-   ============================================================ */
+/* 作品の幕が開くと、その奥にポートフォリオの本文が現れる。 */
 #intro {
     position: fixed;
     inset: 0;
@@ -11,29 +8,22 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    background: #0a0a0f;
     cursor: pointer;
-    transition: transform .55s cubic-bezier(.7, 0, .2, 1), opacity .4s ease .2s;
 }
-
-/* 網点の地。少し傾けて敷く。 */
-#intro::before {
-    content: "";
-    position: absolute;
-    inset: -20%;
-    background-image: radial-gradient(circle, rgba(230, 0, 41, .35) 1.6px, transparent 1.7px);
-    background-size: 15px 15px;
-    transform: rotate(-8deg);
-}
-
-/* 左側に差し込む赤のくさび。 */
+#intro::before,
 #intro::after {
     content: "";
     position: absolute;
-    inset: 0;
-    background: #e60029;
-    clip-path: polygon(0 0, 46% 0, 20% 100%, 0 100%);
+    inset-block: 0;
+    width: calc(50% + 1px);
+    background:
+        linear-gradient(to bottom, transparent 93%, #e0ac60 93% 93.4%, transparent 93.4%),
+        linear-gradient(to bottom, #26080966, transparent 28%, transparent 72%, #26080966),
+        repeating-linear-gradient(90deg, #571621 0%, #b52c39 4%, #ce4045 7%, #751f28 12%, #571621 14.2857%);
+    transition: transform .55s cubic-bezier(.5, 0, .25, 1);
 }
+#intro::before { left: 0; }
+#intro::after { right: 0; }
 
 .intro-name {
     position: relative;
@@ -95,12 +85,10 @@
     animation: intro-blink 1.1s steps(2, start) infinite;
 }
 
-/* 押すと上へ抜けていく。 */
-#intro.go {
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(-100%) rotate(-4deg) scale(1.1);
-}
+#intro.go { pointer-events: none; }
+#intro.go::before { transform: translateX(-101%); }
+#intro.go::after { transform: translateX(101%); }
+#intro.go > * { opacity: 0; transition: opacity .13s ease-out; }
 
 #intro.gone {
     display: none;

@@ -68,20 +68,27 @@
                 </section>
                 <section class="featured-section" id="projects" aria-labelledby="featured-heading">
                     <header class="home-section-heading"><h2 id="featured-heading">代表作</h2></header>
-                    <article class="opening-work" aria-labelledby="featured-title">
-                        <a class="opening-preview" href="projects/toy-or-not.html" aria-label="Toy or Not ? の作品紹介を見る">
+                    <article class="home-project-card featured-card" aria-labelledby="featured-title">
+                        <div class="home-project-media">
                             <img src="images/toy-or-not.jpg" width="460" height="215" alt="">
                             <video class="home-project-preview" muted loop playsinline preload="none" data-project-video data-video-src="videos/toy-or-not-gaze.mp4" aria-hidden="true"></video>
-                        </a>
-                        <div class="opening-work-copy">
-                            <h3 id="featured-title" lang="en"><a href="projects/toy-or-not.html">Toy or Not ?</a></h3>
-                            <p class="opening-credit">3人チーム ／ UE5.8・C++</p>
-                            <p>凝視されたら動けない、人間とおもちゃの非対称オンライン対戦。捕まった後も仲間と試合を楽しめる観戦テレビを作りました。</p>
-                            <div class="opening-links">
-                                <a href="projects/toy-or-not.html#title-story">寸劇からタイトルへ →</a>
-                                <a href="projects/toy-or-not.html#spectator-tv">観戦テレビを操作する →</a>
+                        </div>
+                        <div class="home-project-content">
+                            <div class="home-project-title">
+                                <h3 id="featured-title" lang="en">Toy or Not ?</h3>
+                                <div><span>UE5.8</span><span>C++</span><span>3人チーム</span></div>
                             </div>
-                            <p class="opening-store"><a href="https://store.steampowered.com/app/5582500/Toy_or_Not/">Steamストア ↗</a> ／ 2027年2月発売予定</p>
+                            <p>凝視されたら動けない、人間とおもちゃの非対称オンライン対戦。捕まった後も仲間と試合を楽しめる観戦テレビを作りました。</p>
+                            <div class="home-project-links">
+                                <a href="https://store.steampowered.com/app/5582500/Toy_or_Not/" target="_blank" rel="noopener noreferrer">Steamストア ↗</a>
+                                <a href="projects/toy-or-not.html">実装を見る →</a>
+                                <a href="https://github.com/daiMaruyama/toy-or-not" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                            </div>
+                            <ul>
+                                <li>寸劇からタイトルへのつなぎを実装</li>
+                                <li>観戦テレビ・ボイスチャット・画面比の判定を実装</li>
+                                <li>2027年2月 Steam発売予定</li>
+                            </ul>
                         </div>
                     </article>
                 </section>
@@ -91,10 +98,10 @@
             <header class="home-section-heading" data-reveal><h2>個人制作</h2></header>
             <div class="home-project-grid">
                 <article class="home-project-card" id="train-seat-survival-card" data-reveal>
-                    <a class="home-project-media" href="https://unityroom.com/games/trainseatsurvival" target="_blank" rel="noopener noreferrer" aria-label="座れ！サラリーマン！をUnityRoomで遊ぶ">
+                    <div class="home-project-media">
                         <img src="images/train-seat-open-seat.jpg" width="2336" height="1314" alt="">
                         <video class="home-project-preview" muted loop playsinline preload="none" poster="images/train-seat-open-seat.jpg" data-project-video data-video-src="videos/train-seat-survival-preview.mp4" aria-hidden="true"></video>
-                    </a>
+                    </div>
                     <div class="home-project-content">
                         <div class="home-project-title">
                             <h3>座れ！<wbr>サラリーマン！</h3>
@@ -115,10 +122,10 @@
                 </article>
 
                 <article class="home-project-card" id="zerooneslash-card" data-reveal>
-                    <a class="home-project-media" href="https://unityroom.com/games/zerooneslash" target="_blank" rel="noopener noreferrer" aria-label="ZeroOneSlashをUnityRoomで遊ぶ">
+                    <div class="home-project-media">
                         <img src="images/zerooneslash.jpg" alt="ZeroOneSlashのゲーム画面" loading="lazy">
                         <video class="home-project-preview" muted loop playsinline preload="none" poster="images/zerooneslash.jpg" data-project-video data-video-src="" aria-hidden="true"></video>
-                    </a>
+                    </div>
                     <div class="home-project-content">
                         <div class="home-project-title">
                             <h3>ZeroOneSlash</h3>

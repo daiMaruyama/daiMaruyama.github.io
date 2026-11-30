@@ -357,40 +357,20 @@
 .featured-section {
     scroll-margin-top: calc(var(--home-header-height, 76px) + 12px);
 }
-.opening-work {
-    background: var(--home-panel);
-    border: 1px solid var(--home-line);
-    border-radius: 8px;
-    transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
-}
-/* 個人制作のカードと同じく、乗せると浮いて押せることが分かるようにする。 */
-.opening-work:hover {
-    border-color: var(--home-text);
-    transform: translate(-3px, -3px);
-    box-shadow: 8px 8px 0 var(--home-red);
-}
-.opening-preview { position: relative; display: block; overflow: hidden; border-radius: 7px 7px 0 0; aspect-ratio: 2 / 1; background:#17151b; }
-.opening-preview img { display:block; width:100%; height:100%; object-fit:cover; object-position:left; transition: transform .45s ease, filter .45s ease; }
-.opening-preview:hover img { filter: brightness(.86); transform: scale(1.025); }
-@media (prefers-reduced-motion: reduce) {
-    .opening-work, .opening-preview img { transition: none; }
-}
-.opening-work-copy { padding: clamp(14px,1.6vw,22px); }
-.opening-work-copy h3 { margin:0; font: 800 clamp(1.6rem,2.8vw,2.5rem)/1.1 Inter,sans-serif; }
-.opening-work-copy h3 a { text-decoration:none; }
-.opening-work-copy p { margin: .7em 0 0; line-height: 1.65; }
-.opening-credit, .opening-store { font-size:.85rem; color:var(--home-muted); }
-.opening-links { display:flex; flex-wrap:wrap; gap: 0 20px; margin-top:10px; }
-.opening-links a { display:inline-flex; align-items:center; min-height:42px; font-weight:700; text-underline-offset:4px; }
-.opening-links a:is(:hover,:focus-visible) {color:var(--home-yellow);}
+/* 代表作も個人制作と同じカードで作り、画像の比率とタイトルの大きさだけ変える。 */
+.featured-card .home-project-media { aspect-ratio: 2.15 / 1; }
+.featured-card .home-project-media img { object-position: left center; }
+.featured-card .home-project-content { padding: clamp(14px, 1.6vw, 22px); }
+.featured-card .home-project-title h3 { font: 800 clamp(1.6rem, 2.8vw, 2.5rem)/1.1 Inter, sans-serif; }
+.featured-card .home-project-title { margin-bottom: 8px; }
+.featured-card .home-project-links { margin-top: 8px; }
+.featured-card .home-project-content ul { margin-top: 10px; padding-top: 10px; }
 @media(max-width:760px) {
     .opening-layout { grid-template-columns: minmax(0,1fr); gap:24px; padding-block:20px 28px; }
     .opening-byline h1 { font-size:clamp(2.7rem, 9vw, 3.5rem); }
     .opening-goal { font-size:1.1rem; }
     .opening-goal span { display:inline-block; }
     .opening-focus { margin-top:.4rem; font-size:.9rem; }
-    .opening-links { gap:0 14px; }
-    .opening-links a { font-size:.88rem; }
     .opening::before { clip-path: polygon(100% 0, 100% 65px, 80% 0); }
 }
 @media (max-width: 760px) and (max-height: 640px) {

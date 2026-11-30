@@ -703,11 +703,6 @@ html:has(#intro:not(.gone, .go)):not(.intro-skip) {
     opacity: 1;
 }
 
-.home-project-media:hover img {
-    filter: brightness(.86);
-    transform: scale(1.025);
-}
-
 .home-project-content {
     padding: 28px;
 }

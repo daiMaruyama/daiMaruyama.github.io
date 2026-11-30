@@ -74,21 +74,6 @@
     margin-bottom: clamp(20px, 3vw, 36px);
 }
 
-.home-contact-inner > div:first-child > p {
-    display: inline-block;
-    padding: 5px 10px 4px;
-    color: var(--home-text);
-    background: var(--home-red);
-    font-family: "Archivo Black", sans-serif;
-    font-size: .78rem;
-    letter-spacing: .08em;
-    transform: rotate(-3deg);
-}
-
-.home-contact h2 {
-    margin-top: 14px;
-}
-
 /* ---------- 代表作 ---------- */
 .home-project-grid {
     gap: 28px;
@@ -107,8 +92,7 @@
 
 /* 画像の枠はすべて16:9に揃える。中身で高さが変わらないようにする。 */
 .home-project-media,
-.home-project-card:first-child .home-project-media,
-.home-project-media--train {
+.home-project-card:first-child .home-project-media {
     min-height: 0;
     aspect-ratio: 16 / 9;
     padding: 0;
@@ -131,25 +115,6 @@
 
 .home-project-media.toy-card img {
     object-position: left center;
-}
-
-.home-project-media--train::after {
-    display: none;
-}
-
-.home-project-media--train i {
-    position: absolute;
-    right: 15px;
-    bottom: 13px;
-    z-index: 3;
-    margin: 0;
-}
-
-.home-project-media > span {
-    border-radius: 3px;
-    color: var(--home-text);
-    background: var(--home-red);
-    transform: rotate(-3deg);
 }
 
 /* 2枚目以降のカードは、本文の高さも揃える。 */

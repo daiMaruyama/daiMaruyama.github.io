@@ -695,96 +695,6 @@
     transform: scale(1.025);
 }
 
-.home-project-media > span {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    z-index: 2;
-    padding: 5px 8px;
-    color: var(--home-bg);
-    background: rgba(244, 244, 241, .92);
-    border-radius: 5px;
-    font-size: .64rem;
-    font-style: normal;
-    font-weight: 700;
-}
-
-.home-project-media--train {
-    padding: clamp(34px, 5vw, 70px);
-    display: flex;
-    flex-direction: column;
-    justify-content: end;
-    background:
-        linear-gradient(135deg, rgba(255, 255, 255, .08), transparent 45%),
-        #bb2d40;
-}
-
-.home-project-media--train::after {
-    content: "";
-    position: absolute;
-    top: -25%;
-    right: -10%;
-    width: 58%;
-    aspect-ratio: 1;
-    border: clamp(35px, 5vw, 70px) solid rgba(255, 255, 255, .08);
-    border-radius: 50%;
-}
-
-.home-project-media--train strong {
-    position: relative;
-    z-index: 2;
-    font-size: clamp(3.2rem, 6vw, 6.6rem);
-    line-height: .96;
-    letter-spacing: -.075em;
-}
-
-.home-project-media--train i {
-    position: relative;
-    z-index: 2;
-    margin-top: 20px;
-    font-size: .75rem;
-    font-style: normal;
-    font-weight: 700;
-}
-
-/* メイン作品だけは、静止画を土台に短いプレイ動画へ切り替える。
-   動画を見せつつ作品名と詳細導線が消えないよう、下部だけ暗く落とす。 */
-.home-project-media--video {
-    background: #111318;
-}
-
-.home-project-media--video > img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.home-project-media--video::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    width: auto;
-    aspect-ratio: auto;
-    background: linear-gradient(180deg, transparent 40%, rgba(10, 11, 14, .82) 100%);
-    border: 0;
-    border-radius: 0;
-    pointer-events: none;
-}
-
-.home-project-media--video > span,
-.home-project-media--video > strong,
-.home-project-media--video > i {
-    z-index: 3;
-}
-
-.home-project-media--video > strong {
-    font-size: clamp(2.7rem, 4.8vw, 5.5rem);
-    text-shadow: 0 2px 24px rgba(0, 0, 0, .45);
-}
-
 .home-project-content {
     padding: 28px;
 }
@@ -1376,14 +1286,6 @@
     .home-project-media,
     .home-project-card:first-child .home-project-media {
         min-height: 300px;
-    }
-
-    .home-project-media--train {
-        padding: 27px;
-    }
-
-    .home-project-media--video > strong {
-        font-size: clamp(2.2rem, 11vw, 3.2rem);
     }
 
     .home-project-content,

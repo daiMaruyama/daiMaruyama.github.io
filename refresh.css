@@ -361,9 +361,20 @@
     background: var(--home-panel);
     border: 1px solid var(--home-line);
     border-radius: 8px;
+    transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+/* 個人制作のカードと同じく、乗せると浮いて押せることが分かるようにする。 */
+.opening-work:hover {
+    border-color: var(--home-text);
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 var(--home-red);
 }
 .opening-preview { position: relative; display: block; overflow: hidden; border-radius: 7px 7px 0 0; aspect-ratio: 2 / 1; background:#17151b; }
-.opening-preview img { display:block; width:100%; height:100%; object-fit:cover; object-position:left; }
+.opening-preview img { display:block; width:100%; height:100%; object-fit:cover; object-position:left; transition: transform .45s ease, filter .45s ease; }
+.opening-preview:hover img { filter: brightness(.86); transform: scale(1.025); }
+@media (prefers-reduced-motion: reduce) {
+    .opening-work, .opening-preview img { transition: none; }
+}
 .opening-work-copy { padding: clamp(14px,1.6vw,22px); }
 .opening-work-copy h3 { margin:0; font: 800 clamp(1.6rem,2.8vw,2.5rem)/1.1 Inter,sans-serif; }
 .opening-work-copy h3 a { text-decoration:none; }

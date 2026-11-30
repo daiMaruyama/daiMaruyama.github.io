@@ -42,6 +42,12 @@
     color: var(--home-text);
     font-size: .85rem;
     transition: opacity .15s;
+    animation: intro-press 1.6s ease-in-out infinite;
+}
+/* 押されるのを待つ間も画面を止めない。ゆっくり浮き沈みしながら明滅させる。 */
+@keyframes intro-press {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(-5px); opacity: .45; }
 }
 
 /* 名前のステッカー文字：白い字・黒フチ・白い外縁・ずらした影。幕の上でも本文でも同じ字にする。 */
@@ -74,7 +80,7 @@
 }
 
 #intro.go { pointer-events: none; }
-#intro.go .intro-press { opacity: 0; }
+#intro.go .intro-press { opacity: 0; animation: none; }
 #intro.open::before { transform: translateX(-101%); }
 #intro.open::after { transform: translateX(101%); }
 

@@ -136,6 +136,13 @@ const createInkPop = (event) => {
 
 document.addEventListener("pointerdown", createInkPop);
 
+const homeHeader = document.querySelector(".home-header");
+if (homeHeader && "ResizeObserver" in window) {
+    new ResizeObserver(() => {
+        document.documentElement.style.setProperty("--home-header-height", homeHeader.offsetHeight + "px");
+    }).observe(homeHeader);
+}
+
 const navigationLinks = [...document.querySelectorAll(".home-nav a[href^='#']")];
 const navigationSections = navigationLinks
     .map((link) => document.querySelector(link.getAttribute("href")))

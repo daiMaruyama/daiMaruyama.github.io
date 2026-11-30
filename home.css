@@ -879,63 +879,54 @@
     font-size: .82rem;
 }
 
-.home-other-projects {
+.home-section.home-other-projects {
     padding-top: 40px;
+    scroll-margin-top: calc(var(--home-header-height, 76px) - 20px);
 }
 
 .home-other-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: 1px solid var(--home-line);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    gap: 14px;
 }
 
 .home-other-grid a {
-    padding: 22px 0;
-    display: flex;
-    justify-content: space-between;
-    gap: 24px;
+    display: grid;
+    grid-template-columns: 32% minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(14px, 2vw, 24px);
+    padding: 12px;
+    color: var(--home-text);
+    background: var(--home-panel);
+    border: 1px solid var(--home-line);
+    border-radius: 8px;
     text-decoration: none;
-    border-bottom: 1px solid var(--home-line);
-    transition: color .2s ease, padding .2s ease;
 }
 
-/* 行がリンクであることを示す矢印。ホバーで前に出る。 */
-.home-other-grid a::after {
-    content: "→";
-    color: var(--home-muted);
-    transition: transform .2s ease, color .2s ease;
-}
-
-.home-other-grid a:hover {
-    color: var(--home-yellow);
-}
-
-.home-other-grid a:hover::after {
-    color: var(--home-yellow);
-    transform: translateX(4px);
-}
-
-.home-other-grid a:nth-child(odd) {
-    padding-right: 24px;
-}
-
-.home-other-grid a:nth-child(even) {
-    padding-left: 24px;
-    border-left: 1px solid var(--home-line);
+.home-other-grid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 3px;
 }
 
 .home-other-grid strong {
-    font-size: .88rem;
+    display: block;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.45;
+    text-wrap: balance;
 }
 
-.home-other-grid span {
-    color: var(--home-muted);
-    font-size: .68rem;
-    text-align: right;
+.home-other-grid p {
+    margin: 5px 0 0;
+    color: #d1d3d8;
+    font-size: .9rem;
+    line-height: 1.65;
 }
 
-.home-other-grid a:hover strong {
-    color: var(--home-yellow);
+.home-other-grid a:is(:hover, :focus-visible) {
+    border-color: var(--home-yellow);
 }
 
 /* 彩度の高い赤を全面に敷くと、平坦な矩形として安く見えるうえ目が疲れる。
@@ -1323,16 +1314,6 @@
     .home-timeline article {
         grid-template-columns: 5.6rem minmax(0, 1fr);
         gap: 10px;
-    }
-
-    .home-other-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .home-other-grid a:nth-child(odd),
-    .home-other-grid a:nth-child(even) {
-        padding-inline: 0;
-        border-left: 0;
     }
 
     .home-contact-inner {

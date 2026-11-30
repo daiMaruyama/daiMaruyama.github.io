@@ -20,6 +20,8 @@
     <link rel="stylesheet" href="cursor.css">
     <script src="cursor.js" defer></script>
     <script src="script.js" defer></script>
+    <link rel="stylesheet" href="curtain.css">
+    <script defer src="curtain.js"></script>
 </head>
 <body class="portfolio-home">
     <div id="intro" role="button" tabindex="0" aria-label="クリックしてサイトへ進む">
@@ -44,48 +46,35 @@
     </header>
 
     <main id="main">
-        <section class="home-hero home-container" id="top">
-            <div class="home-hero-copy" data-reveal>
-                <p class="home-role">丸山 大輔 ／ 28卒 ゲームプログラマー</p>
-                <h1><span>誰かの人生の</span><span>一部になる</span><span>ゲームを作りたい。</span></h1>
-                <p class="home-introduction">つらい時期、ゲームが心の拠り所でした。友達と笑い合えて、あとで振り返ったときに「あの頃がよかった」と思えるゲームを、今度は自分が作ります。</p>
-                <p class="home-introduction home-introduction--small">UE5・C++で、3人チームの『Toy or Not ?』を開発中です（Steamで2027年2月発売予定）。モバイルゲーム開発企業でもアルバイトとして開発しています。</p>
-                <p><a class="home-nav-cta" href="projects/toy-or-not.html">代表作『Toy or Not ?』を見る →</a></p>
-
-            </div>
-            <figure class="home-portrait" data-reveal>
-                <a class="toy-cover" href="projects/toy-or-not.html#trailer" aria-label="凝視されると動けなくなる場面。Toy or Not ? の公式トレーラーを見る">
-                    <img src="images/toy-or-not-gaze.jpg" width="960" height="540" alt="">
-                    <video class="home-project-preview" muted loop playsinline preload="none" data-project-video data-video-src="videos/toy-or-not-gaze.mp4" aria-hidden="true"></video>
-                </a>
-            </figure>
-        </section>
-
-        <section class="home-section home-container" id="projects">
-            <header class="home-section-heading" data-reveal>
-                <h2>代表作</h2>
-            </header>
-
-            <div class="home-project-grid">
-                <article class="home-project-card" data-reveal>
-                    <a class="home-project-media toy-card" href="projects/toy-or-not.html" aria-label="Toy or Not ? の作品紹介を見る">
-                        <img src="images/toy-or-not.jpg" alt="">
-                        <video class="home-project-preview" muted loop playsinline preload="none" poster="images/toy-or-not.jpg" data-project-video data-video-src="videos/toy-or-not-preview.mp4" aria-hidden="true"></video>
+        <section class="opening" id="top" aria-labelledby="opening-name">
+            <div class="opening-layout home-container">
+                <div class="opening-byline">
+                    <p>28卒 ／ ゲームプログラマー</p>
+                    <h1 id="opening-name">丸山 大輔</h1>
+                    <p class="opening-goal"><span>誰かの人生の一部になる</span><span>ゲームを作りたい。</span></p>
+                </div>
+                <article class="opening-work" id="projects">
+                    <a class="opening-preview" href="projects/toy-or-not.html" aria-label="Toy or Not ? の作品紹介を見る">
+                        <img src="images/toy-or-not.jpg" width="460" height="215" alt="">
+                        <video class="home-project-preview" muted loop playsinline preload="none" data-project-video data-video-src="videos/toy-or-not-gaze.mp4" aria-hidden="true"></video>
                     </a>
-                    <div class="home-project-content">
-                        <div class="home-project-title">
-                            <h3 lang="en">Toy or Not ?</h3>
-                            <div><span>UE5.8</span><span>C++</span><span>3人チーム</span></div>
-                        </div>
-                        <p>凝視されたら動けない。人間とおもちゃに分かれて遊ぶ非対称オンライン対戦。</p>
-                        <p>捕まったあとも仲間と試合を見て盛り上がれるように、おもちゃ箱の中に観戦テレビを作りました。</p>
-                        <p><a href="https://store.steampowered.com/app/5582500/Toy_or_Not/">Steamストア公開中 ↗</a> ／ 2027年2月発売予定</p>
-                        <div class="home-project-links">
+                    <div class="opening-work-copy">
+                        <h2 lang="en"><a href="projects/toy-or-not.html">Toy or Not ?</a></h2>
+                        <p class="opening-credit">UE5.8・C++ ／ 3人チーム</p>
+                        <p>凝視されたら動けない、人間とおもちゃの非対称オンライン対戦。捕まった後も仲間と試合を楽しめる観戦テレビを作りました。</p>
+                        <div class="opening-links">
                             <a href="projects/toy-or-not.html#title-story">寸劇からタイトルへ →</a>
                             <a href="projects/toy-or-not.html#spectator-tv">観戦テレビを操作する →</a>
                         </div>
+                        <p class="opening-store"><a href="https://store.steampowered.com/app/5582500/Toy_or_Not/">Steamストア ↗</a> ／ 2027年2月発売予定</p>
                     </div>
                 </article>
+            </div>
+            <div class="opening-strip" aria-hidden="true"><div><span>MAKE IT FUN　★　MAKE IT JUICY　★　MAKE IT FEEL GOOD　★　</span><span>MAKE IT FUN　★　MAKE IT JUICY　★　MAKE IT FEEL GOOD　★　</span><span>MAKE IT FUN　★　MAKE IT JUICY　★　MAKE IT FEEL GOOD　★　</span><span>MAKE IT FUN　★　MAKE IT JUICY　★　MAKE IT FEEL GOOD　★　</span></div></div>
+        </section>
+        <section class="home-section home-container" id="solo-projects">
+            <header class="home-section-heading" data-reveal><h2>個人制作</h2></header>
+            <div class="home-project-grid">
                 <article class="home-project-card" data-reveal>
                     <a class="home-project-media" href="https://unityroom.com/games/trainseatsurvival" target="_blank" rel="noopener noreferrer" aria-label="座れ！サラリーマン！をUnityRoomで遊ぶ">
                         <img src="images/train-seat-gameplay.jpg" alt="">
@@ -208,6 +197,7 @@
                     <h2>私について</h2>
                 </header>
                 <div class="home-about-copy">
+                    <p>つらい時期、ゲームが心の拠り所でした。友達と笑い合えて、あとで振り返ったときに「あの頃がよかった」と思えるゲームを、今度は自分が作ります。</p>
                     <p>『Toy or Not ?』はハラハラを友達と分け合うために、『座れ！サラリーマン！』は日常の憂鬱を笑いに変えるために作りました。</p>
                     <h3>画面が切り替わる瞬間</h3>
                     <p>インゲームとアウトゲームのつなぎ目にこだわっています。ペルソナの総攻撃やシーン遷移のように、切り替わる瞬間にも心が動く演出を作りたいです。</p>
@@ -312,5 +302,6 @@
     <footer class="home-footer">
         <div class="home-container"><span>© 2026 Daisuke Maruyama</span><a href="#top">ページ上部へ ↑</a></div>
     </footer>
+    <div class="stage-curtain" aria-hidden="true"></div>
 </body>
 </html>

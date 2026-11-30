@@ -91,17 +91,8 @@
 }
 
 /* 画像の枠はすべて16:9に揃える。中身で高さが変わらないようにする。 */
-.home-project-media,
-.home-project-card:first-child .home-project-media {
-    min-height: 0;
-    aspect-ratio: 16 / 9;
-    padding: 0;
-}
+.home-project-media { min-height: 0; aspect-ratio: 16 / 9; }
 
-.home-project-card:first-child .home-project-media {
-    aspect-ratio: auto;
-    min-height: 100%;
-}
 
 .home-project-media.toy-card img,
 .home-project-media img {
@@ -118,18 +109,18 @@
 }
 
 /* 2枚目以降のカードは、本文の高さも揃える。 */
-.home-project-card:not(:first-child) {
+.home-project-card {
     display: flex;
     flex-direction: column;
 }
 
-.home-project-card:not(:first-child) .home-project-content {
+.home-project-card .home-project-content {
     flex: 1;
     display: flex;
     flex-direction: column;
 }
 
-.home-project-card:not(:first-child) .home-project-links {
+.home-project-card .home-project-links {
     margin-top: auto;
     padding-top: 22px;
 }
@@ -211,10 +202,6 @@
         box-shadow: 8px 8px 0 var(--home-red);
     }
 
-    .home-project-card:first-child .home-project-media {
-        aspect-ratio: 16 / 9;
-        min-height: 0;
-    }
 
     .home-strengths article {
         grid-template-columns: 56px minmax(0, 1fr);
@@ -240,9 +227,6 @@
     color: var(--home-yellow);
 }
 
-.home-project-card:first-child {
-    grid-template-columns: 1.15fr .85fr;
-}
 
 .home-contact-copy > p {
     color: var(--home-muted);
@@ -283,3 +267,56 @@
 .home-about-evidence h3 { margin-top: 0; }
 .home-about-evidence p { line-height: 1.85; }
 .home-about-evidence a { color: var(--home-yellow); }
+
+/* 表紙は赤い舞台、作品情報は映像とつながる暗い面に置く。 */
+.opening {
+    overflow: clip;
+    color: #fff9ef;
+    background: radial-gradient(#87092470 1px, transparent 1.5px) 0 0 / 8px 8px, #c31339;
+}
+.opening-layout {
+    display: grid;
+    grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+    gap: clamp(24px,5vw,80px);
+    align-items: center;
+    padding-block: clamp(38px,5vw,80px);
+}
+.opening-byline > p:first-child { margin: 0; font-weight: 700; }
+.opening-byline h1 {
+    margin: .17em 0 .32em;
+    font: 800 clamp(3.5rem,7.3vw,7.5rem)/1.12 "Noto Sans JP",sans-serif;
+    letter-spacing: -.07em;
+    transform: rotate(-3deg);
+    transform-origin: left bottom;
+    text-shadow: .045em .055em #411224;
+}
+.opening-goal { margin: 0; font-size: clamp(1.24rem,2.4vw,2.3rem); font-weight: 800; line-height: 1.5; }
+.opening-goal span { display: block; }
+.opening-work {
+    scroll-margin-top: calc(var(--home-header-height,76px) + 16px);
+    background: #17151b;
+    border: 2px solid #19151b;
+    border-radius: 8px;
+    box-shadow: 6px 7px 0 #690e29;
+}
+.opening-preview { position: relative; display: block; overflow: hidden; border-radius: 6px 6px 0 0; aspect-ratio: 16/9; background:#17151b; }
+.opening-preview img { display:block; width:100%; height:100%; object-fit:cover; object-position:left; }
+.opening-work-copy { padding: clamp(16px,2vw,28px); }
+.opening-work-copy h2 { margin:0; font: 800 clamp(1.6rem,2.8vw,2.5rem)/1.1 Inter,sans-serif; }
+.opening-work-copy h2 a { text-decoration:none; }
+.opening-work-copy p { margin: .7em 0 0; line-height: 1.65; }
+.opening-credit,.opening-store { font-size:.85rem; color:#dad4d8; }
+.opening-links { display:flex; flex-wrap:wrap; gap: 0 20px; margin-top:10px; }
+.opening-links a { display:inline-flex; align-items:center; min-height:42px; font-weight:700; text-underline-offset:4px; }
+.opening-links a:is(:hover,:focus-visible) {color:var(--home-yellow);}
+.opening-strip { overflow:hidden; background:var(--home-yellow); color:#19151b; padding:7px 0; }
+.opening-strip div { display:flex; width:max-content; animation: opening-roll 22s linear infinite; }
+.opening-strip span { white-space:nowrap; font:800 1rem/1.4 Inter,sans-serif; letter-spacing:.06em; }
+@keyframes opening-roll { to { transform:translateX(-25%); } }
+@media(max-width:760px) {
+    .opening-layout { grid-template-columns: minmax(0,1fr); gap:22px; padding-block:28px; }
+    .opening-goal span { display:inline-block; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .opening-strip div { animation:none; }
+}

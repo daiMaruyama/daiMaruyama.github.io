@@ -1460,7 +1460,7 @@
     }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 420px) {
     .home-nav { column-gap: 6px; }
     .home-nav a { font-size: .75rem; }
 }

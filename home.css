@@ -703,6 +703,11 @@ html:has(#intro:not(.gone, .go)):not(.intro-skip) {
     opacity: 1;
 }
 
+/* 動画が枠より端数ぶん小さく描かれても、下の静止画が縁に覗かないよう再生中は隠す。 */
+.home-project-media:has(.home-project-preview.is-ready) img {
+    visibility: hidden;
+}
+
 .home-project-content {
     padding: 28px;
 }

@@ -25,7 +25,10 @@ if (intro) {
             } catch {
                 // 保存できなくても表示の切り替えは行う。
             }
-            window.setTimeout(() => intro.classList.add("gone"), 700);
+            window.setTimeout(() => {
+                intro.classList.add("gone");
+                intro.dispatchEvent(new Event("introfinished"));
+            }, 700);
         };
 
         window.setTimeout(dismissIntro, 1250);
@@ -62,7 +65,9 @@ const projectVideos = [...document.querySelectorAll("[data-project-video]")]
     .filter(video => video.dataset.videoSrc?.trim());
 
 if (projectVideos.length) {
+    const posterHoldMs = 2200;
     let activeVideo = null;
+    let playbackTimer = 0;
     let frame = 0;
 
     const updatePreview = () => {
@@ -70,7 +75,7 @@ if (projectVideos.length) {
         let next = null;
         let nearest = Infinity;
 
-        if (!document.hidden && !motionQuery.matches) {
+        if (!document.hidden && !motionQuery.matches && (!intro || intro.classList.contains("gone"))) {
             const middle = window.innerHeight / 2;
             for (const video of projectVideos) {
                 const rect = video.getBoundingClientRect();
@@ -86,19 +91,21 @@ if (projectVideos.length) {
         }
 
         if (next === activeVideo) return;
+        window.clearTimeout(playbackTimer);
         if (activeVideo) {
             activeVideo.pause();
             activeVideo.classList.remove("is-ready");
         }
         activeVideo = next;
-        if (next) {
+        if (!next) return;
+        playbackTimer = window.setTimeout(() => {
             if (!next.hasAttribute("src")) next.src = next.dataset.videoSrc;
             next.play().then(() => {
                 if (activeVideo === next) next.classList.add("is-ready");
             }).catch(() => {
                 // 自動再生できない環境では静止画を表示する。
             });
-        }
+        }, posterHoldMs);
     };
 
     const schedulePreview = () => {
@@ -107,6 +114,7 @@ if (projectVideos.length) {
     window.addEventListener("scroll", schedulePreview, { passive: true });
     window.addEventListener("resize", schedulePreview);
     window.addEventListener("load", schedulePreview);
+    intro?.addEventListener("introfinished", schedulePreview, { once: true });
     document.addEventListener("visibilitychange", updatePreview);
     motionQuery.addEventListener("change", updatePreview);
     schedulePreview();

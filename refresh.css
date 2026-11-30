@@ -108,21 +108,61 @@
     object-position: left center;
 }
 
-/* 2枚目以降のカードは、本文の高さも揃える。 */
+/* 個人制作のカードは、見出しと操作の位置を揃える。 */
 .home-project-card {
+    scroll-margin-top: calc(var(--home-header-height, 76px) + 14px);
     display: flex;
     flex-direction: column;
+}
+
+.js .home-project-card:target {
+    opacity: 1;
+    transform: none;
+    transition: none;
 }
 
 .home-project-card .home-project-content {
     flex: 1;
     display: flex;
     flex-direction: column;
+    container-type: inline-size;
 }
 
 .home-project-card .home-project-links {
     margin-top: auto;
     padding-top: 22px;
+}
+
+.home-project-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: .85rem;
+}
+.home-project-links a:first-child {
+    padding-inline: 12px;
+    border: 1px solid var(--home-yellow);
+    border-radius: 6px;
+    color: var(--home-yellow);
+    text-decoration: none;
+}
+.home-project-links a:first-child:is(:hover, :focus-visible) {
+    color: var(--home-bg);
+    background: var(--home-yellow);
+}
+
+@container (max-width: 23rem) {
+    .home-project-card .home-project-links {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2px 20px;
+        justify-items: start;
+    }
+    .home-project-links a:first-child {
+        grid-column: 1 / -1;
+        justify-self: stretch;
+        justify-content: center;
+    }
 }
 
 .home-project-content > p {
@@ -328,7 +368,7 @@
 @media(max-width:760px) {
     .opening-layout { grid-template-columns: minmax(0,1fr); gap:22px; padding-block:28px; }
     .opening-goal span { display:inline-block; }
-    .opening::before { clip-path: polygon(0 0, 17% 0, 0 80px); }
+    .opening::before { clip-path: polygon(100% 0, 100% 65px, 80% 0); }
 }
 @media(prefers-reduced-motion:reduce) {
     .opening-strip div { animation:none; }

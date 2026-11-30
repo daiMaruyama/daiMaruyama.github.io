@@ -231,3 +231,13 @@
     .train-page .project-hero-top,
     .train-page .project-facts { grid-template-columns: minmax(0,1fr); }
 }
+
+/* 列幅に合わせて一行の長さを確保する。 */
+:is(.train-page, .darts-page) :is(.case-heading, .project-links-panel) {
+    container-type: inline-size;
+}
+:is(.train-page, .darts-page) :is(.case-heading, .project-links-panel) h2 {
+    font-size: clamp(1.45rem, 9cqi, 2.8rem);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}

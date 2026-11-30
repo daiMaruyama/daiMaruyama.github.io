@@ -16,6 +16,12 @@
     text-wrap: balance;
 }
 
+/* 名前や句点だけが次の行に落ちないよう、見出しは文節で折る。 */
+.home-hero h1 {
+    font-size: clamp(1.8rem, 3.6vw, 3.2rem);
+}
+.home-hero h1 span { display: inline-block; }
+
 /* ---------- 1画面目 ---------- */
 .home-hero {
     grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
@@ -31,7 +37,7 @@
 .home-portrait::before {
     content: "";
     position: absolute;
-    inset: -28px -28px 28px 28px;
+    inset: -18px 0 18px 18px;
     z-index: 0;
     background-image: radial-gradient(circle, rgba(230, 0, 41, .45) 1.6px, transparent 1.7px);
     background-size: 14px 14px;
@@ -219,7 +225,7 @@
 
 /* ---------- 連絡 ---------- */
 .home-contact h2 {
-    font-size: clamp(2.4rem, 4.4vw, 4rem);
+    font-size: clamp(2rem, 4.4vw, 4rem);
 }
 
 @media (max-width: 900px) {

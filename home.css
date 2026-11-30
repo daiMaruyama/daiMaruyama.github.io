@@ -1645,3 +1645,9 @@
     .home-nav { column-gap: 6px; }
     .home-nav a { font-size: .75rem; }
 }
+
+@media (max-height: 480px) and (orientation: landscape) {
+    .intro-name { font-size: min(9vw, 18vh); }
+    .intro-sub { margin: 12px 0 0; }
+    .intro-press { margin: 16px 0 0; }
+}

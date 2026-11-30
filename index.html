@@ -16,7 +16,18 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" href="refresh.css">
-    <script>document.documentElement.classList.add("js");</script>
+    <script>
+        document.documentElement.classList.add("js");
+        // 幕の要否は描く前に決める。script.js を待つと、戻ったときに最初の幕が一瞬映る。
+        (() => {
+            const root = document.documentElement;
+            const back = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+            let seen = false, curtain = false;
+            try { seen = sessionStorage.getItem("introSeen") === "1"; curtain = sessionStorage.getItem("tb-curtain") === "1"; } catch (e) {}
+            if (seen || back || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) root.classList.add("intro-skip");
+            if (curtain || back) root.classList.add("curtain-arrive");
+        })();
+    </script>
     <link rel="stylesheet" href="cursor.css">
     <script src="cursor.js" defer></script>
     <script src="script.js" defer></script>

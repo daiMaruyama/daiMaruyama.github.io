@@ -21,11 +21,13 @@
         }));
     }
     // 着いたとき：閉じて移ってきたなら開ける。
-    let arrived = false;
-    try { arrived = sessionStorage.getItem('tb-curtain') === '1'; sessionStorage.removeItem('tb-curtain'); } catch (e) {}
+    // 戻る・進むボタンで来たときも、幕を開けて迎える（離れる側は止められないので、開ける側だけ）。
+    let arrived = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    try { arrived = sessionStorage.getItem('tb-curtain') === '1' || arrived; sessionStorage.removeItem('tb-curtain'); } catch (e) {}
     if (arrived && on()) open(); else reset();
-    // 戻るボタンで、閉じたまま復元されたときは開けておく。
-    addEventListener('pageshow', e => { if (e.persisted) reset(); });
+    // 離れるときは閉じた幕で保存しておき、戻るボタンで復元されたら開ける。
+    addEventListener('pagehide', () => { if (on()) curtain.className = 'stage-curtain is-closed'; });
+    addEventListener('pageshow', e => { if (e.persisted) { if (on()) open(); else reset(); } });
 
     document.addEventListener('click', e => {
         const a = e.target.closest('a[href]');

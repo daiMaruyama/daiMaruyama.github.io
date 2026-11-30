@@ -11,7 +11,7 @@ if (intro) {
         // ストレージが使えない場合は毎回表示する。
     }
 
-    if (introSeen || motionQuery.matches || location.hash) {
+    if (document.documentElement.classList.contains("intro-skip") || introSeen || motionQuery.matches || location.hash) {
         intro.classList.add("gone");
     } else {
         const dismissIntro = () => {

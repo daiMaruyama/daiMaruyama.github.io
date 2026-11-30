@@ -54,7 +54,8 @@
 #intro.go::after { transform: translateX(101%); }
 #intro.go > * { opacity: 0; transition: opacity .13s ease-out; }
 
-#intro.gone {
+#intro.gone,
+html.intro-skip #intro {
     display: none;
 }
 

@@ -7,7 +7,11 @@
     <meta name="description" content="人間とおもちゃの非対称オンライン対戦。寸劇、観戦テレビ、画面比による公平性など、担当した実装を紹介します。">
     <script>
         // 幕を閉じて移ってきたときは、描く前から幕で覆っておく（一瞬中身が見えないように）。
-        try { if (sessionStorage.getItem('tb-curtain') === '1') document.documentElement.classList.add('curtain-arrive'); } catch (e) {}
+        // 戻る・進むボタンで来たときも同じく覆う。
+        {
+            const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+            try { if (back || sessionStorage.getItem('tb-curtain') === '1') document.documentElement.classList.add('curtain-arrive'); } catch (e) {}
+        }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Mochiy+Pop+One&amp;family=Yusei+Magic&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap" rel="stylesheet">

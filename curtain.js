@@ -8,8 +8,13 @@
     let leaving = false;
     function open() {
         cloth.snapClosed();
+        // 「#その他の制作」などへ戻ってきたときは、幕が閉じている間に一瞬でその場所へ移っておく。
+        // なめらかスクロールのままだと、幕が開いてから上から滑っていくのが見えてしまう。
+        root.style.scrollBehavior = 'auto';
+        const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView();
         root.classList.remove('curtain-arrive');
-        cloth.open();
+        cloth.open().then(() => { root.style.scrollBehavior = ''; });
     }
     // 開いている途中に押されたら、今の位置からそのまま閉じ直す（cloth.js が向きを変える）。
     function close(then) {

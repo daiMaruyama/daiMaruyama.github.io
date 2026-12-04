@@ -264,7 +264,15 @@
 .toy-page .story-routes { margin: 1rem 0 0; }
 .toy-page .story-routes div {
     display: flex; gap: 1rem; align-items: baseline;
-    padding: .65rem 0;
+    position: relative;
+    padding: calc(.65rem + 2px) .5rem .65rem;
+    border-radius: 6px;
+    transition: background .2s;
+}
+.toy-page .story-routes > div::before {
+    content: "";
+    position: absolute;
+    inset: 0 .5rem auto;
     border-top: 2px dashed rgba(59, 27, 9, .3);
 }
 .toy-page .story-routes dt { flex: 0 0 auto; font: 400 .95rem var(--heading); color: var(--toy); }
@@ -382,7 +390,6 @@
 .story-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 .story-film:not(.is-playing) .story-skip,
 .story-film.is-playing .story-replay { display: none; }
-.toy-page .story-routes > div { transition: background .2s; border-radius: 6px; padding-left: .5rem; padding-right: .5rem; }
 .toy-page .story-routes > div.is-on { background: rgba(255, 214, 91, .45); }
 
 /* ============================================================

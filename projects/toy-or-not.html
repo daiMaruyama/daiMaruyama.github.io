@@ -67,15 +67,18 @@
                             </div>
                         </div>
                         <figcaption>
-                            <p>吹き出しが読みづらいという声を受け、セリフは画面下の字幕にまとめました。</p>
-                            <p>タイトル画面では、光を当てるとおもちゃが固まる演出を試しました。実際に遊ぶとバグで止まったように見えたので、クリックするとおもちゃが踊る形に作り直しました。</p>
+                            <h3>最後のコマと、タイトル画面を同じ絵にする</h3>
+                            <p>切り替わる瞬間まで光と色を揃えるため、寸劇はUEのシーケンサーで作りました。タイトルと同じステージ・同じ描画設定で再生し、最後のコマにメニューを重ねています。</p>
                             <dl class="story-routes">
                                 <div><dt>通常再生</dt><dd>寸劇 → 最後の場面にタイトルが重なる → メニュー</dd></div>
                                 <div><dt>スキップ</dt><dd>寸劇 → 暗転して、最後のコマで停止</dd></div>
                             </dl>
                         </figcaption>
                     </figure>
-                    <p class="toy-code"><b>コードを読む</b><a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/Source/ToonStory/Core/TBTitleGameMode.cpp"><code>TBTitleGameMode.cpp</code></a> <a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/Source/ToonStory/Core/TBTitleStory.h"><code>TBTitleStory.h</code></a> <a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/Source/ToonStory/Core/TBTitleEmote.cpp"><code>TBTitleEmote.cpp</code></a></p>
+                    <h3>遊んでもらって作り直したところ</h3>
+                    <p>吹き出しが読みづらいという声を受けて、セリフを画面下の字幕にまとめました。</p>
+                    <p>タイトルで光を当てるとおもちゃが固まる演出は、遊んでみるとバグで止まったように見えました。そこで、クリックするとおもちゃが踊る形に変えました。</p>
+                    <p class="toy-code"><b>コードを読む</b><a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/Source/ToonStory/Core/TBTitleGameMode.cpp">メニューへの切り替えとスキップ <code>TBTitleGameMode.cpp</code></a> <a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/Source/ToonStory/Core/TBTitleStory.h">寸劇の進行 <code>TBTitleStory.h</code></a> <a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/Source/ToonStory/Core/TBTitleEmote.cpp">クリックで踊る反応 <code>TBTitleEmote.cpp</code></a></p>
                 </div>
             </div>
         </section>

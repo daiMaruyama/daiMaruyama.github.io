@@ -62,8 +62,8 @@
                                 <div class="story-blackout" aria-hidden="true"></div>
                             </div>
                             <div class="story-controls">
-                                <button type="button" class="story-skip">タイトルまで進む <span aria-hidden="true">→</span></button>
-                                <button type="button" class="story-replay">寸劇を再生</button>
+                                <button type="button" class="story-skip">寸劇をスキップ</button>
+                                <button type="button" class="story-replay">寸劇を見る</button>
                             </div>
                         </div>
                         <figcaption>
@@ -146,7 +146,7 @@
             <div class="case-grid">
                 <div class="case-heading"><span>04</span><h2><span class="heading-text">声で距離と<wbr>役柄を伝える</span></h2></div>
                 <div class="case-copy">
-                    <p>人間とおもちゃを声でも聞き分けられるようにしました。リアルタイムで届く声にUEの音声処理を組み込み、話す速さを保ったまま、役柄に合わせて音程を変えています。</p>
+                    <p>人間とおもちゃを声でも聞き分けられるようにしました。UEのピッチシフターを使って、ボイスチャットの音源にかけるエフェクト（Source Effect）を自作しました。話す速さを保ったまま、役柄に合わせて声の高さを変えています。</p>
                     <figure class="toy-flow" data-hide="row" aria-label="ボイスチャットの聞こえ方">
                         <div><strong>距離</strong><span>遠い相手の声は小さく</span></div>
                         <div><strong>おもちゃ箱</strong><span>箱越しの声はこもる</span></div>
@@ -175,12 +175,19 @@
             <div class="case-grid">
                 <div class="case-heading"><span>06</span><h2><span class="heading-text">待たせない<wbr>読み込み</span></h2></div>
                 <div class="case-copy">
-                    <p>部屋に入るとき、ロード画面のアヒルが一瞬止まって見えました。Unreal Insightsで調べると、到着直後に必要なデータを同期読み込みしていました。そこで、出発時に非同期で先読みするように変えました。</p>
-                    <dl class="loading-result" aria-label="ロード画面のアヒルが止まって見えた時間">
-                        <div><dt>先読み前の停止時間</dt><dd>0.22〜0.37秒</dd></div>
-                        <div><dt>先読み後の停止時間</dt><dd>0.05〜0.14秒</dd></div>
+                    <p>部屋に入るとき、ロード画面のアヒルが一瞬止まって見えました。Unreal Insightsで到着直後の1フレームを調べると、約0.49秒のうち約0.28秒をデータの同期読み込みに使っていました。同じフレームに、ほかのプレイヤーの見た目の反映とマイクの起動も重なっていました。</p>
+                    <p>誰が入室しても使うデータは、出発時に非同期で先読みするようにしました。見た目の反映とマイクの起動は、幕が閉じきってから行います。</p>
+                    <h3>マイクの起動タイミングを変えた前後の比較</h3>
+                    <p>部屋に入る側で、ロード動画の引き継ぎ直後にアヒルが止まって見える時間を各3回測りました。</p>
+                    <dl class="loading-result">
+                        <div><dt>変更前</dt><dd>0.22〜0.37秒</dd></div>
+                        <div><dt>幕が閉じてから起動</dt><dd>0.05〜0.14秒</dd></div>
                     </dl>
-                    <p class="toy-code"><b>コードを読む</b><a href="https://github.com/daiMaruyama/toy-or-not/blob/1b15061e7542f963289e03aa7feb57d6582886cb/Source/ToonStory/UI/Loading/TBLoadingScreenSubsystem.cpp"><code>BeginArrivalPreload</code> · 到着時に必要なデータの先読み</a></p>
+                    <p>先読み単独の効果は未計測です。</p>
+                    <p class="toy-code"><b>コードを読む</b>
+                        <a href="https://github.com/daiMaruyama/toy-or-not/blob/e30fe273d7854b764552e006d1d26a9faf8d9eeb/Source/ToonStory/UI/Loading/TBLoadingScreenSubsystem.cpp#L132"><code>BeginArrivalPreload</code> · 到着時に必要なデータの先読み</a>
+                        <a href="https://github.com/daiMaruyama/toy-or-not/blob/e30fe273d7854b764552e006d1d26a9faf8d9eeb/Source/ToonStory/Core/TBLobbyArrivalGate.h#L10"><code>UTBLobbyArrivalGate</code> · 幕が閉じきってから処理を再開する合図</a>
+                    </p>
                 </div>
             </div>
         </section>

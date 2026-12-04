@@ -162,6 +162,7 @@
 .toy-page .case-section {
     position: relative;
     border-top: 3px solid var(--outline);
+    padding-block: clamp(48px, 6vw, 84px);
     background: transparent;
 }
 .toy-page .case-section:nth-of-type(even) {
@@ -171,6 +172,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
     max-width: 980px;
+    margin-inline: auto;
 }
 /* style.css の sticky（top: 100px）を打ち消す。 */
 .toy-page .case-heading { position: relative; top: auto; }
@@ -488,19 +490,59 @@
 #title-story figcaption > p, #title-story .case-copy > p:not(.toy-code) {
     max-inline-size: 44rem;
 }
-#title-story .toy-code {
+.toy-page .case-copy > .toy-code {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 }
-#title-story .toy-code b { grid-column: 1 / -1; }
-#title-story .toy-code a { padding: .55rem .85rem; }
-#title-story .toy-code code { display: block; }
+.toy-page .toy-code b { grid-column: 1 / -1; }
+.toy-page .toy-code a { padding: .55rem .85rem; }
+#title-story .toy-code code, #loading .toy-code code { display: block; }
 
 .loading-result {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem 2.5rem;
+    gap: .75rem 1.5rem;
     margin-block: 1.25rem;
 }
 .loading-result dt { font-size: .9rem; }
 .loading-result dd { margin: .2em 0 0; font-size: 1.45rem; font-weight: 700; }
+
+.toy-page .case-copy > .toy-code:has(a:only-of-type) {
+    grid-template-columns: minmax(0, max-content);
+}
+.loading-diagnosis p { line-height: 1.9; margin: 0 0 .85rem; }
+.loading-measurement {
+    padding: clamp(16px, 2vw, 24px);
+    border: 2px solid var(--outline);
+    border-radius: 12px;
+    background: var(--paper-strong);
+}
+.loading-measurement h3 { margin: 0; font-size: 1.1rem; text-wrap: balance; }
+.loading-measurement p { margin: .7rem 0 0; line-height: 1.7; }
+.loading-measurement p:last-child { color: var(--muted); font-size: .88rem; }
+.loading-result { border-block: 1px solid #c5ad8d; padding-block: .75rem; }
+@media (min-width: 960px) {
+    #loading .case-copy {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 0 clamp(24px, 4vw, 54px);
+        align-items: start;
+    }
+    #loading .toy-code { grid-column: 1 / -1; }
+}
+@media (max-width: 650px) {
+    #voice .toy-flow { gap: 0; }
+    #voice .toy-flow > div {
+        display: grid;
+        grid-template-columns: 6rem 1fr;
+        align-items: baseline;
+        gap: .5rem;
+        padding: .75rem;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    #voice .toy-flow > div + div { border-top: 0; }
+    #voice .toy-flow > div:first-child { border-radius: 12px 12px 0 0; }
+    #voice .toy-flow > div:last-of-type { border-radius: 0 0 12px 12px; }
+    #voice .toy-flow span { margin: 0; }
+}

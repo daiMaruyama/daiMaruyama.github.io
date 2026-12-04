@@ -175,18 +175,22 @@
             <div class="case-grid">
                 <div class="case-heading"><span>06</span><h2><span class="heading-text">待たせない<wbr>読み込み</span></h2></div>
                 <div class="case-copy">
-                    <p>部屋に入るとき、ロード画面のアヒルが一瞬止まって見えました。Unreal Insightsで到着直後の1フレームを調べると、約0.49秒のうち約0.28秒をデータの同期読み込みに使っていました。同じフレームに、ほかのプレイヤーの見た目の反映とマイクの起動も重なっていました。</p>
-                    <p>誰が入室しても使うデータは、出発時に非同期で先読みするようにしました。見た目の反映とマイクの起動は、幕が閉じきってから行います。</p>
-                    <h3>マイクの起動タイミングを変えた前後の比較</h3>
-                    <p>部屋に入る側で、ロード動画の引き継ぎ直後にアヒルが止まって見える時間を各3回測りました。</p>
-                    <dl class="loading-result">
-                        <div><dt>変更前</dt><dd>0.22〜0.37秒</dd></div>
-                        <div><dt>幕が閉じてから起動</dt><dd>0.05〜0.14秒</dd></div>
-                    </dl>
-                    <p>先読み単独の効果は未計測です。</p>
+                    <div class="loading-diagnosis">
+                        <p>部屋に入るとき、ロード画面のアヒルが一瞬止まって見えました。Unreal Insightsで到着直後の1フレームを調べると、約0.49秒のうち約0.28秒をデータの同期読み込みに使っていました。同じフレームに、ほかのプレイヤーの見た目の反映とマイクの起動も重なっていました。</p>
+                        <p>誰が入室しても使うデータは、出発時に非同期で先読みするようにしました。見た目の反映とマイクの起動は、幕が閉じきってから行います。</p>
+                    </div>
+                    <section class="loading-measurement">
+                        <h3>マイクの起動タイミングによる差</h3>
+                        <p>部屋に入る側で、ロード動画の引き継ぎ直後にアヒルが止まって見える時間を各3回測りました。</p>
+                        <dl class="loading-result">
+                            <div><dt>変更前</dt><dd>0.22〜0.37秒</dd></div>
+                            <div><dt>幕が閉じてから起動</dt><dd>0.05〜0.14秒</dd></div>
+                        </dl>
+                        <p>先読み単独の効果は未計測です。</p>
+                    </section>
                     <p class="toy-code"><b>コードを読む</b>
-                        <a href="https://github.com/daiMaruyama/toy-or-not/blob/e30fe273d7854b764552e006d1d26a9faf8d9eeb/Source/ToonStory/UI/Loading/TBLoadingScreenSubsystem.cpp#L132"><code>BeginArrivalPreload</code> · 到着時に必要なデータの先読み</a>
-                        <a href="https://github.com/daiMaruyama/toy-or-not/blob/e30fe273d7854b764552e006d1d26a9faf8d9eeb/Source/ToonStory/Core/TBLobbyArrivalGate.h#L10"><code>UTBLobbyArrivalGate</code> · 幕が閉じきってから処理を再開する合図</a>
+                        <a href="https://github.com/daiMaruyama/toy-or-not/blob/e30fe273d7854b764552e006d1d26a9faf8d9eeb/Source/ToonStory/UI/Loading/TBLoadingScreenSubsystem.cpp#L132">到着時に必要なデータの先読み <code>BeginArrivalPreload</code></a>
+                        <a href="https://github.com/daiMaruyama/toy-or-not/blob/e30fe273d7854b764552e006d1d26a9faf8d9eeb/Source/ToonStory/Core/TBLobbyArrivalGate.h#L10">幕が閉じてから処理を再開 <code>UTBLobbyArrivalGate</code></a>
                     </p>
                 </div>
             </div>

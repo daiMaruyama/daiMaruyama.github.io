@@ -39,7 +39,7 @@
                 </figure>
                 <dl class="project-facts">
                     <div><dt>開発</dt><dd>3人チーム ／ 2026年9月から制作中</dd></div>
-                    <div><dt>担当実装</dt><dd>寸劇とタイトル、観戦テレビ、画面比の判定、ボイスチャット、開発フロー</dd></div>
+                    <div><dt>担当実装</dt><dd>寸劇とタイトル、観戦テレビ、凝視の判定範囲、ボイスチャット、ロード画面、開発フロー</dd></div>
                     <div><dt>実装規模</dt><dd>担当C++ 約1万4千行 ／ 作品の自動テスト 約190本</dd></div>
                     <div><dt>公開状況</dt><dd>Steamストア公開中 ／ 2027年2月発売予定</dd></div>
                 </dl>
@@ -70,8 +70,8 @@
                             <h3>最後のコマをタイトル画面に</h3>
                             <p>切り替わる瞬間まで光と色を揃えるため、寸劇はUEのシーケンサーで作りました。タイトルと同じステージ・同じ描画設定で再生し、最後のコマにメニューを重ねています。</p>
                             <dl class="story-routes">
-                                <div><dt>通常再生<small>今回の経路</small></dt><dd>最後のコマにタイトルが重なり、メニューが開く。</dd></div>
-                                <div><dt>スキップ<small>今回の経路</small></dt><dd>暗転が明けると、同じコマでメニューが開く。</dd></div>
+                                <div><dt>通常再生</dt><dd>最後のコマにタイトルが重なり、メニューが開く。</dd></div>
+                                <div><dt>スキップ</dt><dd>暗転が明けると、同じコマでメニューが開く。</dd></div>
                             </dl>
                         </figcaption>
                     </figure>
@@ -110,7 +110,7 @@
                             </div>
                         </div>
                         <figcaption>
-                        <p><strong>箱の中の仲間が同じ試合を観戦できる仕組みを担当しました。</strong> ゲームではチャンネル番号だけを同期し、観戦映像は箱の中にいる端末で描画します。</p>
+                        <p><strong>箱の中の仲間が同じ試合を観戦できる仕組みを担当しました。</strong> 全員の端末で観戦映像を描くと、テレビを見られないプレイヤーにも描画の負荷がかかります。そこで同期するのはチャンネル番号だけにして、映像は箱の中の端末だけで描きます。</p>
                         <div class="tv-network">
                             <strong class="tv-source">サーバーがチャンネル番号を共有</strong>
                             <div class="tv-clients">
@@ -146,7 +146,7 @@
             <div class="case-grid">
                 <div class="case-heading"><span>04</span><h2><span class="heading-text">声で距離と<wbr>役柄を伝える</span></h2></div>
                 <div class="case-copy">
-                    <p>距離と箱の位置に応じて聞こえ方を変え、人間とおもちゃの声を分けるピッチシフトを自作しました。</p>
+                    <p>人間とおもちゃを声でも聞き分けられるようにしました。リアルタイムで届く声にUEの音声処理を組み込み、話す速さを保ったまま、役柄に合わせて音程を変えています。</p>
                     <figure class="toy-flow" data-hide="row" aria-label="ボイスチャットの聞こえ方">
                         <div><strong>距離</strong><span>遠い相手の声は小さく</span></div>
                         <div><strong>おもちゃ箱</strong><span>箱越しの声はこもる</span></div>
@@ -158,16 +158,29 @@
         </section>
         <section class="case-section" id="development">
             <div class="case-grid">
-                <div class="case-heading"><span>05</span><h2><span class="heading-text">担当範囲と<wbr>/quiz</span></h2>
+                <div class="case-heading"><span>05</span><h2><span class="heading-text">AIと進める<wbr>開発</span></h2>
                 </div>
                 <div class="case-copy">
-                    <p>寸劇とタイトル、観戦テレビ、画面比に応じた判定範囲、ボイスチャットを担当しました。AIのコーディング支援を使い、仕様と仕組みは自分で決めています。変更内容を理解してから共有するために、<code>/quiz</code> を導入しました。</p>
+                    <p>AIのコーディング支援を使い、仕様と仕組みは自分で決めています。変更内容を理解してから共有するために、<code>/quiz</code> を導入しました。</p>
                     <figure class="toy-flow" data-hide="row" aria-label="変更内容の理解を確認する手順">
                         <div><strong>/quiz</strong><span>変更内容から4択を3問</span></div>
                         <div><strong>合格してpush</strong><span>合格まで変更を送れない</span></div>
                         <div><strong>GitHub Actions</strong><span>PRで合格記録を確認</span></div>
                     </figure>
                     <p class="toy-code"><b>コードを読む</b><a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/.github/workflows/quiz.yml"><code>quiz.yml</code></a></p>
+                </div>
+            </div>
+        </section>
+        <section class="case-section" id="loading">
+            <div class="case-grid">
+                <div class="case-heading"><span>06</span><h2><span class="heading-text">待たせない<wbr>読み込み</span></h2></div>
+                <div class="case-copy">
+                    <p>部屋に入るとき、ロード画面のアヒルが一瞬止まって見えました。Unreal Insightsで調べると、到着直後に必要なデータを同期読み込みしていました。そこで、出発時に非同期で先読みするように変えました。</p>
+                    <dl class="loading-result" aria-label="ロード画面のアヒルが止まって見えた時間">
+                        <div><dt>先読み前の停止時間</dt><dd>0.22〜0.37秒</dd></div>
+                        <div><dt>先読み後の停止時間</dt><dd>0.05〜0.14秒</dd></div>
+                    </dl>
+                    <p class="toy-code"><b>コードを読む</b><a href="https://github.com/daiMaruyama/toy-or-not/blob/1b15061e7542f963289e03aa7feb57d6582886cb/Source/ToonStory/UI/Loading/TBLoadingScreenSubsystem.cpp"><code>BeginArrivalPreload</code> · 到着時に必要なデータの先読み</a></p>
                 </div>
             </div>
         </section>

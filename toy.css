@@ -275,8 +275,6 @@
 .story-routes > div + div { border-inline-start: 1px solid var(--outline); }
 .story-routes dt { display: flex; align-items: baseline; gap: .65rem; font-weight: 700; }
 .story-routes dd { margin: .3rem 0 0; text-wrap: balance; }
-.story-routes small { display: none; color: var(--toy); font-size: .78rem; }
-.story-routes .is-on small { display: inline; }
 @media (max-width: 640px) {
     .toy-page .story-routes { grid-template-columns: 1fr; }
     .story-routes > div + div { border-inline-start: 0; border-top: 1px solid var(--outline); }
@@ -497,3 +495,12 @@
 #title-story .toy-code b { grid-column: 1 / -1; }
 #title-story .toy-code a { padding: .55rem .85rem; }
 #title-story .toy-code code { display: block; }
+
+.loading-result {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    margin-block: 1.25rem;
+}
+.loading-result dt { font-size: .9rem; }
+.loading-result dd { margin: .2em 0 0; font-size: 1.45rem; font-weight: 700; }

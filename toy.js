@@ -17,7 +17,11 @@ const isStill = () => document.body.classList.contains('still');
     const routes = document.querySelectorAll('#title-story .story-routes > div');
     let played = false;
 
-    const route = i => routes.forEach((r, k) => r.classList.toggle('is-on', k === i));
+    const route = i => routes.forEach((r, k) => {
+        r.classList.toggle('is-on', k === i);
+        if (k === i) r.setAttribute('aria-current', 'true');
+        else r.removeAttribute('aria-current');
+    });
     function state(name) {
         film.classList.toggle('is-playing', name === 'playing');
         film.classList.toggle('is-ended', name === 'ended');

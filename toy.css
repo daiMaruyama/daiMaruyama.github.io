@@ -475,3 +475,14 @@
     opacity: 0;
     box-shadow: inset 0 0 var(--shade-size, 110px) 14px rgba(150, 44, 34, .55);
 }
+
+#title-story figcaption > p, #title-story .case-copy > p:not(.toy-code) {
+    max-inline-size: 44rem;
+}
+#title-story .toy-code {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+#title-story .toy-code b { grid-column: 1 / -1; }
+#title-story .toy-code a { padding: .55rem .85rem; }
+#title-story .toy-code code { display: block; }

@@ -261,22 +261,26 @@
 }
 
 /* 寸劇の2つの経路 */
-.toy-page .story-routes { margin: 1rem 0 0; }
-.toy-page .story-routes div {
-    display: flex; gap: 1rem; align-items: baseline;
-    position: relative;
-    padding: calc(.65rem + 2px) .5rem .65rem;
-    border-radius: 6px;
-    transition: background .2s;
+.toy-page .story-routes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 44rem;
+    margin: 1rem 0 0;
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--paper-strong);
 }
-.toy-page .story-routes > div::before {
-    content: "";
-    position: absolute;
-    inset: 0 .5rem auto;
-    border-top: 2px dashed rgba(59, 27, 9, .3);
+.story-routes > div { padding: .75rem 1rem; }
+.story-routes > div + div { border-inline-start: 1px solid var(--outline); }
+.story-routes dt { display: flex; align-items: baseline; gap: .65rem; font-weight: 700; }
+.story-routes dd { margin: .3rem 0 0; text-wrap: balance; }
+.story-routes small { display: none; color: var(--toy); font-size: .78rem; }
+.story-routes .is-on small { display: inline; }
+@media (max-width: 640px) {
+    .toy-page .story-routes { grid-template-columns: 1fr; }
+    .story-routes > div + div { border-inline-start: 0; border-top: 1px solid var(--outline); }
 }
-.toy-page .story-routes dt { flex: 0 0 auto; font: 400 .95rem var(--heading); color: var(--toy); }
-.toy-page .story-routes dd { margin: 0; }
 
 /* 観戦テレビの図 */
 .toy-page .tv-network { margin: 1.2rem auto 0; max-width: 42rem; text-align: center; }

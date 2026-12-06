@@ -157,26 +157,11 @@
                 </div>
             </div>
         </section>
-        <section class="case-section" id="development">
-            <div class="case-grid">
-                <div class="case-heading"><span>05</span><h2><span class="heading-text">AIと進める<wbr>開発</span></h2>
-                </div>
-                <div class="case-copy">
-                    <p>AIのコーディング支援を使い、仕様と仕組みは自分で決めています。変更内容を理解してから共有するために、<code>/quiz</code> を導入しました。</p>
-                    <figure class="toy-flow" data-hide="row" aria-label="変更内容の理解を確認する手順">
-                        <div><strong>/quiz</strong><span>変更内容から4択を3問</span></div>
-                        <div><strong>合格してpush</strong><span>合格まで変更を送れない</span></div>
-                        <div><strong>GitHub Actions</strong><span>PRで合格記録を確認</span></div>
-                    </figure>
-                    <p class="toy-code"><b>コードを読む</b><a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/.github/workflows/quiz.yml"><code>quiz.yml</code></a></p>
-                </div>
-            </div>
-        </section>
         <section class="case-section" id="loading">
             <div class="case-grid">
-                <div class="case-heading"><span>06</span><h2><span class="heading-text">待たせない<wbr>読み込み</span></h2></div>
+                <div class="case-heading"><span>05</span><h2><span class="heading-text">待たせない<wbr>読み込み</span></h2></div>
                 <div class="case-copy">
-                    <p>入室時、ロード画面のアヒルが止まる場面が2つありました。配布版を Unreal Insights で調べ、それぞれの処理をいつ行うか見直しました。</p>
+                    <p>入室時、ロード画面のアヒルが止まる場面が2つありました。12月4日に配布版を Unreal Insights で調べ、それぞれの処理をいつ行うか見直しました。</p>
                     <table class="loading-stalls" aria-label="アヒルが止まった場面と対策">
                         <thead><tr><th scope="col">止まった場面</th><th scope="col">分かったこと</th><th scope="col">どうしたか</th></tr></thead>
                         <tbody>
@@ -201,11 +186,26 @@
                         </dl>
                         <p>先読み単独の効果は未計測です。</p>
                     </section>
-                    <p>重い処理を幕の裏にまとめたので、準備が早く終わっても、アヒルを2秒止めずに見せてから幕を閉じられるようになりました。</p>
+                    <p>重い処理を幕の裏にまとめたので、準備が早く終わっても、アヒルが動く様子を2秒見せてから幕を閉じられるようになりました。</p>
                     <p class="toy-code"><b>コードを読む</b>
                         <a href="https://github.com/daiMaruyama/toy-or-not/blob/main/Source/ToonStory/UI/Loading/TBLoadingScreenSubsystem.cpp#L132">到着時に必要なデータの先読み <code>BeginArrivalPreload</code></a>
                         <a href="https://github.com/daiMaruyama/toy-or-not/blob/main/Source/ToonStory/Core/TBLobbyArrivalGate.h#L10">幕が閉じてから処理を再開 <code>UTBLobbyArrivalGate</code></a>
                     </p>
+                </div>
+            </div>
+        </section>
+        <section class="case-section" id="development">
+            <div class="case-grid">
+                <div class="case-heading"><span>06</span><h2><span class="heading-text">AIと進める<wbr>開発</span></h2>
+                </div>
+                <div class="case-copy">
+                    <p>AIのコーディング支援を使い、仕様と仕組みは自分で決めています。変更内容を理解してから共有するために、<code>/quiz</code> を導入しました。</p>
+                    <figure class="toy-flow" data-hide="row" aria-label="変更内容の理解を確認する手順">
+                        <div><strong>/quiz</strong><span>変更内容から4択を3問</span></div>
+                        <div><strong>合格してpush</strong><span>合格まで変更を送れない</span></div>
+                        <div><strong>GitHub Actions</strong><span>PRで合格記録を確認</span></div>
+                    </figure>
+                    <p class="toy-code"><b>コードを読む</b><a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/.github/workflows/quiz.yml"><code>quiz.yml</code></a></p>
                 </div>
             </div>
         </section>

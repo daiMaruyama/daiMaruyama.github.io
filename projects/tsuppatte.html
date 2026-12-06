@@ -5,10 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>はっきよいよい つっぱって！｜丸山大輔</title>
     <meta name="description" content="連打と相撲を組み合わせたゲームジャム作品「はっきよいよい つっぱって！」の制作記録。">
+    <script>
+        // 幕を閉じて移ってきたときは、描く前から幕で覆っておく（一瞬中身が見えないように）。
+        // 戻る・進むボタンで来たときも同じく覆う。
+        {
+            const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+            try { if (back || sessionStorage.getItem('tb-curtain') === '1') document.documentElement.classList.add('curtain-arrive'); } catch (e) {}
+        }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../curtain.css">
+    <script defer src="../cloth.js"></script>
+    <script defer src="../curtain.js"></script>
 </head>
 <body class="project-page">
     <header class="project-header"><a href="../index.html#other-projects">その他の制作へ</a><span class="project-name">DAISUKE MARUYAMA / ARCHIVE 04</span></header>
@@ -49,5 +60,6 @@
         <section class="project-links-panel"><h2>連打で勝負する</h2><p>WebGL版と共同リポジトリを公開しています。</p><div class="project-actions"><a class="button button--dark" href="https://unityroom.com/games/tsuppatte" target="_blank" rel="noopener noreferrer">Play ↗</a><a class="button button--plain" href="https://github.com/M1zuki018/glab-jam25-b" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></section>
     </main>
     <nav class="project-next"><a href="shootingtwinkle.html">← PREV: SHOOTING TWINKLE</a><a href="virus.html">NEXT: VIRUS →</a></nav>
+    <div class="stage-curtain" aria-hidden="true"></div>
 </body>
 </html>

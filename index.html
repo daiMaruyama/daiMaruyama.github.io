@@ -12,7 +12,7 @@
     <meta property="og:url" content="https://daimaruyama.github.io/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@700&amp;family=Noto+Sans+JP:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=RocknRoll+One&amp;family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@700&amp;family=Noto+Sans+JP:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" href="refresh.css">
@@ -30,15 +30,16 @@
     </script>
     <link rel="stylesheet" href="cursor.css">
     <script src="cursor.js" defer></script>
+    <script src="cloth.js" defer></script>
+    <script src="intro-run.js" defer></script>
     <script src="script.js" defer></script>
     <link rel="stylesheet" href="curtain.css">
     <script defer src="curtain.js"></script>
 </head>
 <body class="portfolio-home">
-    <div id="intro" role="button" tabindex="0" aria-label="クリックしてサイトへ進む">
-        <p class="intro-name">丸山 大輔</p>
-        <p class="intro-sub">ゲームプログラマー</p>
-        <p class="intro-press">クリックで幕を開く</p>
+    <div id="intro" role="button" tabindex="0" aria-label="幕を開けてサイトへ進む">
+        <p class="intro-name name-sticker" aria-hidden="true"><span>丸山</span><span class="intro-slot">大</span><span>輔</span></p>
+        <p class="intro-press"><span class="intro-press-mouse">クリック</span><span class="intro-press-touch">タップ</span>で幕を開く</p>
     </div>
     <a class="home-skip" href="#main">本文へ移動</a>
 
@@ -62,26 +63,33 @@
             <div class="opening-layout home-container">
                 <section class="opening-byline" aria-labelledby="opening-name">
                     <p>28卒 ／ ゲームプログラマー</p>
-                    <h1 id="opening-name">丸山 大輔</h1>
+                    <h1 id="opening-name" class="name-sticker">丸山大輔</h1>
                     <p class="opening-goal"><span>誰かの人生の一部になる</span><span>ゲームを作りたい。</span></p>
                     <p class="opening-focus">画面が切り替わる瞬間や、<wbr>ボタンを押したときの手応えに<wbr>こだわっています。</p>
                 </section>
                 <section class="featured-section" id="projects" aria-labelledby="featured-heading">
                     <header class="home-section-heading"><h2 id="featured-heading">代表作</h2></header>
-                    <article class="opening-work" aria-labelledby="featured-title">
-                        <a class="opening-preview" href="projects/toy-or-not.html" aria-label="Toy or Not ? の作品紹介を見る">
+                    <article class="home-project-card featured-card" aria-labelledby="featured-title">
+                        <div class="home-project-media">
                             <img src="images/toy-or-not.jpg" width="460" height="215" alt="">
                             <video class="home-project-preview" muted loop playsinline preload="none" data-project-video data-video-src="videos/toy-or-not-gaze.mp4" aria-hidden="true"></video>
-                        </a>
-                        <div class="opening-work-copy">
-                            <h3 id="featured-title" lang="en"><a href="projects/toy-or-not.html">Toy or Not ?</a></h3>
-                            <p class="opening-credit">3人チーム ／ UE5.8・C++</p>
-                            <p>凝視されたら動けない、人間とおもちゃの非対称オンライン対戦。捕まった後も仲間と試合を楽しめる観戦テレビを作りました。</p>
-                            <div class="opening-links">
-                                <a href="projects/toy-or-not.html#title-story">寸劇からタイトルへ →</a>
-                                <a href="projects/toy-or-not.html#spectator-tv">観戦テレビを操作する →</a>
+                        </div>
+                        <div class="home-project-content">
+                            <div class="home-project-title">
+                                <h3 id="featured-title" lang="en">Toy or Not ?</h3>
+                                <div><span>UE5.8</span><span>C++</span><span>3人チーム</span></div>
                             </div>
-                            <p class="opening-store"><a href="https://store.steampowered.com/app/5582500/Toy_or_Not/">Steamストア ↗</a> ／ 2027年2月発売予定</p>
+                            <p>凝視されたら動けない、人間とおもちゃの非対称オンライン対戦。捕まった後も仲間と試合を楽しめる観戦テレビを作りました。</p>
+                            <div class="home-project-links">
+                                <a href="https://store.steampowered.com/app/5582500/Toy_or_Not/" target="_blank" rel="noopener noreferrer">Steamストア ↗</a>
+                                <a href="projects/toy-or-not.html">実装を見る →</a>
+                                <a href="https://github.com/daiMaruyama/toy-or-not" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                            </div>
+                            <ul>
+                                <li>寸劇からタイトルへのつなぎを実装</li>
+                                <li>観戦テレビ・ボイスチャット・画面比の判定を実装</li>
+                                <li>2027年2月 Steam発売予定</li>
+                            </ul>
                         </div>
                     </article>
                 </section>
@@ -91,10 +99,10 @@
             <header class="home-section-heading" data-reveal><h2>個人制作</h2></header>
             <div class="home-project-grid">
                 <article class="home-project-card" id="train-seat-survival-card" data-reveal>
-                    <a class="home-project-media" href="https://unityroom.com/games/trainseatsurvival" target="_blank" rel="noopener noreferrer" aria-label="座れ！サラリーマン！をUnityRoomで遊ぶ">
+                    <div class="home-project-media">
                         <img src="images/train-seat-open-seat.jpg" width="2336" height="1314" alt="">
                         <video class="home-project-preview" muted loop playsinline preload="none" poster="images/train-seat-open-seat.jpg" data-project-video data-video-src="videos/train-seat-survival-preview.mp4" aria-hidden="true"></video>
-                    </a>
+                    </div>
                     <div class="home-project-content">
                         <div class="home-project-title">
                             <h3>座れ！<wbr>サラリーマン！</h3>
@@ -115,10 +123,10 @@
                 </article>
 
                 <article class="home-project-card" id="zerooneslash-card" data-reveal>
-                    <a class="home-project-media" href="https://unityroom.com/games/zerooneslash" target="_blank" rel="noopener noreferrer" aria-label="ZeroOneSlashをUnityRoomで遊ぶ">
+                    <div class="home-project-media">
                         <img src="images/zerooneslash.jpg" alt="ZeroOneSlashのゲーム画面" loading="lazy">
                         <video class="home-project-preview" muted loop playsinline preload="none" poster="images/zerooneslash.jpg" data-project-video data-video-src="" aria-hidden="true"></video>
-                    </a>
+                    </div>
                     <div class="home-project-content">
                         <div class="home-project-title">
                             <h3>ZeroOneSlash</h3>
@@ -148,32 +156,32 @@
             </header>
             <div class="home-other-grid">
                 <a href="projects/shapepuzzles.html">
-                    <img src="images/2025.11.22.png" alt="" loading="lazy">
-                    <div><strong>Shape Puzzles</strong><p>図形を回して置くパズル。3人チームで操作の実装をリード。</p></div>
+                    <span class="home-other-thumb"><img src="images/2025.11.22.png" alt="" loading="lazy"></span>
+                    <strong>Shape Puzzles</strong><small>チーム3人・約1か月</small>
                 </a>
                 <a href="projects/turnoffthelights.html">
-                    <img src="images/turnoffthelights.jpg" alt="" loading="lazy">
-                    <div><strong>Turn Off The Lights</strong><p>消すとまた点けられる。家の照明をめぐる一人称ゲーム。</p></div>
+                    <span class="home-other-thumb"><img src="images/turnoffthelights.jpg" alt="" loading="lazy"></span>
+                    <strong>Turn Off The Lights</strong><small>個人・2026.04–07</small>
                 </a>
                 <a href="projects/anaai.html">
-                    <img src="images/anaai.jpg" alt="" loading="lazy">
-                    <div><strong>いますぐあなたに会いたいの</strong><p>会いたい気持ちと焦りを、ボタンの連打で表す。</p></div>
+                    <span class="home-other-thumb"><img src="images/anaai.jpg" alt="" loading="lazy"></span>
+                    <strong>いますぐ<wbr>あなたに<wbr>会いたいの</strong><small>個人・約2週間</small>
                 </a>
                 <a href="projects/shootingtwinkle.html">
-                    <img src="images/2025.08.04.jpg" alt="" loading="lazy">
-                    <div><strong>Shooting Twinkle</strong><p>2人対戦の弾幕シューティング。攻撃パターンと再戦時の画面遷移を担当。</p></div>
+                    <span class="home-other-thumb"><img src="images/2025.08.04.jpg" alt="" loading="lazy"></span>
+                    <strong>Shooting Twinkle</strong><small>チーム・ゲームジャム2日</small>
                 </a>
                 <a href="projects/tsuppatte.html">
-                    <img src="images/2025.08.08.jpg" alt="" loading="lazy">
-                    <div><strong>はっきよいよい つっぱって！</strong><p>連打した回数が移動距離になる相撲ゲーム。学内ゲームジャム最多得票数賞。</p></div>
+                    <span class="home-other-thumb"><img src="images/2025.08.08.jpg" alt="" loading="lazy"><span class="home-other-award">最多得票数賞</span></span>
+                    <strong>はっきよいよい つっぱって！</strong><small>チーム・ゲームジャム2日</small>
                 </a>
                 <a href="projects/virus.html">
-                    <img src="images/2025.07.03.jpg" alt="" loading="lazy">
-                    <div><strong>Virus</strong><p>敵の弱点を見抜いて一撃で倒す、体内が舞台のタワーディフェンス。</p></div>
+                    <span class="home-other-thumb"><img src="images/2025.07.03.jpg" alt="" loading="lazy"></span>
+                    <strong>Virus</strong><small>個人・約2週間</small>
                 </a>
                 <a href="projects/frontslimers.html">
-                    <img src="images/2025.05.22.jpg" alt="" loading="lazy">
-                    <div><strong>Front Slimers</strong><p>初ゲームジャムで作ったタワーディフェンス。敵キャラクターを担当。</p></div>
+                    <span class="home-other-thumb"><img src="images/2025.05.22.jpg" alt="" loading="lazy"></span>
+                    <strong>Front Slimers</strong><small>チーム・ゲームジャム2日</small>
                 </a>
             </div>
         </section>
@@ -185,23 +193,24 @@
 
             <h3 class="home-year">1年次 <small>2025.04〜</small></h3>
             <div class="home-timeline">
-                <article data-reveal><time datetime="2025-04">2025.04</time><div><h3>ゲームプログラミングを開始</h3><p>Unity・C#で制作を始めました。</p></div></article>
-                <article data-reveal><time datetime="2025-08">2025.08</time><div><h3>学内ゲームジャム 最多得票数賞</h3><p>『はっきよいよい つっぱって！』</p></div></article>
-                <article data-reveal><time datetime="2025-11">2025.11</time><div><h3>『Shape Puzzles』でリードプログラマーを担当</h3><p>3人チームで制作。</p></div></article>
-                <article data-reveal><time datetime="2026-02">2026.02</time><div><h3>学内審査会 優秀賞</h3><p>『ZeroOneSlash』</p></div></article>
-                <article data-reveal><time datetime="2026-03">2026.03</time><div><h3>ゲームループとチーム統合を担当</h3><p>Unity1week・TeamB</p></div></article>
+                <article data-reveal><time datetime="2025-04">2025.04</time><div><h3><span class="home-kind">入学</span>バンタンゲームアカデミー ゲームプログラマー専攻</h3><p>Unity・C#でゲーム制作を開始。</p></div></article>
+                <article data-reveal><time datetime="2025-08">2025.08</time><div><h3><span class="home-kind home-kind--award">受賞</span>ゲームジャム 最多得票数賞『はっきよいよい つっぱって！』</h3><p>Project G-Lab主催・2日間のチーム制作。ゲームロジックとバランス調整を担当。</p></div></article>
+                <article data-reveal><time datetime="2025-11">2025.11</time><div><h3><span class="home-kind">制作</span>『Shape Puzzles』リードプログラマー</h3><p>3人チームで操作の実装を担当し、GitHubの運用とコード規約も整備。</p></div></article>
+                <article data-reveal><time datetime="2026-02">2026.02</time><div><h3><span class="home-kind home-kind--award">受賞</span>学内審査会 優秀賞『ZeroOneSlash』</h3><p>個人制作のダーツゲーム。照準・スコア計算とオンラインランキングを実装。</p></div></article>
+                <article data-reveal><time datetime="2026-03">2026.03</time><div><h3><span class="home-kind">制作</span>unity1week ゲームジャム</h3><p>3人チームで、ゲームループ・ラウンド進行・UIの統合とPRの管理を担当。</p></div></article>
+                <article data-reveal><time datetime="2026-03">2026.03</time><div><h3><span class="home-kind">制作</span>クリッカーゲームのチーム制作</h3><p>資源を管理する仕組みを設計し、キャラクターの挙動を実装。</p></div></article>
             </div>
             <h3 class="home-year">2年次 <small>2026.04〜</small></h3>
             <div class="home-timeline">
-                <article data-reveal><time datetime="2026-05">2026.05〜現在</time><div><h3>モバイルゲーム開発企業でアルバイト</h3><p>運営中タイトルを改修。新規事業ではゲームの企画・開発と収益目標の設定を担当。</p></div></article>
-                <article data-reveal><time datetime="2026-07">2026.07</time><div><h3>学内審査会 敢闘賞</h3><p>『座れ！サラリーマン！』</p></div></article>
-                <article data-reveal><time datetime="2026-08">2026.08</time><div><h3>基本情報技術者試験 合格</h3></div></article>
-                <article data-reveal><time datetime="2026-08">2026.08</time><div><h3>コロプラ 1day</h3><p>ゲーム設計ワークに参加。</p></div></article>
-                <article data-reveal><time datetime="2026-09">2026.09</time><div><h3>サイバーエージェント 2days</h3><p>実タイトルのバグ修正・機能追加を経験。</p></div></article>
-                <article data-reveal><time datetime="2026-09">2026.09</time><div><h3>マーベラス 2days</h3><p>アニメーションとシェーダーの基礎を学習。</p></div></article>
-                <article data-reveal><time datetime="2026-09">2026.09</time><div><h3>『Toy or Not ?』制作開始</h3><p>3人チームで、UE5・C++を使って開発。</p></div></article>
-                <article data-reveal><time datetime="2026-11">2026.11</time><div><h3>『Toy or Not ?』Steamストアページ公開</h3></div></article>
-                <article data-reveal><time datetime="2026-11">2026.11</time><div><h3>CAPCOM Hackathon 3位</h3></div></article>
+                <article data-reveal><time datetime="2026-05">2026.05〜現在</time><div><h3><span class="home-kind">実務</span>モバイルゲーム開発企業で長期アルバイト</h3><p>運営中タイトルを改修。新規事業ではゲームの企画・開発と収益目標の設定を担当。</p></div></article>
+                <article data-reveal><time datetime="2026-07">2026.07</time><div><h3><span class="home-kind home-kind--award">受賞</span>学内審査会 敢闘賞『座れ！サラリーマン！』</h3><p>個人制作。企画・設計・実装・UI・レベルを一人で担当。</p></div></article>
+                <article data-reveal><time datetime="2026-08">2026.08</time><div><h3><span class="home-kind">インターン</span>コロプラ 1dayインターン</h3><p>運営中タイトルを題材に、ゲーム設計のワークに参加。</p></div></article>
+                <article data-reveal><time datetime="2026-09">2026.09</time><div><h3><span class="home-kind">資格</span>基本情報技術者試験 合格</h3><p>アルバイト・制作と並行して取得。</p></div></article>
+                <article data-reveal><time datetime="2026-09">2026.09</time><div><h3><span class="home-kind">インターン</span>マーベラス 2daysインターン</h3><p>モデルのアニメーションとシェーダーの基礎を、講義と実習で学習。</p></div></article>
+                <article data-reveal><time datetime="2026-09">2026.09</time><div><h3><span class="home-kind">インターン</span>サイバーエージェント CA Game Gym</h3><p>ここで得た考え方を、許可を得て /quiz として『Toy or Not ?』に持ち帰った。</p></div></article>
+                <article data-reveal><time datetime="2026-09">2026.09</time><div><h3><span class="home-kind">制作</span>『Toy or Not ?』制作開始</h3><p>自分から声をかけて3人チームを立ち上げ、UE5・C++で開発。</p></div></article>
+                <article data-reveal><time datetime="2026-11">2026.11</time><div><h3><span class="home-kind">公開</span>『Toy or Not ?』Steamストアページ公開</h3><p>2027年2月発売予定。</p></div></article>
+                <article data-reveal><time datetime="2026-11">2026.11</time><div><h3><span class="home-kind home-kind--award">受賞</span>CAPCOM Hackathon 3位</h3><p>4人チーム・2日間で、Unityのゲームを制作。</p></div></article>
             </div>
         </section>
 
@@ -239,7 +248,7 @@
                         <span class="home-profile-arrow" aria-hidden="true">↗</span>
                     </a>
                     <a href="https://atcoder.jp/users/mgnl633" target="_blank" rel="noopener noreferrer">
-                        <span class="home-profile-mark home-profile-mark--atcoder" aria-hidden="true"></span>
+                        <span class="home-profile-mark"><img src="images/atcoder.png" alt=""></span>
                         <span class="home-profile-copy"><strong>AtCoder</strong><small>緑（888）</small></span>
                         <span class="home-profile-arrow" aria-hidden="true">↗</span>
                     </a>
@@ -293,10 +302,6 @@
                                 送信
                                 <svg class="icon icon--out" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
                             </button>
-                            <a class="home-button" href="https://github.com/daiMaruyama" target="_blank" rel="noopener noreferrer">
-                                GitHub
-                                <svg class="icon icon--out" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-                            </a>
                         </div>
                         <p class="home-form-status" data-form-status role="status" aria-live="polite"></p>
                     </form>

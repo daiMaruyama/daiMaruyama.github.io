@@ -25,13 +25,22 @@ if (intro) {
             } catch {
                 // 保存できなくても表示の切り替えは行う。
             }
-            window.setTimeout(() => {
+            const finish = () => {
                 intro.classList.add("gone");
                 intro.dispatchEvent(new Event("introfinished"));
-            }, 700);
+            };
+            // 足の生えた「大」が走ってきて名前が完成し、その着地で幕が開く（intro-run.js）。
+            if (window.playTitleRun) {
+                window.playTitleRun(intro).then(finish, () => {
+                    window.openIntroCurtain ? window.openIntroCurtain(intro) : intro.classList.add("open");
+                    window.setTimeout(finish, 600);
+                });
+            } else {
+                window.openIntroCurtain ? window.openIntroCurtain(intro) : intro.classList.add("open");
+                window.setTimeout(finish, 700);
+            }
         };
 
-        window.setTimeout(dismissIntro, 1250);
         intro.addEventListener("click", dismissIntro);
         intro.addEventListener("keydown", dismissIntro);
         window.addEventListener("keydown", dismissIntro, { once: true });

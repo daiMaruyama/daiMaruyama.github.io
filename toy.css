@@ -337,7 +337,6 @@
 .toy-page .toy-related p { margin: 12px 0 0; }
 .toy-page .toy-related p a { color: var(--ink); }
 
-.toy-page footer.project-header { position: static; justify-content: flex-end; border-top: 3px solid var(--outline); border-bottom: 0; }
 
 @media (max-width: 820px) {
     .toy-page .project-hero-top { grid-template-columns: minmax(0, 1fr); }

@@ -17,47 +17,128 @@
     inset-block: 0;
     width: calc(50% + 1px);
     background:
-        linear-gradient(to bottom, transparent 93%, #e0ac60 93% 93.4%, transparent 93.4%),
-        linear-gradient(to bottom, #26080966, transparent 28%, transparent 72%, #26080966),
-        repeating-linear-gradient(90deg, #571621 0%, #b52c39 4%, #ce4045 7%, #751f28 12%, #571621 14.2857%);
+        linear-gradient(to bottom, transparent 93.5%, #daa857 93.5% 94.9%, transparent 94.9%),
+        linear-gradient(90deg, #671926 0 15%, #a32836 15% 34%, #c94146 34% 52%, #da5453 52% 60%, #b82f3b 60% 87%, #862331 87% 100%) 0 0 / calc(100% / 7) 100% repeat-x;
     transition: transform .55s cubic-bezier(.5, 0, .25, 1);
 }
 #intro::before { left: 0; }
-#intro::after { right: 0; }
+#intro::after { right: 0; scale: -1 1; }
+/* cloth.js の布が描けたら、代わりの絵は隠す */
+#intro.has-cloth::before,
+#intro.has-cloth::after { display: none; }
+#intro .cloth { z-index: 1; }
 
 .intro-name,
-.intro-sub,
 .intro-press {
     position: relative;
     z-index: 2;
     margin: 0;
 }
 .intro-name {
-    color: var(--home-text);
     font-size: clamp(3rem, 9vw, 6.5rem);
-    line-height: 1.2;
 }
-.intro-sub {
-    margin-top: 12px;
-    color: var(--home-yellow);
-    font-size: 1rem;
-    font-weight: 600;
-}
+.intro-name span { display: inline-block; transform-origin: 50% 100%; }
+/* 「大」の場所は空けておき、押すと足の生えた「大」が走ってきて収まる。 */
+.intro-slot { visibility: hidden; }
 .intro-press {
     margin-top: 36px;
     color: var(--home-text);
     font-size: .85rem;
+    transition: opacity .15s;
+    animation: intro-press 1.6s ease-in-out infinite;
+}
+/* 押されるのを待つ間も画面を止めない。ゆっくり浮き沈みしながら明滅させる。 */
+@keyframes intro-press {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(-5px); opacity: .45; }
+}
+
+/* 名前のステッカー文字：白い字・黒フチ・白い外縁・ずらした影。幕の上でも本文でも同じ字にする。 */
+.name-sticker {
+    font-family: "RocknRoll One", sans-serif;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    color: #fff;
+    -webkit-text-stroke: .15em #111;
+    paint-order: stroke fill;
+    filter:
+        drop-shadow(.045em 0 0 #fff) drop-shadow(-.045em 0 0 #fff)
+        drop-shadow(0 .045em 0 #fff) drop-shadow(0 -.045em 0 #fff)
+        drop-shadow(.06em .08em 0 #111);
+}
+.name-sticker--red {
+    filter:
+        drop-shadow(.045em 0 0 #fff) drop-shadow(-.045em 0 0 #fff)
+        drop-shadow(0 .045em 0 #fff) drop-shadow(0 -.045em 0 #fff)
+        drop-shadow(.06em .08em 0 var(--home-red, #e60029));
+}
+
+/* 押し方の案内は、タッチ端末ではタップと出す。 */
+.intro-press-touch { display: none; }
+@media (hover: none) {
+    .intro-press-mouse { display: none; }
+    .intro-press-touch { display: inline; }
 }
 
 #intro.go { pointer-events: none; }
-#intro.go::before { transform: translateX(-101%); }
-#intro.go::after { transform: translateX(101%); }
-#intro.go > * { opacity: 0; transition: opacity .13s ease-out; }
+#intro.go .intro-press { opacity: 0; animation: none; }
+#intro.open::before { transform: translateX(-101%); }
+#intro.open::after { transform: translateX(101%); }
 
 #intro.gone,
 html.intro-skip #intro {
     display: none;
 }
+
+/* 幕が開いて名前が本文に着地するまで、裏の本文だけがスクロールしないようにする。 */
+html:has(#intro:not(.gone)):not(.intro-skip) {
+    overflow: hidden;
+}
+
+/* 走ってきた名前が本文に着地するまで、本文の名前と周りの文は隠しておく。 */
+html.title-running #opening-name { visibility: hidden; }
+.opening-byline > p { transition: opacity .3s; }
+html.title-running .opening-byline > p { opacity: 0; }
+
+/* 名前が着地するまで、ヘッダー・代表作・背景の模様も隠しておき、着地を合図に順に出す。 */
+html.title-running .home-header,
+html.title-running .featured-section,
+html.title-running .opening::before { opacity: 0; }
+
+/* ヘッダーは上から降り、代表作は名前と同じく上から落ちてきて着地する。 */
+html.title-enter .home-header { animation: reveal-down .45s cubic-bezier(.2, .8, .3, 1) .1s both; }
+html.title-enter .featured-section { animation: reveal-drop .55s linear .2s both; }
+html.title-enter .opening::before { animation: reveal-fade .4s ease-out both; }
+
+@keyframes reveal-down { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes reveal-drop {
+    0% { transform: translateY(-70px); opacity: 0; animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+    45% { transform: translateY(0) scale(1, 1); opacity: 1; animation-timing-function: ease-out; }
+    60% { transform: translateY(0) scale(1.03, .96); }
+    78% { transform: translateY(-10px) scale(.99, 1.01); animation-timing-function: ease-in; }
+    100% { transform: none; opacity: 1; }
+}
+@keyframes reveal-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* 走る名前と、足元の砂ぼこり */
+.title-actor,
+.title-shadow,
+.title-fx {
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+}
+.title-fx { inset: 0; }
+.title-actor { transform-origin: 50% 100%; will-change: transform; }
+.title-actor svg { position: absolute; top: 88%; overflow: visible; transform-origin: 50% 0; }
+.title-shadow { border-radius: 50%; background: rgba(0, 0, 0, .35); }
+.title-puff { position: absolute; border-radius: 50%; background: #fff; border: 2px solid #111; }
+.title-line { position: absolute; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .85); }
+.title-tick { position: absolute; width: 4px; border-radius: 2px; background: var(--home-yellow, #e8f35a); transform-origin: 50% 100%; }
 
 .portfolio-home {
     --home-bg: #101114;
@@ -268,7 +349,6 @@ html.intro-skip #intro {
 
 /* 和文見出し。欧文用の詰め(-.07em)と行間(.92)だと和文は潰れるため、
    字間を緩め行間を開いている。 */
-.intro-name,
 .home-hero h1 {
     font-family: "Noto Sans JP", sans-serif;
     font-weight: 800;
@@ -461,14 +541,6 @@ html.intro-skip #intro {
        色を潰さず、明度だけ少し落として並びを揃える。 */
     opacity: .88;
     transition: opacity .2s ease, filter .2s ease;
-}
-
-.home-profile-mark--atcoder::before {
-    content: "";
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #69bf86;
 }
 
 .home-profile-links a:hover .home-profile-mark img {
@@ -691,9 +763,9 @@ html.intro-skip #intro {
     opacity: 1;
 }
 
-.home-project-media:hover img {
-    filter: brightness(.86);
-    transform: scale(1.025);
+/* 動画が枠より端数ぶん小さく描かれても、下の静止画が縁に覗かないよう再生中は隠す。 */
+.home-project-media:has(.home-project-preview.is-ready) img {
+    visibility: hidden;
 }
 
 .home-project-content {
@@ -881,49 +953,82 @@ html.intro-skip #intro {
     scroll-margin-top: calc(var(--home-header-height, 76px) - 20px);
 }
 
+/* その他の制作は、画像を主役にした枠なしのタイル。題名と「誰と・どれくらい」だけ添える。
+   4列にすると7作品が 4＋3 で収まる。 */
 .home-other-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px 20px;
 }
 
 .home-other-grid a {
-    display: grid;
-    grid-template-columns: 32% minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(14px, 2vw, 24px);
-    padding: 12px;
+    display: block;
     color: var(--home-text);
-    background: var(--home-panel);
-    border: 1px solid var(--home-line);
-    border-radius: 8px;
     text-decoration: none;
 }
 
-.home-other-grid img {
+.home-other-thumb {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-radius: 6px;
+    background: var(--home-panel);
+}
+
+.home-other-thumb img {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    height: 100%;
     object-fit: cover;
-    border-radius: 3px;
+    transition: transform .4s ease, filter .4s ease;
+}
+
+.home-other-award {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: .15em .55em;
+    border-radius: 4px;
+    background: var(--home-yellow);
+    color: #111;
+    font-size: .72rem;
+    font-weight: 800;
 }
 
 .home-other-grid strong {
     display: block;
-    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    margin-top: 12px;
+    font-size: 1rem;
     line-height: 1.45;
     text-wrap: balance;
+    word-break: keep-all;          /* 題名は語の途中で折らない */
+    overflow-wrap: anywhere;
+    transition: color .2s ease;
 }
 
-.home-other-grid p {
-    margin: 5px 0 0;
-    color: #d1d3d8;
-    font-size: .9rem;
-    line-height: 1.65;
+.home-other-grid small {
+    display: block;
+    margin-top: 4px;
+    color: var(--home-muted);
+    font-size: .78rem;
 }
 
-.home-other-grid a:is(:hover, :focus-visible) {
-    border-color: var(--home-yellow);
+.home-other-grid a:is(:hover, :focus-visible) img {
+    transform: scale(1.05);
+    filter: brightness(1.08);
+}
+
+.home-other-grid a:is(:hover, :focus-visible) strong {
+    color: var(--home-yellow);
+}
+
+@media (max-width: 900px) {
+    .home-other-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-other-thumb img { transition: none; }
 }
 
 /* 彩度の高い赤を全面に敷くと、平坦な矩形として安く見えるうえ目が疲れる。
@@ -1468,6 +1573,5 @@ html.intro-skip #intro {
 
 @media (max-height: 480px) and (orientation: landscape) {
     .intro-name { font-size: min(9vw, 18vh); }
-    .intro-sub { margin: 12px 0 0; }
     .intro-press { margin: 16px 0 0; }
 }

@@ -5,10 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Shape Puzzles｜丸山大輔</title>
     <meta name="description" content="3人チームでリードプログラマーを担当したパズルゲーム「Shape Puzzles」のケーススタディ。">
+    <script>
+        // 幕を閉じて移ってきたときは、描く前から幕で覆っておく（一瞬中身が見えないように）。
+        // 戻る・進むボタンで来たときも同じく覆う。
+        {
+            const back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+            try { if (back || sessionStorage.getItem('tb-curtain') === '1') document.documentElement.classList.add('curtain-arrive'); } catch (e) {}
+        }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../curtain.css">
+    <script defer src="../cloth.js"></script>
+    <script defer src="../curtain.js"></script>
 </head>
 <body class="project-page">
     <header class="project-header">
@@ -128,5 +139,6 @@
         <a href="zerooneslash.html">← PREV: ZERO ONE SLASH</a>
         <a href="../index.html#other-projects">その他の制作へ</a>
     </nav>
+    <div class="stage-curtain" aria-hidden="true"></div>
 </body>
 </html>

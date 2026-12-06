@@ -176,21 +176,32 @@
             <div class="case-grid">
                 <div class="case-heading"><span>06</span><h2><span class="heading-text">待たせない<wbr>読み込み</span></h2></div>
                 <div class="case-copy">
-                    <div class="loading-diagnosis">
-                        <p>部屋に入るとき、ロード画面のアヒルが一瞬止まって見えました。配布版をUnreal Insightsで調べると、到着直後にほかのプレイヤーの見た目を反映する場面で約0.4秒の停止がありました。この間に、同期読み込みに約0.14秒、その後の初回描画に約0.13秒かかっていました。</p>
-                        <p>動画を引き継ぐ直前か直後には、マイクの起動で約0.13〜0.19秒の別の停止も起きていました。</p>
-                        <p>誰が入室しても使うデータは、出発時に非同期で先読みするようにしました。見た目の反映とマイクの起動は、幕が閉じきってから行います。</p>
-                        <p>入室の準備が早く終わっても、アヒルの動画を2秒見せてから幕を閉じるようにしました。</p>
-                    </div>
+                    <p>入室時、ロード画面のアヒルが止まる場面が2つありました。配布版を Unreal Insights で調べ、それぞれの処理をいつ行うか見直しました。</p>
+                    <table class="loading-stalls" aria-label="アヒルが止まった場面と対策">
+                        <thead><tr><th scope="col">止まった場面</th><th scope="col">分かったこと</th><th scope="col">どうしたか</th></tr></thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">部屋への到着直後</th>
+                                <td><span class="stall-label" aria-hidden="true">分かったこと</span>ほかのプレイヤーの見た目を反映するときに約0.4秒停止。同期読み込みに約0.14秒、続く初回描画に約0.13秒かかっていました。</td>
+                                <td><span class="stall-label" aria-hidden="true">どうしたか</span>共通の素材は出発時に非同期で先読み。見た目の反映は閉じきった幕の裏に移し、画面上で止まりが見えないようにしました。</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">動画の引き継ぎ前後</th>
+                                <td><span class="stall-label" aria-hidden="true">分かったこと</span>マイクが起動するタイミングで、約0.13〜0.19秒止まっていました。</td>
+                                <td><span class="stall-label" aria-hidden="true">どうしたか</span>幕が閉じきってからマイクを起動するようにしました。</td>
+                            </tr>
+                        </tbody>
+                    </table>
                     <section class="loading-measurement">
-                        <h3>マイクの起動タイミングによる差</h3>
-                        <p>先読みと見た目の反映の後回しを適用した状態で、マイクの起動時期だけを変えました。部屋に入る側で、動画の引き継ぎ直後にアヒルが止まって見える時間を各3回測りました。</p>
+                        <h3>引き継ぎ直後、アヒルは何秒止まったか</h3>
+                        <p>先読みと見た目の反映を見直した状態で、マイクの起動時期だけを変え、入室する側で各3回測りました。</p>
                         <dl class="loading-result">
                             <div><dt>マイクの起動時期を変える前</dt><dd>0.22〜0.37秒</dd></div>
                             <div><dt>幕が閉じてからマイクを起動</dt><dd>0.05〜0.14秒</dd></div>
                         </dl>
                         <p>先読み単独の効果は未計測です。</p>
                     </section>
+                    <p>重い処理を幕の裏にまとめたので、準備が早く終わっても、アヒルを2秒止めずに見せてから幕を閉じられるようになりました。</p>
                     <p class="toy-code"><b>コードを読む</b>
                         <a href="https://github.com/daiMaruyama/toy-or-not/blob/main/Source/ToonStory/UI/Loading/TBLoadingScreenSubsystem.cpp#L132">到着時に必要なデータの先読み <code>BeginArrivalPreload</code></a>
                         <a href="https://github.com/daiMaruyama/toy-or-not/blob/main/Source/ToonStory/Core/TBLobbyArrivalGate.h#L10">幕が閉じてから処理を再開 <code>UTBLobbyArrivalGate</code></a>

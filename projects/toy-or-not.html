@@ -41,7 +41,7 @@
                 <dl class="project-facts">
                     <div><dt>開発</dt><dd>3人チーム ／ 2026年9月から制作中</dd></div>
                     <div><dt>担当実装</dt><dd>寸劇とタイトル、観戦テレビ、凝視の判定範囲、ボイスチャット、ロード画面、開発フロー</dd></div>
-                    <div><dt>実装規模</dt><dd>担当C++ 約1万4千行 ／ 作品の自動テスト 約190本</dd></div>
+                    <div><dt>実装規模</dt><dd>担当C++ 約1万4千行 ／ 作品の自動テスト 約180本</dd></div>
                     <div><dt>公開状況</dt><dd>Steamストア公開中 ／ 2027年2月発売予定</dd></div>
                 </dl>
                 <p class="hide-note">このページのどこかに、アヒルが隠れています。見つけたら、じっと見つめてみて。</p>
@@ -177,21 +177,23 @@
                 <div class="case-heading"><span>06</span><h2><span class="heading-text">待たせない<wbr>読み込み</span></h2></div>
                 <div class="case-copy">
                     <div class="loading-diagnosis">
-                        <p>部屋に入るとき、ロード画面のアヒルが一瞬止まって見えました。Unreal Insightsで到着直後の1フレームを調べると、約0.49秒のうち約0.28秒をデータの同期読み込みに使っていました。同じフレームに、ほかのプレイヤーの見た目の反映とマイクの起動も重なっていました。</p>
+                        <p>部屋に入るとき、ロード画面のアヒルが一瞬止まって見えました。配布版をUnreal Insightsで調べると、到着直後にほかのプレイヤーの見た目を反映する場面で約0.4秒の停止がありました。この間に、同期読み込みに約0.14秒、その後の初回描画に約0.13秒かかっていました。</p>
+                        <p>動画を引き継ぐ直前か直後には、マイクの起動で約0.13〜0.19秒の別の停止も起きていました。</p>
                         <p>誰が入室しても使うデータは、出発時に非同期で先読みするようにしました。見た目の反映とマイクの起動は、幕が閉じきってから行います。</p>
+                        <p>入室の準備が早く終わっても、アヒルの動画を2秒見せてから幕を閉じるようにしました。</p>
                     </div>
                     <section class="loading-measurement">
                         <h3>マイクの起動タイミングによる差</h3>
-                        <p>部屋に入る側で、ロード動画の引き継ぎ直後にアヒルが止まって見える時間を各3回測りました。</p>
+                        <p>先読みと見た目の反映の後回しを適用した状態で、マイクの起動時期だけを変えました。部屋に入る側で、動画の引き継ぎ直後にアヒルが止まって見える時間を各3回測りました。</p>
                         <dl class="loading-result">
-                            <div><dt>変更前</dt><dd>0.22〜0.37秒</dd></div>
-                            <div><dt>幕が閉じてから起動</dt><dd>0.05〜0.14秒</dd></div>
+                            <div><dt>マイクの起動時期を変える前</dt><dd>0.22〜0.37秒</dd></div>
+                            <div><dt>幕が閉じてからマイクを起動</dt><dd>0.05〜0.14秒</dd></div>
                         </dl>
                         <p>先読み単独の効果は未計測です。</p>
                     </section>
                     <p class="toy-code"><b>コードを読む</b>
-                        <a href="https://github.com/daiMaruyama/toy-or-not/blob/e30fe273d7854b764552e006d1d26a9faf8d9eeb/Source/ToonStory/UI/Loading/TBLoadingScreenSubsystem.cpp#L132">到着時に必要なデータの先読み <code>BeginArrivalPreload</code></a>
-                        <a href="https://github.com/daiMaruyama/toy-or-not/blob/e30fe273d7854b764552e006d1d26a9faf8d9eeb/Source/ToonStory/Core/TBLobbyArrivalGate.h#L10">幕が閉じてから処理を再開 <code>UTBLobbyArrivalGate</code></a>
+                        <a href="https://github.com/daiMaruyama/toy-or-not/blob/main/Source/ToonStory/UI/Loading/TBLoadingScreenSubsystem.cpp#L132">到着時に必要なデータの先読み <code>BeginArrivalPreload</code></a>
+                        <a href="https://github.com/daiMaruyama/toy-or-not/blob/main/Source/ToonStory/Core/TBLobbyArrivalGate.h#L10">幕が閉じてから処理を再開 <code>UTBLobbyArrivalGate</code></a>
                     </p>
                 </div>
             </div>

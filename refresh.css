@@ -142,32 +142,6 @@
     min-height: 44px;
     font-size: .85rem;
 }
-.home-project-links a:first-child {
-    padding-inline: 12px;
-    border: 1px solid var(--home-yellow);
-    border-radius: 6px;
-    color: var(--home-yellow);
-    text-decoration: none;
-}
-.home-project-links a:first-child:is(:hover, :focus-visible) {
-    color: var(--home-bg);
-    background: var(--home-yellow);
-}
-
-@container (max-width: 23rem) {
-    .home-project-card .home-project-links {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 2px 20px;
-        justify-items: start;
-    }
-    .home-project-links a:first-child {
-        grid-column: 1 / -1;
-        justify-self: stretch;
-        justify-content: center;
-    }
-}
-
 .home-project-content > p {
     font-size: .92rem;
 }
@@ -516,13 +490,13 @@
     #solo-projects .home-project-title { grid-row: span 2; }
     #solo-projects .home-project-content ul { grid-row: span 2; }
 }
-#solo-projects .home-project-links {
+.home-project-card .home-project-links {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
     justify-items: stretch;
 }
-#solo-projects .home-project-links a {
+.home-project-card .home-project-links a {
     grid-column: auto;
     justify-self: stretch;
     justify-content: center;
@@ -535,7 +509,7 @@
     line-height: 1.4;
     word-break: keep-all;
 }
-#solo-projects .home-project-links a:is(:hover, :focus-visible) {
+.home-project-card .home-project-links a:is(:hover, :focus-visible) {
     background: var(--home-yellow);
     border-color: var(--home-yellow);
     color: var(--home-bg);

@@ -511,23 +511,35 @@
         grid-template-rows: subgrid;
         row-gap: 0;
     }
-    #solo-projects .home-project-card { grid-row: span 8; }
-    #solo-projects .home-project-content { grid-row: span 7; container-type: normal; }
+    #solo-projects .home-project-card { grid-row: span 7; }
+    #solo-projects .home-project-content { grid-row: span 6; container-type: normal; }
     #solo-projects .home-project-title { grid-row: span 2; }
-    #solo-projects .home-project-content ul { grid-row: span 3; }
+    #solo-projects .home-project-content ul { grid-row: span 2; }
 }
-@media (min-width: 701px) and (max-width: 940px) {
-    #solo-projects .home-project-links {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 2px 20px;
-        justify-items: start;
-    }
-    #solo-projects .home-project-links a:first-child {
-        grid-column: 1 / -1;
-        justify-self: stretch;
-        justify-content: center;
-    }
+#solo-projects .home-project-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    justify-items: stretch;
 }
+#solo-projects .home-project-links a {
+    grid-column: auto;
+    justify-self: stretch;
+    justify-content: center;
+    padding: 4px;
+    border: 1px solid #777981;
+    border-radius: 6px;
+    color: var(--home-text);
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.4;
+    word-break: keep-all;
+}
+#solo-projects .home-project-links a:is(:hover, :focus-visible) {
+    background: var(--home-yellow);
+    border-color: var(--home-yellow);
+    color: var(--home-bg);
+}
+#solo-projects .home-other-award { z-index: 2; }
 
 .home-project-content .phrase { display: inline-block; }

@@ -522,15 +522,26 @@
     background-clip: text, padding-box;
     color: transparent;
     transition: --project-link-fill 220ms ease-out;
+    --arrow-opacity: 0;
+    --arrow-delay: 0ms;
+}
+.project-link-arrow {
+    display: inline-block;
+    margin-inline-start: .12em;
+    opacity: var(--arrow-opacity);
+    color: var(--home-bg);
+    transition: opacity 100ms ease-out var(--arrow-delay);
 }
 @media (hover: hover) {
-    .home-project-card .home-project-links a:hover { --project-link-fill: 100%; }
+    .home-project-card .home-project-links a:hover { --project-link-fill: 100%; --arrow-opacity: 1; --arrow-delay: 100ms; }
 }
 .home-project-card .home-project-links a:is(:focus-visible, :active) {
     --project-link-fill: 100%;
+    --arrow-opacity: 1;
+    --arrow-delay: 100ms;
 }
 @media (prefers-reduced-motion: reduce), (hover: none) {
-    .home-project-card .home-project-links a { transition: none; }
+    .home-project-card .home-project-links a, .project-link-arrow { transition: none; }
 }
 @media (forced-colors: active) {
     .home-project-card .home-project-links a { background-image: none; color: LinkText; }

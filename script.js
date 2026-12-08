@@ -245,3 +245,33 @@ if (contactForm) {
         }
     });
 }
+
+if (document.querySelector(".menu-switch")) {
+    const toggle = document.querySelector('.menu-switch');
+    const menu = document.querySelector('#home-menu');
+    function setMenu(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.querySelector('span').textContent = open ? '閉じる' : 'メニュー';
+    }
+    toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') === 'false'));
+    menu.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!link || toggle.getAttribute('aria-expanded') !== 'true') return;
+        setMenu(false);
+        const target = document.querySelector(link.hash);
+        target.tabIndex = -1;
+        target.focus({preventScroll:true});
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setMenu(false);
+            toggle.focus();
+        }
+    });
+    for (const type of ['pointerdown','focusin']) {
+        document.addEventListener(type, event => {
+            if (!event.target.closest('.home-header')) setMenu(false);
+        });
+    }
+    matchMedia('(max-width:860px)').addEventListener('change', () => setMenu(false));
+}

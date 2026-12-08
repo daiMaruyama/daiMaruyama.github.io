@@ -48,12 +48,13 @@
             <strong>丸山 大輔</strong>
             <span class="home-brand-top" aria-hidden="true"><b>Topへ</b></span>
         </a>
-        <nav class="home-nav" aria-label="メインナビゲーション">
+        <button class="menu-switch" type="button" aria-expanded="false" aria-controls="home-menu"><i aria-hidden="true"></i><span>メニュー</span></button>
+        <nav id="home-menu" class="home-nav" aria-label="メインナビゲーション">
             <a href="#projects">代表作</a>
             <a href="#solo-projects">個人制作</a>
             <a href="#other-projects">その他の制作</a>
             <a href="#experience">経歴</a>
-            <a href="#about">私について</a>
+            <a href="#about">大切にしていること</a>
             <a class="home-nav-cta" href="#contact">連絡する</a>
         </nav>
     </header>
@@ -82,12 +83,12 @@
                             <p>凝視されたら動けない、人間とおもちゃの非対称オンライン対戦。捕まった後も仲間と試合を楽しめる観戦テレビを作りました。</p>
                             <div class="home-project-links">
                                 <a href="https://store.steampowered.com/app/5582500/Toy_or_Not/" target="_blank" rel="noopener noreferrer">Steamストア ↗</a>
-                                <a href="projects/toy-or-not.html">実装を見る →</a>
-                                <a href="https://github.com/daiMaruyama/toy-or-not" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                                <a href="projects/toy-or-not.html">作品詳細</a>
+                                <a href="https://github.com/daiMaruyama/toy-or-not" target="_blank" rel="noopener noreferrer">コードを見る <span aria-hidden="true">↗</span></a>
                             </div>
                             <ul>
                                 <li>寸劇からタイトルへのつなぎを実装</li>
-                                <li>観戦テレビ・ボイスチャット・画面比の判定を実装</li>
+                                <li>観戦テレビ・ボイスチャットを実装。横長の画面でも凝視の判定範囲が広がらないように調整</li>
                                 <li>2027年2月 Steam発売予定</li>
                             </ul>
                         </div>
@@ -100,19 +101,19 @@
             <div class="home-project-grid">
                 <article class="home-project-card" id="train-seat-survival-card" data-reveal>
                     <div class="home-project-media">
-                        <img src="images/train-seat-open-seat.jpg" width="2336" height="1314" alt="">
+                        <img src="images/train-seat-open-seat.jpg" width="2336" height="1314" alt="混み合う電車で、座っている乗客の隣に一席だけ空いている">
                         <video class="home-project-preview" muted loop playsinline preload="none" poster="images/train-seat-open-seat.jpg" data-project-video data-video-src="videos/train-seat-survival-preview.mp4" aria-hidden="true"></video>
                     </div>
                     <div class="home-project-content">
                         <div class="home-project-title">
                             <h3>座れ！<wbr>サラリーマン！</h3>
-                            <div><span>Unity 6</span><span>C#</span><span>個人制作</span></div>
+                            <div><span>Unity 6</span><span>C#</span></div>
                         </div>
                         <p>降りそうな乗客を読んで、空いた瞬間に座る。満員電車の憂鬱を、笑えるゲームにしました。</p>
                         <div class="home-project-links">
                             <a href="https://unityroom.com/games/trainseatsurvival" target="_blank" rel="noopener noreferrer">UnityRoomで遊ぶ ↗</a>
-                            <a href="projects/train-seat-survival.html">実装を見る →</a>
-                            <a href="https://github.com/daiMaruyama/train-seat-survival" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                            <a href="projects/train-seat-survival.html">作品詳細</a>
+                            <a href="https://github.com/daiMaruyama/train-seat-survival" target="_blank" rel="noopener noreferrer">コードを見る <span aria-hidden="true">↗</span></a>
                         </div>
                         <ul>
                             <li>企画・設計・実装・UI・レベルを担当</li>
@@ -124,19 +125,19 @@
 
                 <article class="home-project-card" id="zerooneslash-card" data-reveal>
                     <div class="home-project-media">
-                        <img src="images/zerooneslash.jpg" alt="ZeroOneSlashのゲーム画面" loading="lazy">
+                        <img src="images/zerooneslash.jpg" alt="ダーツ盤の横に6コンボとスコア1000が表示された結果画面" loading="lazy">
                         <video class="home-project-preview" muted loop playsinline preload="none" poster="images/zerooneslash.jpg" data-project-video data-video-src="" aria-hidden="true"></video>
                     </div>
                     <div class="home-project-content">
                         <div class="home-project-title">
                             <h3>ZeroOneSlash</h3>
-                            <div><span>Unity</span><span>C#</span><span>個人制作</span></div>
+                            <div><span>Unity</span><span>C#</span></div>
                         </div>
                         <p>残りスコアを見て、次の一投をどこに刺すか決めるダーツゲーム。</p>
                         <div class="home-project-links">
                             <a href="https://unityroom.com/games/zerooneslash" target="_blank" rel="noopener noreferrer">UnityRoomで遊ぶ ↗</a>
-                            <a href="projects/zerooneslash.html">実装を見る →</a>
-                            <a href="https://github.com/daiMaruyama/zero-one-slash" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                            <a href="projects/zerooneslash.html">作品詳細</a>
+                            <a href="https://github.com/daiMaruyama/zero-one-slash" target="_blank" rel="noopener noreferrer">コードを見る <span aria-hidden="true">↗</span></a>
                         </div>
                         <ul>
                             <li>動的UI生成と照準・計算・リザルトを実装</li>
@@ -188,7 +189,7 @@
 
         <section class="home-section home-container" id="experience">
             <header class="home-section-heading" data-reveal>
-                <h2>制作と経歴</h2>
+                <h2>経歴</h2>
             </header>
 
             <h3 class="home-year">1年次 <small>2025.04〜</small></h3>
@@ -207,7 +208,7 @@
                 <article data-reveal><time datetime="2026-08">2026.08</time><div><h3><span class="home-kind">インターン</span>コロプラ 1dayインターン</h3><p>運営中タイトルを題材に、ゲーム設計のワークに参加。</p></div></article>
                 <article data-reveal><time datetime="2026-09">2026.09</time><div><h3><span class="home-kind">資格</span>基本情報技術者試験 合格</h3><p>アルバイト・制作と並行して取得。</p></div></article>
                 <article data-reveal><time datetime="2026-09">2026.09</time><div><h3><span class="home-kind">インターン</span>マーベラス 2daysインターン</h3><p>モデルのアニメーションとシェーダーの基礎を、講義と実習で学習。</p></div></article>
-                <article data-reveal><time datetime="2026-09">2026.09</time><div><h3><span class="home-kind">インターン</span>サイバーエージェント CA Game Gym</h3><p>ここで得た考え方を、許可を得て <a href="projects/toy-or-not.html#development">/quiz</a> として『Toy or Not ?』に持ち帰った。</p></div></article>
+                <article data-reveal><time datetime="2026-09">2026.09</time><div><h3><span class="home-kind">インターン</span>サイバーエージェント CA Game Gym</h3><p>研修で学んだ考え方をもとに、許可を得て『Toy or Not ?』に<a href="projects/toy-or-not.html#development">変更内容の理解を確かめるクイズ</a>を導入。</p></div></article>
                 <article data-reveal><time datetime="2026-09">2026.09</time><div><h3><span class="home-kind">制作</span>『Toy or Not ?』制作開始</h3><p>自分から声をかけて3人チームを立ち上げ、UE5・C++で開発。</p></div></article>
                 <article data-reveal><time datetime="2026-11">2026.11</time><div><h3><span class="home-kind">公開</span>『Toy or Not ?』Steamストアページ公開</h3><p>2027年2月発売予定。</p></div></article>
                 <article data-reveal><time datetime="2026-11">2026.11</time><div><h3><span class="home-kind home-kind--award">受賞</span>CAPCOM Hackathon 3位</h3><p>4人チーム・2日間で、Unityのゲームを制作。</p></div></article>
@@ -217,19 +218,28 @@
         <section class="home-section home-section--soft" id="about">
             <div class="home-container">
                 <header class="home-section-heading" data-reveal>
-                    <h2>私について</h2>
+                    <h2><span>ゲームづくりで<wbr>大切にしていること</span></h2>
                 </header>
-                <div class="home-about-copy">
-                    <p>つらい時期、『ゼルダの伝説 ブレス オブ ザ ワイルド』や『原神』、『ペルソナ5 ザ・ロイヤル』に生かされてきました。今度は自分がゲームで誰かを救いたい。そう思って、ゲームを作る道を選びました。</p>
-                    <h3>こだわっていること</h3>
-                    <dl class="about-decisions">
-                        <div><dt>切り替わる瞬間</dt><dd>『Toy or Not ?』では寸劇の最後のコマにタイトルを重ねました。スキップしても同じコマで止まり、そこからメニューに入れます。</dd></div>
-                        <div><dt>押したときの手応え</dt><dd>『ZeroOneSlash』では、命中した瞬間にヒットストップとカメラシェイクを入れました。</dd></div>
-                        <div><dt>遊ぶ人に我慢させない</dt><dd>『Toy or Not ?』では、視界に入るだけで止まると、おもちゃが動けない時間が長すぎました。そこで、凝視されたおもちゃだけが止まるルールに変えました。</dd></div>
-                        <div><dt>待たせない</dt><dd>同作で、部屋に入るときのロード動画が止まって見える原因を調べました。到着直後に読み込んでいたものを、出発時に先読みするようにしました。</dd></div>
-                    </dl>
-                    <h3>どうなりたいか</h3>
-                    <p>画面の切り替わりと操作の手触りで、遊ぶ人の心を動かせるエンジニアになりたいです。いまは画面遷移中の読み込みに取り組んでいます。待っている時間も演出の一部にしたいです。</p>
+                <div class="home-about-copy about-story">
+                    <p class="about-origin">つらい時期、『ゼルダの伝説 ブレス オブ ザ ワイルド』や『原神』に支えられました。自分も誰かにとってそんな一本を作りたいと思い、ゲームプログラマーを志しました。</p>
+                    <div class="about-chapters" id="principles">
+                        <section>
+                            <h3><span>心が動く瞬間</span>をつくる</h3>
+                            <p>『Toy or Not ?』では、寸劇の最後のコマにタイトルを重ねました。最後まで観ても、スキップしても、同じ場面からメニューに入れます。『ZeroOneSlash』では、ダーツが当たった瞬間にヒットストップとカメラの揺れを入れ、命中の手応えを作りました。</p>
+                        </section>
+                        <section>
+                            <h3>遊ぶ人に<span>我慢させない</span></h3>
+                            <p>『Toy or Not ?』では、人間の視界に入るだけでおもちゃが止まると、動けない時間が長すぎました。そこで、凝視されたときだけ止まるルールに変えました。入室時にロード画面のアヒルが止まる場面も調べ、見た目の反映やマイクの起動を、幕が閉じてから行うようにしました。</p>
+                        </section>
+                        <section>
+                            <h3>必ず<span>遊んでもらって直す</span></h3>
+                            <p>『Toy or Not ?』の寸劇では、セリフを吹き出しで見せていました。実際に遊んだ人から「読みづらい」と言われ、セリフを画面下の字幕にまとめました。</p>
+                        </section>
+                    </div>
+                    <section class="about-next">
+                        <h3>これからの目標</h3>
+                        <p>演出で心を動かすことと、ストレスなく遊べること。その両方を技術で支えられるゲームプログラマーになりたいです。いま深めているのは、画面遷移中の読み込みです。次の場面を待つ時間も、演出として楽しめるようにしたいです。</p>
+                    </section>
                 </div>
                 <nav class="home-profile-links" aria-label="外部プロフィール">
                     <a href="https://github.com/daiMaruyama" target="_blank" rel="noopener noreferrer" aria-label="GitHubでソースコードを見る">

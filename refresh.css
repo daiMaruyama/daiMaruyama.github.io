@@ -496,7 +496,7 @@
     gap: 6px;
     justify-items: stretch;
 }
-.home-project-card .home-project-links a {
+:is(.home-project-card .home-project-links a, .contact-submit) {
     position: relative;
     grid-column: auto;
     justify-self: stretch;
@@ -516,7 +516,7 @@
     inherits: false;
     initial-value: 0%;
 }
-.home-project-card .home-project-links a {
+:is(.home-project-card .home-project-links a, .contact-submit) {
     background-image:
         linear-gradient(to top, var(--home-bg) var(--project-link-fill), var(--home-text) var(--project-link-fill)),
         linear-gradient(to top, var(--home-yellow) var(--project-link-fill), transparent var(--project-link-fill));
@@ -543,25 +543,38 @@
 }
 /* ラベルが2行になる幅では矢印を右上に収める。 */
 @media (max-width: 1279px) {
-    .home-project-card .home-project-links a { padding-block: 1em; }
-    .project-link-arrow { top: 2px; translate: none; width: .64em; height: .64em; }
+    :is(.home-project-card .home-project-links a, .contact-submit) { padding-block: 1em; }
+    .home-project-links .project-link-arrow { top: 2px; translate: none; width: .64em; height: .64em; }
 }
 .home-project-links a[target="_blank"] .project-link-arrow { transform: rotate(-45deg); }
 @media (hover: hover) {
-    .home-project-card .home-project-links a:hover { --project-link-fill: 100%; --arrow-visibility: visible; --arrow-opacity: 1; --arrow-delay: 160ms; }
+    :is(.home-project-card .home-project-links a, .contact-submit):hover { --project-link-fill: 100%; --arrow-visibility: visible; --arrow-opacity: 1; --arrow-delay: 160ms; }
 }
-.home-project-card .home-project-links a:is(:focus-visible, :active) {
+:is(.home-project-card .home-project-links a, .contact-submit):is(:focus-visible, :active) {
     --project-link-fill: 100%;
     --arrow-visibility: visible; --arrow-opacity: 1;
     --arrow-delay: 160ms;
 }
 @media (prefers-reduced-motion: reduce), (hover: none) {
-    .home-project-card .home-project-links a, .project-link-arrow { transition: none; }
+    :is(.home-project-card .home-project-links a, .contact-submit), .project-link-arrow { transition: none; }
 }
 @media (forced-colors: active) {
-    .home-project-card .home-project-links a { background-image: none; color: LinkText; }
+    :is(.home-project-card .home-project-links a, .contact-submit) { background-image: none; color: LinkText; }
 }
 
 #solo-projects .home-other-award { z-index: 2; }
 
 .home-project-content .phrase { display: inline-block; }
+
+.contact-submit {
+    display: inline-flex;
+    align-items: center;
+    width: min(9rem, 100%);
+    min-height: 56px;
+    background-color: var(--home-bg);
+    font-family: inherit;
+    font-size: 1.06rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.contact-submit:disabled { cursor: wait; }

@@ -492,3 +492,42 @@
  content:"";display:inline-block;width:.18em;height:.82em;margin-inline-end:.5em;
  background:#b78899;border-radius:1px;
 }
+
+/* 短い見出し・説明の行長を整え、日本語は文節で折り返す。 */
+.home-timeline :is(h3, p), .home-project-content :is(p, li),
+.home-contact-copy > p, .home-about-copy p {
+    word-break: auto-phrase;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+/* 横並びの個人制作カードは、同じ情報を同じ行に置く。 */
+@media (min-width: 701px) {
+    #solo-projects .home-project-card,
+    #solo-projects .home-project-content,
+    #solo-projects .home-project-title,
+    #solo-projects .home-project-content ul {
+        display: grid;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+    }
+    #solo-projects .home-project-card { grid-row: span 8; }
+    #solo-projects .home-project-content { grid-row: span 7; container-type: normal; }
+    #solo-projects .home-project-title { grid-row: span 2; }
+    #solo-projects .home-project-content ul { grid-row: span 3; }
+}
+@media (min-width: 701px) and (max-width: 940px) {
+    #solo-projects .home-project-links {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2px 20px;
+        justify-items: start;
+    }
+    #solo-projects .home-project-links a:first-child {
+        grid-column: 1 / -1;
+        justify-self: stretch;
+        justify-content: center;
+    }
+}
+
+.home-project-content .phrase { display: inline-block; }

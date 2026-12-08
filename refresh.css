@@ -522,23 +522,30 @@
     background-clip: text, padding-box;
     color: transparent;
     transition: --project-link-fill 220ms ease-out;
+    --arrow-visibility: hidden;
     --arrow-opacity: 0;
     --arrow-delay: 0ms;
 }
 .project-link-arrow {
     display: inline-block;
-    margin-inline-start: .12em;
+    width: .85em;
+    height: .85em;
+    margin-inline-start: .2em;
+    vertical-align: -.05em;
+    background: var(--home-bg);
+    clip-path: polygon(0 44%, 72% 44%, 44% 15%, 54% 5%, 100% 50%, 54% 95%, 44% 85%, 72% 56%, 0 56%);
+    visibility: var(--arrow-visibility);
     opacity: var(--arrow-opacity);
-    color: var(--home-bg);
-    transition: opacity 100ms ease-out var(--arrow-delay);
+    transition: visibility 0s var(--arrow-delay), opacity 140ms ease-out var(--arrow-delay);
 }
+.home-project-links a[target="_blank"] .project-link-arrow { transform: rotate(-45deg); }
 @media (hover: hover) {
-    .home-project-card .home-project-links a:hover { --project-link-fill: 100%; --arrow-opacity: 1; --arrow-delay: 100ms; }
+    .home-project-card .home-project-links a:hover { --project-link-fill: 100%; --arrow-visibility: visible; --arrow-opacity: 1; --arrow-delay: 160ms; }
 }
 .home-project-card .home-project-links a:is(:focus-visible, :active) {
     --project-link-fill: 100%;
-    --arrow-opacity: 1;
-    --arrow-delay: 100ms;
+    --arrow-visibility: visible; --arrow-opacity: 1;
+    --arrow-delay: 160ms;
 }
 @media (prefers-reduced-motion: reduce), (hover: none) {
     .home-project-card .home-project-links a, .project-link-arrow { transition: none; }

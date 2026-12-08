@@ -497,6 +497,7 @@
     justify-items: stretch;
 }
 .home-project-card .home-project-links a {
+    position: relative;
     grid-column: auto;
     justify-self: stretch;
     justify-content: center;
@@ -530,13 +531,20 @@
     display: inline-block;
     width: .85em;
     height: .85em;
-    margin-inline-start: .2em;
-    vertical-align: -.05em;
+    position: absolute;
+    inset-inline-end: .3em;
+    top: 50%;
+    translate: 0 -50%;
     background: var(--home-bg);
     clip-path: polygon(0 44%, 72% 44%, 44% 15%, 54% 5%, 100% 50%, 54% 95%, 44% 85%, 72% 56%, 0 56%);
     visibility: var(--arrow-visibility);
     opacity: var(--arrow-opacity);
     transition: visibility 0s var(--arrow-delay), opacity 140ms ease-out var(--arrow-delay);
+}
+/* ラベルが2行になる幅では矢印を右上に収める。 */
+@media (max-width: 1279px) {
+    .home-project-card .home-project-links a { padding-block: 1em; }
+    .project-link-arrow { top: 2px; translate: none; width: .64em; height: .64em; }
 }
 .home-project-links a[target="_blank"] .project-link-arrow { transform: rotate(-45deg); }
 @media (hover: hover) {

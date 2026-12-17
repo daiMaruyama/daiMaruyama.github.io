@@ -5,55 +5,28 @@ motionPreference.addEventListener('change', syncMotion);
 const isStill = () => document.body.classList.contains('still');
 
 
-// 演出A：寸劇の終わりからタイトルへ。見えたら1回流す。
-// スキップはゲームと同じく、0.5秒の暗転から明けて、最後のコマ（タイトル）で止まる（TBTitleMenu::SkipStory）。
-(() => {
-    const film = document.querySelector('.story-film');
-    if (!film) return;
-    const video = film.querySelector('video');
-    const black = film.querySelector('.story-blackout');
-    const skip = film.querySelector('.story-skip');
-    const replay = film.querySelector('.story-replay');
-    const routes = document.querySelectorAll('#title-story .story-routes > div');
-    let played = false;
-
-    const route = i => routes.forEach((r, k) => {
-        r.classList.toggle('is-on', k === i);
-        if (k === i) r.setAttribute('aria-current', 'true');
-        else r.removeAttribute('aria-current');
-    });
-    function state(name) {
-        film.classList.toggle('is-playing', name === 'playing');
-        film.classList.toggle('is-ended', name === 'ended');
-        if (name === 'ended') replay.textContent = '寸劇をもう一度見る';
-    }
-    function play() {
-        played = true;
-        video.currentTime = 0;
-        route(0);
-        state('playing');
-        video.play().catch(() => state('idle'));
-    }
-    video.addEventListener('ended', () => state('ended'));
-    skip.addEventListener('click', () => {
-        video.pause();
-        route(1);
-        state('ended');
-        if (isStill()) return;
-        // 途中で切れた画をそのまま見せず、黒から明ける。
-        black.classList.remove('is-fading');
-        black.classList.add('is-on');
-        void black.offsetWidth;
-        black.classList.add('is-fading');
-        black.classList.remove('is-on');
-    });
-    replay.addEventListener('click', play);
-    // 動きを減らす設定では自動では流さず、ボタンで流す。
-    new IntersectionObserver(entries => {
-        if (!played && entries.some(e => e.isIntersecting && e.intersectionRatio >= .5) && document.body.classList.contains('fx-a') && !isStill()) play();
-    }, { threshold: .5 }).observe(film);
+(()=>{
+ const film=document.querySelector('.story-film'), video=film.querySelector('video');
+ const pause=film.querySelector('#storyPause'), routes=film.querySelectorAll('[data-route]');
+ let started=false;
+ function render(){
+  pause.textContent=video.ended?'もう一度':video.paused?'再生':'一時停止';
+  film.querySelector('progress').value=video.currentTime/video.duration||0;
+  film.querySelector('#clock').textContent=Math.round(video.currentTime)+' / '+Math.round(video.duration||0)+'秒';
+ }
+ function play(){started=true;video.play().catch(render)}
+ routes.forEach(button=>button.onclick=()=>{
+  routes.forEach(b=>b.setAttribute('aria-pressed',b===button));
+  const src='../assets/toy-or-not/story/route-'+button.dataset.route+'.mp4';
+  if(video.getAttribute('src')!==src)video.src=src;
+  else video.currentTime=0;
+  play();
+ });
+ pause.onclick=()=>video.paused?play():video.pause();
+ ['timeupdate','loadedmetadata','play','pause','ended'].forEach(ev=>video.addEventListener(ev,render));
+ render();
+ new IntersectionObserver(([e])=>{if(!started&&e.intersectionRatio>=.5&&!isStill())play()},{threshold:.5}).observe(video);
 })();
-
 
 // 演出B：リモコンでチャンネルを替える。0〜2は固定カメラ、3〜は箱の外のプレイヤー、映すものが無い番号は砂嵐（TBBoxTV.h）。
 (() => {

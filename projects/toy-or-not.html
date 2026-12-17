@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Toy or Not ?｜丸山大輔</title>
+    <link rel="icon" type="image/png" href="../assets/toy-or-not/duck.png">
     <meta name="description" content="人間とおもちゃの非対称オンライン対戦。寸劇、観戦テレビ、画面比による公平性など、担当した実装を紹介します。">
     <script>
         // 幕を閉じて移ってきたときは、描く前から幕で覆っておく（一瞬中身が見えないように）。
@@ -22,7 +23,7 @@
     <link rel="stylesheet" href="../curtain.css">
     <script defer src="../cloth.js"></script>
     <script defer src="../curtain.js"></script>
-</head>
+<link rel="stylesheet" href="../toy-showcase.css"></head>
 <body class="project-page toy-page fx-a fx-b fx-c">
     <header class="project-header"><a href="../index.html#top">← ホームに戻る</a><a href="train-seat-survival.html" aria-label="次の作品「座れ！サラリーマン！」を見る">次の作品を見る →</a></header>
     <main>
@@ -40,12 +41,13 @@
                     <figcaption>『Toy or Not ?』日本語公式トレーラー</figcaption>
                 </figure>
                 <dl class="project-facts">
-                    <div><dt>開発</dt><dd>3人チーム ／ 2026年9月から制作中</dd></div>
-                    <div><dt>担当実装</dt><dd>寸劇とタイトル、観戦テレビ、凝視の判定範囲、ボイスチャット、ロード画面、開発フロー</dd></div>
-                    <div><dt>実装規模</dt><dd>担当C++ 約1万4千行 ／ 作品の自動テスト 約180本</dd></div>
-                    <div><dt>公開状況</dt><dd>Steamストア公開中 ／ 2027年2月発売予定</dd></div>
+                    <div><dt>開発</dt><dd>3人チーム ／ <span class="unit">2026年9月から制作中</span></dd></div>
+                    <div><dt>担当実装</dt><dd>寸劇とタイトル、ロード画面、観戦テレビ、凝視ルールの変更と画面比の制限、ボイスチャット、開発フロー</dd></div>
+                    <div><dt>テスト</dt><dd>作品の自動テスト <span class="unit">約180本</span></dd></div>
+                    <div><dt>公開状況</dt><dd>Steamストア公開中 ／ <span class="unit">2027年2月発売予定</span></dd></div>
                 </dl>
-                <p class="hide-note">このページのどこかに、アヒルが隠れています。見つけたら、じっと見つめてみて。</p>
+                <p class="team-note">アルバイト先の同期に私から声をかけ、3人で開発を始めました。ほぼ毎週、全員でビルドを遊び、気づいたことを持ち寄って直しています。</p>
+<nav class="chapters" aria-label="担当した実装"><a href="#title-story"><b>01</b> 寸劇</a><a href="#loading"><b>02</b> ロード</a><a href="#spectator-tv"><b>03</b> 観戦テレビ</a><a href="#gaze"><b>04</b> 凝視</a><a href="#voice"><b>05</b> ボイス</a><a href="#development"><b>06</b> 開発</a></nav><p class="hide-note">このページのどこかに、アヒルが隠れています。見つけたら、じっと見つめてみて。</p>
             </div>
         </section>
         <section class="case-section" id="title-story">
@@ -53,44 +55,82 @@
                 <div class="case-heading"><span>01</span><h2><span class="heading-text">寸劇から<wbr>タイトルへ</span></h2>
                 </div>
                 <div class="case-copy">
-                    <p>遊ぶ前に、おもちゃたちの事情を伝えたい。寸劇の最後の場面にタイトルを重ね、切れ目なくメニューへつなぎます。</p>
-                    <figure class="toy-exhibit" data-hide="media">
-                        <img id="story-subtitles" width="1600" height="900" src="../images/toy-subtitles.jpg" alt="母親と子どもの寸劇。人物の足元にセリフが字幕で表示されている">
+                    <p>最後のシーンが、そのままタイトル画面に。<strong>スキップしても、同じ構図でメニューが開きます。</strong></p>
+<figure class="toy-exhibit" data-hide="media">
                         <div class="story-film">
-                            <div class="story-screen">
-                                <video muted playsinline preload="metadata" poster="../assets/toy-or-not/story/first.jpg" src="../assets/toy-or-not/story/story-end.mp4"
-                                       aria-label="寸劇の終わり。おもちゃが仲間を助けに走り、男の子がおもちゃの動きに気づいたあと、タイトルとメニューが重なって出る。台詞は映画字幕風の字幕で出る"></video>
-                                <img class="story-end" width="1280" height="720" loading="lazy" src="../assets/toy-or-not/story/title.jpg" alt="タイトル画面。おもちゃたちの前に、ロゴとメニューが出ている">
-                                <div class="story-blackout" aria-hidden="true"></div>
-                            </div>
-                            <div class="story-controls">
-                                <button type="button" class="story-skip">寸劇をスキップ</button>
-                                <button type="button" class="story-replay">寸劇を見る</button>
-                            </div>
-                        </div>
-                        <figcaption>
-                            <h3>最後のコマをタイトル画面に</h3>
-                            <p>切り替わる瞬間まで光と色を揃えるため、寸劇はUEのシーケンサーで作りました。タイトルと同じステージ・同じ描画設定で再生し、最後のコマにメニューを重ねています。</p>
-                            <dl class="story-routes">
-                                <div><dt>通常再生</dt><dd>最後のコマにタイトルが重なり、メニューが開く。</dd></div>
-                                <div><dt>スキップ</dt><dd>暗転が明けると、同じコマでメニューが開く。</dd></div>
-                            </dl>
-                        </figcaption>
-                    </figure>
-                    <h3>遊んでもらって作り直したところ</h3>
-                    <p>吹き出しが読みづらいという声を受けて、セリフを画面下の字幕にまとめました。</p>
-                    <p>タイトルで光を当てるとおもちゃが固まる演出は、遊んでみるとバグで止まったように見えました。そこで、クリックするとおもちゃが踊る形に変えました。</p>
-                    <p class="toy-code"><b>コードを読む</b><a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/Source/ToonStory/Core/TBTitleGameMode.cpp">メニューへの切り替えとスキップ <code>TBTitleGameMode.cpp</code></a> <a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/Source/ToonStory/Core/TBTitleStory.h">寸劇の進行 <code>TBTitleStory.h</code></a> <a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/Source/ToonStory/Core/TBTitleEmote.cpp">クリックで踊る反応 <code>TBTitleEmote.cpp</code></a></p>
+<div class="story-screen"><video muted playsinline preload="metadata" poster="../assets/toy-or-not/story/first.jpg" src="../assets/toy-or-not/story/route-normal.mp4" aria-label="寸劇の終わりからタイトルへ"></video></div>
+<div class="routes" role="group" aria-label="再生する流れを選択">
+<button data-route="normal" aria-pressed="true">最後まで見る<small>そのままタイトルへ</small></button>
+<button data-route="skip" aria-pressed="false">途中でスキップ<small>暗転してタイトルへ</small></button></div>
+<div class="story-foot"><button id="storyPause">再生</button><progress max="1" value="0" aria-label="寸劇の進み具合"></progress><span id="clock"></span></div>
+</div><figcaption class="note">どちらも同じ場面から再生します。スキップ時の暗転は、録画を編集して再現しました。</figcaption>
+</figure>
+                    <h3>光も、色も、切り替わらないように</h3>
+<p>UEのシーケンサーで、タイトルと同じステージを同じ描画設定で再生。最後のコマにメニューを重ねました。</p>
+<details class="more" id="story-subtitles"><summary>試遊で変えた字幕と、おもちゃの反応</summary>
+<img src="../images/toy-subtitles.jpg" loading="lazy" alt="寸劇の台詞を画面下にまとめた字幕">
+<p>吹き出しが読みづらいという声を受けて、セリフを画面下にまとめました。タイトルで光を当てるとおもちゃが固まる演出も、バグに見えたため、クリックすると踊るように変えました。</p></details><div class="sources"><h3>コードを読む <small>GitHubで開く</small></h3><a href="https://github.com/daiMaruyama/toy-or-not/blob/0fc989a6d9d194a0898f7f689909d32197e2693f/Source/ToonStory/Core/TBTitleGameMode.cpp" target="_blank" rel="noopener"><span>メニューへの切り替え<code>TBTitleGameMode.cpp</code></span></a><a href="https://github.com/daiMaruyama/toy-or-not/blob/0fc989a6d9d194a0898f7f689909d32197e2693f/Source/ToonStory/Core/TBTitleStory.h" target="_blank" rel="noopener"><span>寸劇の進行<code>TBTitleStory.h</code></span></a><a href="https://github.com/daiMaruyama/toy-or-not/blob/0fc989a6d9d194a0898f7f689909d32197e2693f/Source/ToonStory/Core/TBTitleEmote.cpp" target="_blank" rel="noopener"><span>クリックで踊る反応<code>TBTitleEmote.cpp</code></span></a></div>
+                </div>
+            </div>
+        </section>
+        <section class="case-section" id="loading">
+            <div class="case-grid">
+                <div class="case-heading"><span>02</span><h2><span class="heading-text">読み込みの重さを、<wbr>幕の裏へ</span></h2></div>
+                <div class="case-copy">
+                    <p class="lead">ロード中も、アヒルには最後まで動いていてほしい。そこで、<strong>ロビーを初めて描くタイミングを、赤い幕が閉じきった後に移しました。</strong></p>
+                    <section class="card measure" aria-label="計測結果">
+                    <h3>アヒルが止まって見えた時間</h3>
+                    <div class="readings">
+                    <div class="reading">
+                    <h4>Windows版 ／ 部屋を作る側</h4>
+                    <p>複数の改善をまとめて比較。<br>各録画で最も長く止まった時間。</p>
+                    <dl><div><dt>改善前</dt><dd>1.27秒</dd></div><div><dt>改善後</dt><dd>0.10秒</dd></div></dl>
+                    <small>前後各2回。<span class="unit">もう1組は</span><wbr><span class="unit">0.25秒 → 約0.08秒。</span></small>
+                    </div>
+                    <div class="reading">
+                    <h4>Mac版 ／ 部屋に参加する側</h4>
+                    <p>マイクの起動時期だけを変更。<br>動画の切り替え直後の静止時間。</p>
+                    <dl><div><dt>変更前</dt><dd>0.22〜0.37秒</dd></div><div><dt>変更後</dt><dd>0.05〜0.14秒</dd></div></dl>
+                    <small>前後各3回。数値は最短から最長まで。</small>
+                    </div>
+                    </div>
+                    <p><span class="unit">計測条件は異なります。</span><wbr><span class="unit">総ロード時間は比較していません。</span></p>
+                    </section>
+                    <section class="card">
+                        <div class="mode"><div><button id="clip" aria-pressed="true">比較ループ</button><button id="full" aria-pressed="false">全編</button></div><span>Windows版の比較映像 ／ 部屋作成</span></div>
+                        <div class="labels"><b>改善前</b><b>改善後</b></div>
+                        <div class="frame"><video id="film" muted playsinline preload="metadata" src="../assets/toy-or-not/loading/loading-win.mp4" poster="../assets/toy-or-not/loading/duck-still.jpg" aria-label="左が改善前、右が改善後の同時再生"></video></div>
+                        <div class="plot" aria-hidden="true"><span class="band"></span><span class="band"></span><i id="needle"></i></div>
+                        <div class="controls"><button id="play">▶ 再生</button><input id="seek" aria-label="再生位置" type="range" min="0" max="176" value="0" step="1"><button id="slow" aria-pressed="false">0.5倍速</button></div>
+                        <p class="key">赤い帯は左のアヒルが止まって見える区間</p>
+                    </section>
+                    <h3>動画が止まった？　画面全体が止まった？</h3>
+                    <p>調査用の動画にコマ番号を入れ、Slateが描画するたびに動く白い印を重ねました。Mac版で部屋を作ると、番号も印も同時に停止。<span class="unit">Unreal Insights</span>で同じ瞬間を調べると、ロビーの初回描画と重なっていました。</p>
+                    <section class="card timing" id="timing">
+                        <header><h3>初回描画の順番を変える</h3><button id="again">↻ 図を動かす</button></header>
+                        <div class="line"><strong>改善前</strong><div class="rail"><span>アヒルの動画</span><span>閉じた幕</span><span>ロビー</span><b class="job">初回描画</b></div></div>
+                        <div class="line"><strong>改善後</strong><div class="rail"><span>アヒルの動画</span><span>閉じた幕</span><span>ロビー</span><b class="job" id="shift">初回描画</b></div></div>
+                        <p class="hint">処理の順番を示した模式図です。帯の長さは実測時間と対応していません。</p>
+                    </section>
+                    <p>共通の素材は出発時に非同期で先読みします。幕が閉じきった次のフレームからロビーを描き始め、ほかのプレイヤーの見た目の反映とマイクの起動も幕の裏で行います。</p>
+                    <p>幕を閉じて待つ時間が延びる場合もありますが、アヒルや幕の動きが途切れないことを優先しました。</p>
+                    <details><summary>幕を開くタイミングはどう決めた？</summary>
+                    <p>ロビーの描画を再開してから、100ms未満のフレームが3回続くと、初回描画のための待機を解除します。100ms以上のフレームがあった場合は、最初の重いフレームが終わってから1秒経過した時点でも解除します。</p>
+                    <p>待機を解除するフレームでは幕を閉じた位置に保ちます。長い処理の直後に一気に幕が開いてしまうのを防ぐためです。</p></details>
+                    <details><summary>Windows版の計測条件を見る</summary>
+                    <p>部屋作成を改善前後で各2回録画。上の映像はそのうち1組を、録画の先頭をそろえて同時再生しています。アヒルの比較は両方とも2.80〜5.75秒を抜粋。全編では、先に終わった左の映像は最後の絵を保持します。</p>
+                    <p>アヒルが映る区間の元映像から、右側のアヒルを含む960×780ピクセルを切り出し、160×130のグレースケールに縮小。各コマと区間の先頭の輝度差（画素ごとの絶対値の平均）が0.3階調を超えたら次の区間とし、最長のコマ数を60で割りました。録画に映った静止の目安で、ゲーム内部の処理時間や総ロード時間ではありません。</p>
+                    <p>左の長い静止は、約1.27秒と約0.72秒の間に一度ポーズが変わります。別途、画面中央が黒くなる暗転も調べると、2組とも6コマ（0.10秒）から0コマになりました。複数の改善を含み、個別の効果は切り分けていません。</p></details>
+                    <div class="sources"><h3>コードを読む <small>GitHubで開く</small></h3><a href="https://github.com/daiMaruyama/toy-or-not/blob/0fc989a6d9d194a0898f7f689909d32197e2693f/Source/ToonStory/UI/Loading/TBLoadingScreenSubsystem.cpp#L614-L619" target="_blank" rel="noopener"><span>幕の裏で描画を再開<code>TBLoadingScreenSubsystem.cpp · L614-L619</code></span></a><a href="https://github.com/daiMaruyama/toy-or-not/blob/0fc989a6d9d194a0898f7f689909d32197e2693f/Source/ToonStory/UI/Loading/TBLoadingScreenSubsystem.cpp#L182-L202" target="_blank" rel="noopener"><span>描画待ちの解除条件<code>TBLoadingScreenSubsystem.cpp · L182-L202</code></span></a><a href="https://github.com/daiMaruyama/toy-or-not/blob/0fc989a6d9d194a0898f7f689909d32197e2693f/Source/ToonStory/UI/Loading/STBLoadingScreen.cpp#L308-L325" target="_blank" rel="noopener"><span>動画の準備と開幕<code>STBLoadingScreen.cpp · L308-L325</code></span></a></div>
                 </div>
             </div>
         </section>
         <section class="case-section" id="spectator-tv">
             <div class="case-grid">
-                <div class="case-heading"><span>02</span><h2><span class="heading-text">おもちゃ箱の<wbr>観戦テレビ</span></h2></div>
+                <div class="case-heading"><span>03</span><h2><span class="heading-text">おもちゃ箱の<wbr>観戦テレビ</span></h2></div>
                 <div class="case-copy">
-                    <p>捕まった仲間と同じ試合を見られるよう、大きなリモコンに乗って観戦先を替えるテレビを作りました。</p>
-                    <p>ここではゲーム内のテレビをページ上に再現しています。リモコンの数字を押すと、観戦先が切り替わります。</p>
-                    <figure class="toy-exhibit">
+                    <p>捕まった後も、仲間と一緒に試合を見たい。箱の中では、大きなリモコンに乗って観戦先を選べます。</p>
+<p class="prompt">リモコンの <b>3</b> と <b>4</b> を押して、追う側と逃げる側を見比べてください。</p><figure class="toy-exhibit">
                         <div class="tv-set">
                             <img class="tv-frame" width="1440" height="810" loading="lazy" src="../assets/toy-or-not/tv/ch1.jpg" alt="おもちゃ箱のテレビと、おもちゃが乗れる大きなリモコン。テレビには選んだチャンネルの試合の映像が映る">
                             <canvas class="tv-static" width="1440" height="810" aria-hidden="true"></canvas>
@@ -112,101 +152,66 @@
                             </div>
                         </div>
                         <figcaption>
-                        <p><strong>箱の中の仲間が同じ試合を観戦できる仕組みを担当しました。</strong> 全員の端末で観戦映像を描くと、テレビを見られないプレイヤーにも描画の負荷がかかります。そこで同期するのはチャンネル番号だけにして、映像は箱の中の端末だけで描きます。</p>
-                        <div class="tv-network">
-                            <strong class="tv-source">サーバーがチャンネル番号を共有</strong>
-                            <div class="tv-clients">
-                                <div><strong>箱の中の端末</strong><span>その番号の映像を描画</span></div>
-                                <div><strong>箱の外の端末</strong><span>観戦映像の描画を省略</span></div>
-                            </div>
-                        </div>
-                        </figcaption>
+                        <h3>共有するのは、チャンネル番号だけ</h3>
+<p>サーバーが <b id="station">CH 1</b> を伝えると、箱の中の端末が<span id="view">部屋の固定カメラ</span>を映します。箱の外では、観戦用の映像を描く処理を省きました。</p>
+</figcaption>
                     </figure>
-                    <p class="toy-code"><a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/Source/ToonStory/GamePlay/TBBoxTV.cpp">ゲーム本体の実装を見る · ATBBoxTV（TBBoxTV.cpp）</a></p>
-                    <details class="toy-related">
-                        <summary>関連コード（リモコン・ボタン・カメラ）</summary>
-                        <p><a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/Source/ToonStory/GamePlay/TBTVRemote.cpp"><code>TBTVRemote.cpp</code></a> · <a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/Source/ToonStory/GamePlay/TBTVButton.cpp"><code>TBTVButton.cpp</code></a> · <a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/Source/ToonStory/GamePlay/TBTVCamera.h"><code>TBTVCamera.h</code></a></p>
-                    </details>
+                    <div class="sources"><h3>コードを読む <small>GitHubで開く</small></h3><a href="https://github.com/daiMaruyama/toy-or-not/blob/0fc989a6d9d194a0898f7f689909d32197e2693f/Source/ToonStory/GamePlay/TBBoxTV.cpp" target="_blank" rel="noopener"><span>観戦テレビの描画<code>TBBoxTV.cpp</code></span></a><a href="https://github.com/daiMaruyama/toy-or-not/blob/0fc989a6d9d194a0898f7f689909d32197e2693f/Source/ToonStory/GamePlay/TBTVRemote.cpp" target="_blank" rel="noopener"><span>リモコンの操作<code>TBTVRemote.cpp</code></span></a><a href="https://github.com/daiMaruyama/toy-or-not/blob/0fc989a6d9d194a0898f7f689909d32197e2693f/Source/ToonStory/GamePlay/TBTVButton.cpp" target="_blank" rel="noopener"><span>ボタンの判定<code>TBTVButton.cpp</code></span></a><a href="https://github.com/daiMaruyama/toy-or-not/blob/0fc989a6d9d194a0898f7f689909d32197e2693f/Source/ToonStory/GamePlay/TBTVCamera.h" target="_blank" rel="noopener"><span>観戦カメラ<code>TBTVCamera.h</code></span></a></div>
                 </div>
             </div>
         </section>
         <section class="case-section" id="gaze">
             <div class="case-grid">
-                <div class="case-heading"><span>03</span><h2><span class="heading-text">凝視の<wbr>判定範囲</span></h2></div>
+                <div class="case-heading"><span>04</span><h2><span class="heading-text">視線を、<wbr>駆け引きに変える</span></h2></div>
                 <div class="case-copy">
-                    <p>横長のモニターを使うだけで、おもちゃを止められる範囲が広がると、人間側が有利になります。そこで、私が担当した <code>JudgeHalfAngles</code> では、判定範囲の上限を16:9にしました。最終判定はサーバーが行い、端末から届く画面比は範囲を狭めるときだけ使います。</p>
-                    <figure class="toy-flow toy-aspects" data-hide="row" aria-label="画面比による判定範囲の比較">
-                        <div><span class="screen normal" aria-hidden="true"><i></i></span><strong>16:9</strong><span>基準の判定範囲</span></div>
-                        <div><span class="screen wide" aria-hidden="true"><i></i></span><strong>21:9</strong><span>両端は黒帯。判定は16:9まで</span></div>
-                        <div><span class="screen narrow" aria-hidden="true"><i></i></span><strong>4:3</strong><span>映っている幅まで判定を狭める</span></div>
-                    </figure>
-                    <p class="toy-code"><b>コードを読む</b><a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/Source/ToonStory/GamePlay/TBRuleMath.h#L125"><code>TBRuleMath.h · JudgeHalfAngles</code></a></p>
+                    <p>当初は、人間の視界に入るだけでおもちゃが止まり、動けない時間が長すぎました。講評を受け、<strong>凝視されたおもちゃだけが止まるよう、<span class="unit">私が2日で作り直しました。</span></strong></p>
+                    <p>一体があえて人間の視線を引きつけ、その隙に<span class="unit">仲間が逃げる</span>駆け引きが生まれました。</p>
+                    <h3>画面が広いほど、有利になる？</h3>
+                    <p>凝視できる範囲は横長の画面でも<span class="unit">16:9まで。</span>画面比を変えて、端のアヒルが止まるか試せます。</p>
+<div class="demo">
+<div class="switch" aria-label="画面比の比較" role="group"><button data-r="16" aria-pressed="true">16:9</button><button data-r="21" aria-pressed="false">21:9</button><button data-r="12" aria-pressed="false">4:3</button></div>
+<div class="desk"><div class="display"><div class="room"><div class="zone">判定範囲</div></div></div><img src="../assets/toy-or-not/duck.png" alt="画面の端にいるアヒル" class="target"></div>
+<p id="decision" aria-live="polite"></p>
+<small>灰色は「止まる」、黄色は「動ける」。視点とアヒルの位置を固定した模式図です。</small></div>
+<h3>判定はサーバーで</h3><p>端末から届く画面比は、判定を狭めるときだけ使います。横長の値を送っても、止められる範囲は広がりません。</p>
+                    <dl class="roles">
+                        <div><dt>私が主担当</dt><dd>画面比による判定範囲の制限</dd><dd><code>TBRuleMath.h</code></dd></div>
+                        <div><dt>チームで共同実装</dt><dd>判定の土台</dd><dd><code>TBRuleData</code>・<code>TBController</code></dd></div>
+                    </dl>
+                    <div class="sources"><h3>コードを読む <small>GitHubで開く</small></h3><a href="https://github.com/daiMaruyama/toy-or-not/blob/0fc989a6d9d194a0898f7f689909d32197e2693f/Source/ToonStory/GamePlay/TBRuleMath.h#L125" target="_blank" rel="noopener"><span>凝視の判定範囲<code>TBRuleMath.h · L125</code></span></a></div>
                 </div>
             </div>
         </section>
         <section class="case-section" id="voice">
             <div class="case-grid">
-                <div class="case-heading"><span>04</span><h2><span class="heading-text">声で距離と<wbr>役柄を伝える</span></h2></div>
+                <div class="case-heading"><span>05</span><h2><span class="heading-text">箱の向こうの声、<wbr>どう聞こえる？</span></h2></div>
                 <div class="case-copy">
-                    <p>人間とおもちゃを声でも聞き分けられるようにしました。UEのピッチシフターを使って、ボイスチャットの音源にかけるエフェクト（Source Effect）を自作しました。話す速さを保ったまま、役柄に合わせて声の高さを変えています。</p>
-                    <figure class="toy-flow" data-hide="row" aria-label="ボイスチャットの聞こえ方">
-                        <div><strong>距離</strong><span>遠い相手の声は小さく</span></div>
-                        <div><strong>おもちゃ箱</strong><span>箱越しの声はこもる</span></div>
-                        <div><strong>役柄</strong><span>人間とおもちゃで声の高さが変わる</span></div>
-                    </figure>
-                    <p class="toy-code"><b>コードを読む</b><a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/Source/ToonStory/Character/TBVoiceComponent.cpp"><code>TBVoiceComponent.cpp</code></a> <a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/Source/ToonStory/Audio/TBPitchShift.cpp"><code>TBPitchShift.cpp</code></a></p>
-                </div>
-            </div>
-        </section>
-        <section class="case-section" id="loading">
-            <div class="case-grid">
-                <div class="case-heading"><span>05</span><h2><span class="heading-text">待たせない<wbr>読み込み</span></h2></div>
-                <div class="case-copy">
-                    <p>入室時、ロード画面のアヒルが止まる場面が2つありました。12月4日に配布版を Unreal Insights で調べ、それぞれの処理をいつ行うか見直しました。</p>
-                    <table class="loading-stalls" aria-label="アヒルが止まった場面と対策">
-                        <thead><tr><th scope="col">止まった場面</th><th scope="col">分かったこと</th><th scope="col">どうしたか</th></tr></thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">部屋への到着直後</th>
-                                <td><span class="stall-label" aria-hidden="true">分かったこと</span>ほかのプレイヤーの見た目を反映するときに約0.4秒停止。同期読み込みに約0.14秒、続く初回描画に約0.13秒かかっていました。</td>
-                                <td><span class="stall-label" aria-hidden="true">どうしたか</span>共通の素材は出発時に非同期で先読み。見た目の反映は閉じきった幕の裏に移し、画面上で止まりが見えないようにしました。</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">動画の引き継ぎ前後</th>
-                                <td><span class="stall-label" aria-hidden="true">分かったこと</span>マイクが起動するタイミングで、約0.13〜0.19秒止まっていました。</td>
-                                <td><span class="stall-label" aria-hidden="true">どうしたか</span>幕が閉じきってからマイクを起動するようにしました。</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                    <section class="loading-measurement">
-                        <h3>引き継ぎ直後、アヒルは何秒止まったか</h3>
-                        <p>先読みと見た目の反映を見直した状態で、マイクの起動時期だけを変え、入室する側で各3回測りました。</p>
-                        <dl class="loading-result">
-                            <div><dt>マイクの起動時期を変える前</dt><dd>0.22〜0.37秒</dd></div>
-                            <div><dt>幕が閉じてからマイクを起動</dt><dd>0.05〜0.14秒</dd></div>
-                        </dl>
-                        <p>先読み単独の効果は未計測です。</p>
-                    </section>
-                    <p>重い処理を幕の裏にまとめたので、準備が早く終わっても、アヒルが動く様子を2秒見せてから幕を閉じられるようになりました。</p>
-                    <p class="toy-code"><b>コードを読む</b>
-                        <a href="https://github.com/daiMaruyama/toy-or-not/blob/main/Source/ToonStory/UI/Loading/TBLoadingScreenSubsystem.cpp#L132">到着時に必要なデータの先読み <code>BeginArrivalPreload</code></a>
-                        <a href="https://github.com/daiMaruyama/toy-or-not/blob/main/Source/ToonStory/Core/TBLobbyArrivalGate.h#L10">幕が閉じてから処理を再開 <code>UTBLobbyArrivalGate</code></a>
-                    </p>
+                    <p>遠くの声は小さく、箱を隔てるとこもる。さらに、<strong>誰が誰に話すか</strong>で声の高さも変えました。</p>
+<div class="demo listen">
+<div class="scene"><img id="situation" src="../assets/toy-or-not/voice/near.jpg" alt="目の前に立つクマのおもちゃ"><span id="where">近くの仲間</span></div>
+<div class="panel"><h3>ゲーム内の声を聞き比べる</h3>
+<div class="switch"><button data-s="near" aria-pressed="false">近く</button><button data-s="far" aria-pressed="false">遠く</button><button data-s="box" aria-pressed="false">箱越し</button><button data-s="human" aria-pressed="false">人間 → おもちゃ</button><button data-s="toy" aria-pressed="false">おもちゃ → 人間</button></div>
+<p id="ear" aria-live="polite">ボタンで再生。もう一度押すと止まります。</p>
+<progress id="voiceTime" aria-label="音声の再生位置" max="1" value="0"></progress><label class="original"><input id="rawVoice" type="checkbox"> 録音時の音量で聞く</label><audio id="audio"></audio></div></div>
+<p class="note">Windows版の実録です。試聴用に場面ごとに音量を上げています。元の音量差は「録音時の音量で聞く」で確認できます。</p>
+<h3>話す速さを保って、声の高さを変える</h3>
+<p>UEのピッチシフターを使い、通話音声にかけるエフェクトを自作しました。違う陣営の相手には、人間の声は低く、おもちゃの声は高く届きます。</p><div class="sources"><h3>コードを読む <small>GitHubで開く</small></h3><a href="https://github.com/daiMaruyama/toy-or-not/blob/0fc989a6d9d194a0898f7f689909d32197e2693f/Source/ToonStory/Character/TBVoiceComponent.cpp" target="_blank" rel="noopener"><span>距離と箱越しの処理<code>TBVoiceComponent.cpp</code></span></a><a href="https://github.com/daiMaruyama/toy-or-not/blob/0fc989a6d9d194a0898f7f689909d32197e2693f/Source/ToonStory/Audio/TBPitchShift.cpp" target="_blank" rel="noopener"><span>声の高さの調整<code>TBPitchShift.cpp</code></span></a></div>
                 </div>
             </div>
         </section>
         <section class="case-section" id="development">
             <div class="case-grid">
-                <div class="case-heading"><span>06</span><h2><span class="heading-text">AIと進める<wbr>開発</span></h2>
+                <div class="case-heading"><span>06</span><h2><span class="heading-text">自分の変更を、<wbr>説明できるか</span></h2>
                 </div>
                 <div class="case-copy">
-                    <p>AIのコーディング支援を使い、仕様と仕組みは自分で決めています。変更内容を理解してから共有するために、<code>/quiz</code> を導入しました。</p>
-                    <figure class="toy-flow" data-hide="row" aria-label="変更内容の理解を確認する手順">
-                        <div><strong>/quiz</strong><span>変更内容から4択を3問</span></div>
-                        <div><strong>合格してpush</strong><span>合格まで変更を送れない</span></div>
-                        <div><strong>GitHub Actions</strong><span>PRで合格記録を確認</span></div>
-                    </figure>
-                    <p class="toy-code"><b>コードを読む</b><a href="https://github.com/daiMaruyama/toy-or-not/blob/65a8550b0ae17392c4ac346963aa0315a0521abb/.github/workflows/quiz.yml"><code>quiz.yml</code></a></p>
+                    <p>AIと書いたコードを自分の言葉で説明できるように、変更内容から3問を出す <code>/quiz</code> を<span class="unit">導入しました。</span></p>
+                    <p>少人数のチームで任意の確認を続けるのは難しいと考え、<strong><span class="unit">合格するまでpushできない仕組み</span></strong>にしました。</p>
+<div class="demo"><small>体験版　／　観戦テレビの仕組みから1問</small><h3>リモコンで3番を押した。サーバーが共有するのは？</h3>
+<div class="answers"><button data-q="0">A　テレビに映った映像</button><button data-q="1">B　選んだチャンネル番号</button><button data-q="2">C　リモコンに乗った時間</button><button data-q="3">D　各端末の描画設定</button></div>
+<p id="result" aria-live="polite">答えを選ぶと、理由も読めます。</p></div>
+<details class="more"><summary>チームでの確認手順</summary>
+<p>インターンで知った仕組みを、許可を得てチームに持ち帰りました。</p>
+<p>変更した本人が4択3問に答え、2問以上正解すると、そのコミットに合格記録が残ります。設定済みのローカルフックがpush前に記録を確認し、<span class="unit">GitHub Actions</span>がPR本文の点数とコミットを確認します。コミットが変われば再挑戦です。</p></details><div class="sources"><h3>コードを読む <small>GitHubで開く</small></h3><a href="https://github.com/daiMaruyama/toy-or-not/blob/0fc989a6d9d194a0898f7f689909d32197e2693f/.github/workflows/quiz.yml" target="_blank" rel="noopener"><span>PRの合格記録を確認<code>quiz.yml</code></span></a></div>
                 </div>
             </div>
         </section>
@@ -216,5 +221,6 @@
     <div class="stage-curtain" aria-hidden="true"></div>
 
     <script src="../toy.js"></script>
-</body>
+    <script src="../toy-loading.js"></script>
+<script src="../toy-showcase.js"></script></body>
 </html>

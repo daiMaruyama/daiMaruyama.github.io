@@ -32,8 +32,8 @@
                 <div>
                     <p class="project-index">UE5.8 / C++</p>
                     <h1 class="project-title" lang="en"><img src="../assets/toy-or-not/title-logo.png" width="892" height="678" alt="Toy or Not ?"></h1>
-                    <p class="project-dek">人間に凝視されると、おもちゃは動けません。おもちゃは電池を集めて車で脱出すれば勝ち。人間は全員を箱に入れるか、時間切れまで脱出を防げば勝ちです。</p>
-                    <p class="project-dek"><strong>遊び方</strong>　部屋を作るか、ほかの人の部屋に参加します。ロビーで全員が準備を終えたら、ホストが試合を開始します。</p>
+                    <p class="project-dek"><span class="unit">人間に凝視されると、</span><span class="unit">おもちゃは動けません。</span><span class="unit">おもちゃは電池を集めて</span><span class="unit">車で脱出すれば勝ち。</span><span class="unit">人間は全員を箱に入れるか、</span><span class="unit">時間切れまで</span><span class="unit">脱出を防げば勝ちです。</span></p>
+                    <p class="project-dek"><span class="unit"><strong>遊び方</strong>　</span><span class="unit">部屋を作るか、</span><span class="unit">ほかの人の部屋に</span><span class="unit">参加します。</span><span class="unit">ロビーで</span><span class="unit">全員が準備を終えたら、</span><span class="unit">ホストが</span><span class="unit">試合を開始します。</span></p>
                     <div class="project-actions"><a class="button button--dark" href="https://store.steampowered.com/app/5582500/Toy_or_Not/">Steamストアで見る ↗</a></div>
                 </div>
                 <figure class="toy-film" id="trailer" data-hide="media">
@@ -55,15 +55,15 @@
                 <div class="case-heading"><span>01</span><h2><span class="heading-text">寸劇から<wbr>タイトルへ</span></h2>
                 </div>
                 <div class="case-copy">
-                    <p>最後のシーンが、そのままタイトル画面に。<strong>スキップしても、同じ構図でメニューが開きます。</strong></p>
+                    <p><span class="unit">最後のシーンが、</span>そのまま<span class="unit">タイトル画面に。</span><strong><span class="unit">スキップしても、</span>同じ構図で<span class="unit">メニューが開きます。</span></strong></p>
 <figure class="toy-exhibit" data-hide="media">
                         <div class="story-film">
 <div class="story-screen"><video muted playsinline preload="metadata" poster="../assets/toy-or-not/story/first.jpg" src="../assets/toy-or-not/story/route-normal.mp4" aria-label="寸劇の終わりからタイトルへ"></video></div>
 <div class="routes" role="group" aria-label="再生する流れを選択">
 <button data-route="normal" aria-pressed="true">最後まで見る<small>そのままタイトルへ</small></button>
 <button data-route="skip" aria-pressed="false">途中でスキップ<small>暗転してタイトルへ</small></button></div>
-<div class="story-foot"><button id="storyPause">再生</button><progress max="1" value="0" aria-label="寸劇の進み具合"></progress><span id="clock"></span></div>
-</div><figcaption class="note">どちらも同じ場面から再生します。スキップ時の暗転は、録画を編集して再現しました。</figcaption>
+<div class="story-foot"><button id="storyPause">▶ 再生</button><input type="range" min="0" max="1" step="0.01" value="0" aria-label="寸劇の再生位置"><span id="clock"></span></div>
+</div><figcaption class="note">どちらも同じ場面から再生します。スキップ時の暗転は、録画を編集して<span class="unit">再現しました。</span></figcaption>
 </figure>
                     <h3>光も、色も、切り替わらないように</h3>
 <p>UEのシーケンサーで、タイトルと同じステージを同じ描画設定で再生。最後のコマにメニューを重ねました。</p>

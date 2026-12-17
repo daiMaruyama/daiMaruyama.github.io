@@ -8,10 +8,16 @@ const isStill = () => document.body.classList.contains('still');
 (()=>{
  const film=document.querySelector('.story-film'), video=film.querySelector('video');
  const pause=film.querySelector('#storyPause'), routes=film.querySelectorAll('[data-route]');
+ const seek=film.querySelector('input[type="range"]');
  let started=false;
+ seek.oninput=()=>{
+  if(Number.isFinite(video.duration)) video.currentTime=seek.valueAsNumber;
+ };
  function render(){
-  pause.textContent=video.ended?'もう一度':video.paused?'再生':'一時停止';
-  film.querySelector('progress').value=video.currentTime/video.duration||0;
+  pause.textContent=video.ended?'↻ もう一度':video.paused?'▶ 再生':'Ⅱ 一時停止';
+  seek.disabled=!Number.isFinite(video.duration);
+  seek.max=seek.disabled?1:video.duration;
+  if(!seek.matches(':active')) seek.value=video.currentTime;
   film.querySelector('#clock').textContent=Math.round(video.currentTime)+' / '+Math.round(video.duration||0)+'秒';
  }
  function play(){started=true;video.play().catch(render)}
@@ -23,7 +29,7 @@ const isStill = () => document.body.classList.contains('still');
   play();
  });
  pause.onclick=()=>video.paused?play():video.pause();
- ['timeupdate','loadedmetadata','play','pause','ended'].forEach(ev=>video.addEventListener(ev,render));
+ ['emptied','timeupdate','loadedmetadata','play','pause','ended'].forEach(ev=>video.addEventListener(ev,render));
  render();
  new IntersectionObserver(([e])=>{if(!started&&e.intersectionRatio>=.5&&!isStill())play()},{threshold:.5}).observe(video);
 })();

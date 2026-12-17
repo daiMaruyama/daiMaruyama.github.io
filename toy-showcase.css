@@ -54,7 +54,41 @@
 .routes button[aria-pressed=true]{background:#ffdb72;box-shadow:0 1px var(--outline);transform:translateY(2px)}
 .routes button:hover,.story-foot button:hover{background:#ffe7a2}
 .story-foot button{flex:0 0 6rem;font-size:.88rem;padding:6px}
-.story-foot progress{width:0;flex:1;accent-color:#b6442a}
+.story-foot input{width:0;min-width:0;flex:1;height:36px;margin:0;cursor:pointer;accent-color:#b6442a;touch-action:pan-y}
+#title-story {padding-block-start:24px}
+#title-story .case-grid {gap:10px}
+#title-story .case-heading h2 {margin-top:6px}
+#title-story .case-copy>p:first-child {margin:0;line-height:1.65;max-width:none}
+#title-story .toy-exhibit {margin:30px auto 24px}
+#title-story .story-film {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 205px;
+    grid-template-areas:'screen route' 'seek route';
+    gap:12px 24px;
+}
+.story-screen {grid-area:screen}
+#title-story .story-film::after {left:calc((100% - 229px)/2)}
+#title-story .story-foot {grid-area:seek;margin:0;padding-top:4px;gap:10px;white-space:nowrap}
+#title-story .story-foot button {flex-basis:6.5rem}
+#title-story .routes {grid-area:route;margin:0;flex-direction:column;justify-content:center;align-items:stretch}
+#title-story .routes button {flex:none;padding:18px 6px}
+#title-story .note {text-align:center}
+@media(min-width:860px){
+    /* Reserve room for the header, introduction and seek controls. */
+    #title-story .toy-exhibit {max-width:calc(max(360px, (100svh - 372px)*16/9) + 229px)}
+}
+@media(max-width:859px){
+    #title-story .story-film {grid-template-columns:minmax(0,1fr);grid-template-areas:'route' 'screen' 'seek';row-gap:20px}
+    #title-story .routes {flex-direction:row}
+    #title-story .routes button {flex:1;padding:6px}
+    #title-story .story-film::after {display:none}
+    #title-story .toy-exhibit {max-width:max(320px, (100svh - 476px)*16/9)}
+}
+@media(max-width:480px){
+    #title-story .story-foot {font-size:.8rem;gap:6px}
+    #title-story .routes button {font-size:.8rem;padding:7px 1px}
+    #title-story .routes small {font-size:.72rem}
+}
 .story-foot span{font-weight:700;font-variant-numeric:tabular-nums}
 .toy-page #title-story .note,.toy-page #voice .note{font:700 .9rem/1.65 var(--body);margin:14px auto;color:#6a4d35;padding:0}
 #spectator-tv #station{background:#ffe19a;border-radius:5px;color:var(--ink);padding:0 5px}

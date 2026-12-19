@@ -16,15 +16,54 @@ new MutationObserver(()=>{
  const view=$('.tv-now span').textContent;
  $('#view').textContent=view.includes('砂嵐')?'砂嵐':view;
 }).observe($('.tv-now'),{childList:true});
-function ratio(r){
- const desk=$('.desk');
- desk.style.setProperty('--screen',r/21*100+'%');
- desk.style.setProperty('--field',Math.min(1,16/r)*100+'%');
- desk.classList.toggle('out',r===12);
- each('[data-r]',b=>b.setAttribute('aria-pressed',+b.dataset.r===r));
- $('#decision').textContent=({16:'16:9　見られて止まる。',21:'21:9　16:9と同じ範囲で止まる。',12:'4:3　画面の外なので動ける。'})[r];
+{
+ const field=$('#field'),duck=$('.duck'),reset=$('#reset'),out=$('#decision');
+ let ratio=16,x=.21,y=.55,state='',timer,drag=null;
+ // 21:9の図上に、凝視中の水平視野角70度（16:9基準）を投影する。
+ const rad=Math.PI/180,clamp=v=>Math.min(.95,Math.max(.05,v));
+ function status(v){if(out.textContent!==v)out.textContent=v}
+ function update(){
+  const aspect=Math.min(16,ratio)/9;
+  const halfV=Math.atan(Math.tan(35*rad)*9/16);
+  const halfH=Math.atan(Math.tan(halfV)*aspect);
+  // 視界の端から5度を除外。凝視円の半角は12度。
+  const f=.5/Math.tan(halfV),sx=f*Math.tan(halfH-5*rad)*9/21,sy=f*Math.tan(halfV-5*rad);
+  const radius=f*Math.tan(12*rad);
+  for(const [name,n] of Object.entries({frame:ratio/21,photo:Math.min(16,ratio)/21,seen:2*sx,high:2*sy,diameter:2*radius*9/21}))field.style.setProperty('--'+name,n*100+'%');
+  duck.style.left=x*100+'%';duck.style.top=y*100+'%';
+  const visible=Math.abs(x-.5)<=sx&&Math.abs(y-.5)<=sy;
+  const inside=visible&&Math.hypot((x-.5)*21/9,y-.5)<=radius;
+  const next=!visible?'away':state==='frozen'?'frozen':inside?'watching':'seen';
+  if(state!==next){
+   clearTimeout(timer);state=next;
+   field.className=state;
+   if(state==='watching')timer=setTimeout(()=>{state='frozen';field.className=state;update()},300);
+  }
+  reset.textContent=state==='frozen'?'視界から外す':'↻ 元に戻す';
+  status(({away:'視界の外。自由に動けます。',seen:ratio===21?'16:9と同じ視界。まだ動けます。':'視界の中。まだ動けます。',watching:'凝視中…',frozen:'0.3秒で停止。視界から外れると動けます。'})[state]);
+  for(const b of document.querySelectorAll('#ratios button'))b.setAttribute('aria-pressed',+b.dataset.r===ratio);
+ }
+ for(const b of document.querySelectorAll('#ratios button'))b.onclick=()=>{ratio=+b.dataset.r;update()};
+ reset.onclick=()=>{x=state==='frozen' ? .06 : .21;y=.55;update()};
+ function move(a,b){if(state==='frozen')return;x=clamp(a);y=clamp(b);update()}
+ function point(e){
+  const r=field.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]
+ }
+ field.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||state==='frozen')return;
+  field.setPointerCapture(e.pointerId);
+  const [a,b]=point(e);drag=e.target===duck?[a-x,b-y]:[0,0];
+  move(a-drag[0],b-drag[1])
+ };
+ field.onpointermove=e=>{if(drag&&field.hasPointerCapture(e.pointerId)){const [a,b]=point(e);move(a-drag[0],b-drag[1])}};
+ field.onlostpointercapture=()=>drag=null;
+ field.onkeydown=e=>{
+  const dir={ArrowLeft:[-.03,0],ArrowRight:[.03,0],ArrowUp:[0,-.07],ArrowDown:[0,.07]}[e.key];
+  if(dir){e.preventDefault();move(x+dir[0],y+dir[1])}
+  if(e.key==='Enter'){e.preventDefault();move(.5,.5)}
+ };
+ update();
 }
-ratio(16);each('[data-r]',b=>b.onclick=()=>ratio(+b.dataset.r));
 const a=$('#audio'),ear=$('#ear');
 function reset(){each('[data-s]',b=>b.setAttribute('aria-pressed',false))}
 const bar=$('#voiceTime');
@@ -49,7 +88,7 @@ $('#rawVoice').onchange=()=>{
 };
 const feedback=[
  '映像は箱の中の端末が描きます。観戦先を指定するには何が必要でしょう？',
- '番号を受け取った箱の中の端末が、その視点を描きます。',
+ 'チャンネル番号や観戦対象を受け取り、箱の中の端末が映像を描きます。',
  '乗っていた時間だけでは、どのボタンを押したか分かりません。',
  '描画設定は端末ごとに異なります。共有したいのは観戦先です。'
 ];

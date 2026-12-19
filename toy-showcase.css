@@ -52,7 +52,16 @@
 #title-story .case-grid {gap:10px}
 #title-story .case-heading h2 {margin-top:6px}
 #title-story .case-copy>p:first-child {margin:0;line-height:1.65;max-width:none}
-#title-story .toy-exhibit {margin:30px auto 24px}
+#title-story .toy-exhibit {margin:48px auto 24px}
+/* 上段の幅だけを移動し、縁より下は透明な隙間でも見せない。 */
+#title-story .story-edge {
+    position:absolute;
+    grid-area:screen;
+    inset:0;
+    clip-path:inset(-48px 0 100%);
+    pointer-events:none;
+}
+#title-story .story-edge .hide-duck {width:52px;height:52px;pointer-events:auto}
 #title-story .story-film {
     display:grid;
     grid-template-columns:minmax(0,1fr) 205px;
@@ -68,14 +77,15 @@
 #title-story .note {text-align:center}
 @media(min-width:860px){
     /* Reserve room for the header, introduction and seek controls. */
-    #title-story .toy-exhibit {max-width:calc(max(360px, (100svh - 372px)*16/9) + 229px)}
+    #title-story .toy-exhibit {max-width:calc(max(360px, (100svh - 390px)*16/9) + 229px)}
 }
 @media(max-width:859px){
+    #title-story .story-edge {grid-area:route}
     #title-story .story-film {grid-template-columns:minmax(0,1fr);grid-template-areas:'route' 'screen' 'seek';row-gap:20px}
     #title-story .routes {flex-direction:row}
     #title-story .routes button {flex:1;padding:6px}
     #title-story .story-film::after {display:none}
-    #title-story .toy-exhibit {max-width:max(320px, (100svh - 476px)*16/9)}
+    #title-story .toy-exhibit {max-width:max(320px, (100svh - 494px)*16/9)}
 }
 @media(max-width:480px){
     #title-story .story-foot {font-size:.8rem;gap:6px}
@@ -253,7 +263,7 @@
  }
  .toy-page .toy-film::after,.toy-page #spectator-tv .toy-exhibit::after{display:none}
  .toy-page .toy-film figcaption{margin-top:.6em}
- #title-story .toy-exhibit{max-width:none;margin-top:20px}
+ #title-story .toy-exhibit{max-width:none;margin-top:44px}
  #title-story .story-film{row-gap:14px}
  #title-story .story-foot{padding:0}
  #loading .card:not(.measure,.timing),#training,#voice .listen,#development .demo{

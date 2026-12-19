@@ -139,20 +139,22 @@ const isStill = () => document.body.classList.contains('still');
 
     // 隠れ場所の、上の縁にそった顔を出す位置。横に並んだカードは1枚ごと、写真は左右2か所。
     function covers(host) {
+        if (host.dataset.hide === 'story') return [host];
         if (host.dataset.hide === 'remote') return [host.querySelector('.tv-remote')];
         return host.dataset.hide === 'row'
             ? [...host.children].filter(c => c.tagName === 'DIV')
-            : [...host.querySelectorAll(':scope > img, :scope > video, :scope > .tv-set, :scope > .story-film')].filter(c => c.offsetWidth > 0).slice(0, 1);
+            : [...host.querySelectorAll(':scope > img, :scope > video, :scope > .tv-set')].filter(c => c.offsetWidth > 0).slice(0, 1);
     }
     function spotsOf(host) {
         const d = duck.offsetWidth || 72;
         const cs = covers(host);
         if (!cs.length) return { xs: [0], edge: 0, d };
-        const top = cs[0].offsetTop;
+        const top = cs[0] === host ? 0 : cs[0].offsetTop;
+        const left = cs[0] === host ? 0 : cs[0].offsetLeft;
         const row = cs.filter(c => Math.abs(c.offsetTop - top) < 4);
         const xs = row.length > 1
             ? row.map(c => c.offsetLeft + c.offsetWidth * .62 - d / 2)
-            : [cs[0].offsetLeft + cs[0].offsetWidth * .16, cs[0].offsetLeft + cs[0].offsetWidth * .84 - d];
+            : [left + cs[0].offsetWidth * .16, left + cs[0].offsetWidth * .84 - d];
         return { xs, edge: top, d };
     }
 
@@ -162,7 +164,7 @@ const isStill = () => document.body.classList.contains('still');
         const seen = hosts.filter(h => {
             const cs = covers(h);
             if (!cs.length) return false;
-            const edge = h.getBoundingClientRect().top + cs[0].offsetTop;
+            const edge = cs[0].getBoundingClientRect().top;
             return edge > Math.max(90, vh * .14) && edge < vh * .86;
         });
         if (!seen.length) return null;

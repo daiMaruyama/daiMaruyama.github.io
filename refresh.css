@@ -585,3 +585,78 @@
     cursor: pointer;
 }
 .contact-submit:disabled { cursor: wait; }
+
+/* Home navigation, principles and experience */
+.about-origin .game-subtitle{white-space:nowrap}
+.portfolio-home{--home-gold:#ffdf52;--home-pink:#ff879c;--home-aqua:#6ddce7}
+
+.portfolio-home .home-nav a{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;justify-content:flex-start}
+.portfolio-home .home-nav a:not(.home-nav-cta):not(:hover):not(.is-current){color:#dedde1}
+.portfolio-home .home-nav .home-icon{display:block;flex:none;width:18px;height:18px;transition:transform .18s}
+.portfolio-home .home-nav img.home-icon{width:22px;height:22px}
+@media(min-width:861px){.portfolio-home .home-nav{gap:clamp(14px,2vw,30px)}.portfolio-home .home-header{gap:14px}}
+@media(max-width:860px){.portfolio-home .home-nav a{display:flex;gap:14px}.portfolio-home .home-nav .home-icon{width:22px;height:22px}}
+
+.portfolio-home #about .about-story{max-width:none}
+.portfolio-home #about .about-origin,.portfolio-home #about .about-next{max-width:53em}
+.portfolio-home #about .about-origin,.portfolio-home #about .about-next p{text-wrap:pretty}
+.portfolio-home #principles{margin:32px 0 36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:none;border-block:1px solid #ffffff30}
+.portfolio-home #principles section{position:relative;display:flex;flex-direction:column;padding:26px clamp(18px,2.1vw,34px) 28px;min-width:0;--accent:var(--home-pink)}
+.portfolio-home #principles section+section{border-left:1px solid #ffffff30;--accent:var(--home-aqua)}
+.portfolio-home #principles section:last-child{--accent:var(--home-gold)}
+.portfolio-home #principles section:before{content:'';position:absolute;top:-2px;left:0;width:42px;height:3px;background:var(--accent)}
+.portfolio-home #principles h3{font-size:clamp(17px,1.52vw,22px);margin:15px 0 10px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.portfolio-home #principles h3:before{display:none}
+.portfolio-home #principles .principle-copy{display:block;text-wrap:pretty;word-break:auto-phrase;line-break:strict;font-size:clamp(15px,1.12vw,17px);line-height:1.9;margin:0 0 19px;color:#d2d1d5}
+.portfolio-home .principle-link{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;align-self:flex-start;color:var(--accent);font-weight:700;font-size:14px;text-decoration:none;margin-top:auto;min-height:32px}
+.principle-link svg{display:block;width:19px;height:19px;transition:transform .2s}
+.principle-link:is(:hover,:focus-visible) svg{transform:translateX(5px)}
+.portfolio-home .principle-art{width:92px;height:68px;display:block;position:relative}
+.principle-art .dart{transform:translate(-1px,1px)}
+#principles section:is(:hover,:focus-within) .dart{animation:strike .38s ease-out}
+@keyframes strike{from{transform:translate(18px,-12px)}65%{transform:translate(-4px,3px)}}
+.principle-art.eye img{width:47%;right:1%;top:32%;transform:rotate(0)}
+#principles section:is(:hover,:focus-within) .principle-art.eye img{transform:translateX(10px) rotate(8deg)}
+@media(prefers-reduced-motion:reduce){.principle-art .dart{animation:none!important}}
+.principle-art svg{width:100%;height:100%;overflow:visible}
+.principle-art img{position:absolute;width:64%;top:4%;right:3%;transform:rotate(8deg);filter:drop-shadow(0 3px 0 #0004)}
+.principle-art g,.principle-art img{transform-box:fill-box;transform-origin:center;transition:transform .34s cubic-bezier(.25,1.6,.45,1)}
+
+
+
+#principles section:is(:hover,:focus-within) .bubble{transform:translateY(-5px) rotate(6deg)}
+@media(max-width:940px){
+ .portfolio-home #principles{grid-template-columns:1fr}
+ .portfolio-home #principles section,.portfolio-home #principles section+section{border-left:0;padding:22px 0;display:grid;grid-template-columns:60px 1fr;gap:10px 12px;align-items:center}
+ .portfolio-home #principles section+section{border-top:1px solid #ffffff30}
+ .portfolio-home #principles h3{margin:0;font-size:clamp(16px,4.65vw,21px);word-break:normal;text-wrap:balance}
+ .portfolio-home .principle-art{width:60px;height:45px}
+ .portfolio-home #principles .principle-copy,.portfolio-home .principle-link{grid-column:1/-1;margin:0}
+ .portfolio-home .principle-link{justify-self:start;min-height:40px}
+}
+.portfolio-home .home-timeline{position:relative;border:0;padding:0;--axis:107px}
+.portfolio-home .home-timeline::before,.portfolio-home .home-timeline::after{content:'';position:absolute;left:var(--axis);top:0;bottom:0;width:2px;background:#41424b}
+.portfolio-home .home-timeline::after{background:var(--home-gold);transform-origin:top;transform:scaleY(var(--progress,1))}
+.portfolio-home .home-timeline article{grid-template-columns:96px 1fr;gap:44px;position:relative;border:0;padding:18px 0;}
+.portfolio-home .home-timeline article+article>div:before{content:'';position:absolute;top:0;right:0;left:140px;border-top:1px solid #ffffff19}
+.portfolio-home .home-timeline time{width:fit-content;color:#ececf0;font:700 14px 'JetBrains Mono',monospace}
+.portfolio-home .home-timeline .timeline-point{position:absolute;left:calc(var(--axis) - 12px);top:19px;display:grid;place-items:center;border-radius:50%;background:#18191e;border:1px solid var(--dot);width:26px;height:26px;color:var(--dot);z-index:1;box-shadow:0 0 0 5px #101114;transition:color .2s,background .2s}
+.portfolio-home .timeline-point svg{width:16px;height:16px}
+.portfolio-home .home-timeline article.passed .timeline-point{background:var(--dot);color:#101114}
+.portfolio-home .home-timeline p{font-size:.93rem;line-height:1.8;text-wrap:pretty}
+.portfolio-home .home-kind{color:var(--dot);border-color:color-mix(in srgb,var(--dot) 45%,transparent);background:color-mix(in srgb,var(--dot) 9%,transparent)}
+@media(max-width:700px){
+ .portfolio-home .home-timeline{--axis:12px}
+ .portfolio-home .home-timeline article{grid-template-columns:1fr;gap:8px;padding:18px 0 18px 41px}
+ .portfolio-home .home-timeline article+article>div:before{left:41px}
+ .portfolio-home .home-timeline .timeline-point{top:15px}
+ .portfolio-home .home-timeline .home-kind{position:absolute;left:auto;right:0;top:16px}
+ .portfolio-home .home-timeline h3{font-size:1rem;text-wrap:pretty}
+ .portfolio-home .home-timeline p{font-size:.9rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ .portfolio-home .home-nav a:is(:hover,:focus-visible,.is-current) .home-icon{animation:nav-hop .37s ease-out}
+ @keyframes nav-hop{40%{transform:translateY(-4px) rotate(-9deg)}75%{transform:translateY(1px) rotate(3deg)}}
+}
+@media(prefers-reduced-motion:reduce){.principle-art *,.principle-link svg,.timeline-point{transition:none!important}.portfolio-home .home-timeline::after{transform:none}}
+html.landing-on-section{scroll-behavior:auto}

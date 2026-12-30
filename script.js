@@ -275,3 +275,52 @@ if (document.querySelector(".menu-switch")) {
     }
     matchMedia('(max-width:860px)').addEventListener('change', () => setMenu(false));
 }
+
+const timelines = [...document.querySelectorAll('.home-timeline')];
+if (timelines.length) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let pending = false;
+    function updateTimeline() {
+        pending = false;
+        const line = innerHeight * 0.6;
+        for (const track of timelines) {
+            const { top, height, bottom } = track.getBoundingClientRect();
+            const progress = reduced.matches || bottom <= line ? 1 : Math.max(0, (line - top) / height);
+            if (track.style.getPropertyValue('--progress') === String(progress)) continue;
+            track.style.setProperty('--progress', progress);
+            for (const point of track.querySelectorAll('.timeline-point')) {
+                point.parentElement.classList.toggle('passed', progress === 1 ||
+                    point.getBoundingClientRect().top + point.offsetHeight / 2 <= line);
+            }
+        }
+    }
+    function scheduleTimeline() {
+        if (!pending) requestAnimationFrame(updateTimeline);
+        pending = true;
+    }
+    window.addEventListener('scroll', scheduleTimeline, { passive: true });
+    window.addEventListener('resize', scheduleTimeline);
+    reduced.addEventListener('change', scheduleTimeline);
+    document.fonts.ready.then(scheduleTimeline);
+    updateTimeline();
+}
+
+// 初回の直リンクでは和文フォントの読み込みで上の文章の行数が変わる。
+// 操作を始めた人や「戻る」で復帰した人のスクロール位置は動かさない。
+const initialSection = navigationSections.find(section => '#' + section.id === location.hash);
+if (initialSection && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+    const input = new AbortController();
+    document.documentElement.classList.add("landing-on-section");
+    for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+        window.addEventListener(event, () => input.abort(), { passive: true, signal: input.signal });
+    }
+    window.addEventListener('load', async () => {
+        await document.fonts.ready;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        document.documentElement.classList.remove("landing-on-section");
+        if (!input.signal.aborted && location.hash === '#' + initialSection.id) {
+            initialSection.scrollIntoView({ behavior: 'instant' });
+        }
+        input.abort();
+    }, { once: true });
+}
